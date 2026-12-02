@@ -66,7 +66,7 @@ button.ad{background:#1f7a3a;border-color:#3fbf6a;color:#fff}
 .help th,.help td{padding:3px 8px;border-bottom:1px solid var(--line);text-align:left}
 .help th{color:var(--ink)}
 .help p{margin:0 auto 8px;max-width:520px;text-align:left;font-size:12px;line-height:1.6;color:var(--mute)}
-@media (max-aspect-ratio:1/1){
+@media (max-aspect-ratio:6/5){
   #app{--S:min(calc(100vw - 16px),calc(100dvh - 240px));grid-template-columns:1fr 1fr;grid-template-rows:auto var(--S) auto;grid-template-areas:"h0 h1" "ring ring" "p0 p1";align-content:center;row-gap:10px}
   .side{display:contents}
   #side0 .hpbox{grid-area:h0}#side1 .hpbox{grid-area:h1}#side0 .pickbox{grid-area:p0}#side1 .pickbox{grid-area:p1}
@@ -76,7 +76,9 @@ button.ad{background:#1f7a3a;border-color:#3fbf6a;color:#fff}
   .pickbox h3{display:none}.desc{min-height:30px;font-size:11px;margin-top:4px}
   .nm{font-size:13px}
 }
-@media (min-aspect-ratio:1/1) and (max-height:420px){.w{min-height:44px}.w svg{width:22px;height:22px}.desc{display:none}.side{gap:8px}}
+@media (min-aspect-ratio:6/5) and (max-height:420px){.w{min-height:44px}.w svg{width:22px;height:22px}.desc{display:none}.side{gap:8px}}
+.ov{overflow-x:hidden}
+@media (max-height:640px){.ov.menu p{display:none}.ov.menu h2{margin-bottom:8px}}
 </style>
 </head>
 <body>
