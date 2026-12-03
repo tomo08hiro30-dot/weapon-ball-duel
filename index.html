@@ -59,6 +59,9 @@ button.on{background:var(--sun);border-color:var(--sun);color:#1b1640}
 button.ad{background:#1f7a3a;border-color:#3fbf6a;color:#fff}
 .best{display:block;font-size:11px;font-weight:500;opacity:.85}
 .pz,.sp{position:absolute;top:14px;z-index:2;width:40px;height:40px;min-height:0;padding:0;display:grid;place-items:center;border-radius:12px;background:#0f0c2bb3;border-color:#ffffff40}
+.rvb{position:absolute;bottom:16px;z-index:2;width:64px;height:64px;min-height:0;padding:0;display:grid;place-items:center;border-radius:50%;background:#0f0c2bcc;border:3px solid;touch-action:none;transition:opacity .1s}
+.rvb svg{width:34px;height:34px}.rvb.cd{opacity:.35}.rvb[hidden]{display:none}
+#rv0{left:16px;border-color:#ff6b6b;color:#ff9d9d}#rv1{right:16px;border-color:#4dd2ff;color:#9be7ff}
 .pz{left:14px}.sp{right:14px;width:auto;padding:0 10px;font-size:13px}
 .pz svg{width:20px;height:20px;fill:var(--ink)}
 .pz:disabled,.sp[hidden]{visibility:hidden}
@@ -92,6 +95,8 @@ button.ad{background:#1f7a3a;border-color:#3fbf6a;color:#fff}
     <div class="ov" id="ov"><div><h2 id="ovT"></h2><p id="ovP"></p><div class="btns" id="ovB"></div><div id="ovX"></div></div></div>
     <button id="pause" class="pz" aria-label="pause" disabled><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="5" width="4" height="14" rx="1"/><rect x="14" y="5" width="4" height="14" rx="1"/></svg></button>
     <button id="spd" class="sp" hidden>×1</button>
+    <button id="rv0" class="rvb" aria-label="reverse spin" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12a7 7 0 1 1-2.05-4.95" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/><path d="M20 3v6h-6z" fill="currentColor"/></svg></button>
+    <button id="rv1" class="rvb" aria-label="reverse spin" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12a7 7 0 1 1-2.05-4.95" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/><path d="M20 3v6h-6z" fill="currentColor"/></svg></button>
   </div>
   <div class="side" id="side1">
     <div class="hpbox r"><span class="nm" id="n1">—</span><div class="bar"><i id="b1"></i></div><span class="stat"><span id="s1"></span> <span class="pips" id="p1"></span></span></div>
@@ -111,7 +116,7 @@ let LANG=qs.get('lang')||store.get('lang',null)||(/^ja/i.test(navigator.language
 const TX={
 ja:{tag:'武器を持ったボールが戦う。当てるたびに武器が成長！',gaunt:'勝ち抜き戦',best:'最高記録：ステージ{n}',bestAll:'全ステージ制覇済み',
   vsCPU:'1P vs CPU',vs2P:'1P vs 2P',watch:'CPU vs CPU（観戦）',fmt1:'1本勝負',fmtN:'{n}本先取',gimOn:'ギミック ON',gimOff:'ギミック OFF',help:'あそびかた',lang:'English',
-  ready:'READY?',hintPick:'左右で武器を選んでスタート',hintG:'左で自分の武器を選んでスタート。Q（スマホは自分のボールをタップ）で武器の回転を反転できる',fight:'FIGHT!',menu:'メニュー',random:'おまかせ武器',back:'もどる',
+  ready:'READY?',hintPick:'左右で武器を選んでスタート',hintG:'左で自分の武器を選んでスタート。Q（スマホは ↻ ボタン）で武器の回転を反転できる',fight:'FIGHT!',menu:'メニュー',random:'おまかせ武器',back:'もどる',
   paused:'一時停止',resume:'再開',restart:'やり直し',pauseHint:'Esc / P キーでも再開できます',
   win:'{w} の勝ち！',round:'{w} がラウンド獲得',youWin:'あなたの勝利！',youLose:'あなたの負け…',p1:'1Pの勝利！',p2:'2Pの勝利！',
   score:'スコア {a} - {b}',hits:'命中 {n}回',again:'もう一回',next:'次のラウンド',
@@ -122,10 +127,10 @@ ja:{tag:'武器を持ったボールが戦う。当てるたびに武器が成�
   atk:'攻撃',reach:'リーチ',spin:'回転',arrowsN:'矢 {n}本',drain:'吸収',
   w_sword:'ソード',w_spear:'スピア',w_dagger:'ダガー',w_hammer:'ハンマー',w_bow:'ボウ',w_scythe:'サイス',w_katana:'刀',slash:'斬撃',slashCall:'斬！',lastBoss:'ラスボス',
   d_sword:'命中で攻撃力+1',d_katana:'最強の武器。動きが速く、ゲージがたまると斬撃を放つ。命中ごとに斬撃の数+1',lockedBoss:'勝ち抜き戦のラスボスを倒すと解放',d_spear:'命中でリーチ+10・攻撃範囲が広がる、3回ごとに攻撃+1',d_dagger:'連続ヒット。命中で回転と攻撃が成長',d_hammer:'重い一撃。命中で攻撃+2、そのかわりHPが少ない',d_bow:'矢を連射。命中で矢+1本（最大10本）',d_scythe:'命中でHP吸収。60%の確率で吸収量+2（攻撃力は成長しない）',
-  helpHtml:'<table><tr><th></th><th>移動</th><th>ダッシュ</th><th>ガード（長押し）</th><th>回転反転</th></tr><tr><td>1P</td><td>WASD</td><td>スペース / F</td><td>E / 左Shift</td><td>Q</td></tr><tr><td>2P</td><td>矢印キー</td><td>Enter</td><td>/ / 右Shift</td><td>.（ピリオド）</td></tr><tr><td>タッチ</td><td>ボールの近くでドラッグ</td><td>タップ</td><td>動かさずに長押し</td><td>自分のボールをタップ</td></tr></table><p><b>ダッシュ</b>：1.5秒に1回（黄色い輪が満タンで使える）。ダッシュ中の命中はダメージアップ。ガード中の相手に当てるとガードクラッシュ。<br><b>ガード</b>：受けるダメージが半分。始めた直後に受けるとジャストガードでダメージ0、さらに2秒以内の次の攻撃が<b>カウンター</b>（ダメージアップ・オレンジの輪）。ゲージが尽きるとガードブレイク。<br><b>回転反転</b>：武器の回る向きを逆にする（0.6秒に1回）。相手に向けて振り返そう。<br><b>ギミック</b>：赤いトゲは3ダメージ、中央のバンパーははじき返す、緑の回復アイテムでHP+6。<br>Esc / P で一時停止。</p>'},
+  helpHtml:'<table><tr><th></th><th>移動</th><th>ダッシュ</th><th>ガード（長押し）</th><th>回転反転</th></tr><tr><td>1P</td><td>WASD</td><td>スペース / F</td><td>E / 左Shift</td><td>Q</td></tr><tr><td>2P</td><td>矢印キー</td><td>Enter</td><td>/ / 右Shift</td><td>.（ピリオド）</td></tr><tr><td>タッチ</td><td>ボールの近くでドラッグ</td><td>タップ</td><td>動かさずに長押し</td><td>画面の ↻ ボタン</td></tr></table><p><b>ダッシュ</b>：1.5秒に1回（黄色い輪が満タンで使える）。ダッシュ中の命中はダメージアップ。ガード中の相手に当てるとガードクラッシュ。<br><b>ガード</b>：受けるダメージが半分。始めた直後に受けるとジャストガードでダメージ0、さらに2秒以内の次の攻撃が<b>カウンター</b>（ダメージアップ・オレンジの輪）。ゲージが尽きるとガードブレイク。<br><b>回転反転</b>：武器の回る向きを逆にする（0.6秒に1回）。相手に向けて振り返そう。<br><b>ギミック</b>：赤いトゲは3ダメージ、中央のバンパーははじき返す、緑の回復アイテムでHP+6。<br>Esc / P で一時停止。</p>'},
 en:{tag:'Bouncing balls with weapons. Every hit makes your weapon stronger!',gaunt:'Gauntlet',best:'Best: Stage {n}',bestAll:'All stages cleared',
   vsCPU:'1P vs CPU',vs2P:'1P vs 2P',watch:'CPU vs CPU (watch)',fmt1:'Single round',fmtN:'First to {n}',gimOn:'Hazards ON',gimOff:'Hazards OFF',help:'How to play',lang:'日本語',
-  ready:'READY?',hintPick:'Pick a weapon for each side, then fight',hintG:'Pick your weapon on the left, then fight. Press Q (or tap your ball) to reverse your spin',fight:'FIGHT!',menu:'Menu',random:'Random weapons',back:'Back',
+  ready:'READY?',hintPick:'Pick a weapon for each side, then fight',hintG:'Pick your weapon on the left, then fight. Press Q (or the ↻ button) to reverse your spin',fight:'FIGHT!',menu:'Menu',random:'Random weapons',back:'Back',
   paused:'Paused',resume:'Resume',restart:'Restart',pauseHint:'Press Esc / P to resume',
   win:'{w} wins!',round:'{w} takes the round',youWin:'You win!',youLose:'You lose...',p1:'1P wins!',p2:'2P wins!',
   score:'Score {a} - {b}',hits:'{n} hits',again:'Play again',next:'Next round',
@@ -136,7 +141,7 @@ en:{tag:'Bouncing balls with weapons. Every hit makes your weapon stronger!',gau
   atk:'ATK',reach:'Reach',spin:'Spin',arrowsN:'{n} arrows',drain:'Drain',
   w_sword:'Sword',w_spear:'Spear',w_dagger:'Dagger',w_hammer:'Hammer',w_bow:'Bow',w_scythe:'Scythe',w_katana:'Katana',slash:'Slash',slashCall:'SLASH!',lastBoss:'FINAL BOSS',
   d_sword:'Each hit: ATK +1',d_katana:'The strongest. Fast; fires slash waves when charged. Each hit: +1 slash',lockedBoss:'Beat the Gauntlet final boss to unlock',d_spear:'Each hit: reach +10 and a wider hit area, ATK +1 every 3 hits',d_dagger:'Rapid hits. Spin and ATK grow',d_hammer:'Heavy blows. Each hit: ATK +2, but less HP',d_bow:'Fires arrows. Each hit: +1 arrow (max 10)',d_scythe:'Hits drain HP; 60% chance per hit: drain +2 (ATK does not grow)',
-  helpHtml:'<table><tr><th></th><th>Move</th><th>Dash</th><th>Guard (hold)</th><th>Reverse spin</th></tr><tr><td>1P</td><td>WASD</td><td>Space / F</td><td>E / Left Shift</td><td>Q</td></tr><tr><td>2P</td><td>Arrow keys</td><td>Enter</td><td>/ / Right Shift</td><td>. (period)</td></tr><tr><td>Touch</td><td>Drag near your ball</td><td>Tap</td><td>Press and hold still</td><td>Tap your ball</td></tr></table><p><b>Dash</b>: once every 1.5 s (when the yellow ring is full). Dash hits deal extra damage and crush guards.<br><b>Guard</b>: halves damage. Guard right before a hit for a Just Guard (no damage) — your next hit within 2 s is a <b>Counter</b> with bonus damage (orange ring). An empty gauge means Guard Break.<br><b>Reverse spin</b>: flip the spin direction of your weapon (every 0.6 s). Swing it back into your opponent.<br><b>Hazards</b>: red spikes deal 3 damage, the bumper bounces you away, green pickups heal 6 HP.<br>Esc / P to pause.</p>'}};
+  helpHtml:'<table><tr><th></th><th>Move</th><th>Dash</th><th>Guard (hold)</th><th>Reverse spin</th></tr><tr><td>1P</td><td>WASD</td><td>Space / F</td><td>E / Left Shift</td><td>Q</td></tr><tr><td>2P</td><td>Arrow keys</td><td>Enter</td><td>/ / Right Shift</td><td>. (period)</td></tr><tr><td>Touch</td><td>Drag near your ball</td><td>Tap</td><td>Press and hold still</td><td>On-screen ↻ button</td></tr></table><p><b>Dash</b>: once every 1.5 s (when the yellow ring is full). Dash hits deal extra damage and crush guards.<br><b>Guard</b>: halves damage. Guard right before a hit for a Just Guard (no damage) — your next hit within 2 s is a <b>Counter</b> with bonus damage (orange ring). An empty gauge means Guard Break.<br><b>Reverse spin</b>: flip the spin direction of your weapon (every 0.6 s). Swing it back into your opponent.<br><b>Hazards</b>: red spikes deal 3 damage, the bumper bounces you away, green pickups heal 6 HP.<br>Esc / P to pause.</p>'}};
 const tr=(k,o)=>{let s=(TX[LANG]&&TX[LANG][k]!=null)?TX[LANG][k]:(TX.en[k]!=null?TX.en[k]:k);if(o)for(const n in o)s=s.split('{'+n+'}').join(o[n]);return s;};
 const WEAP={
   sword:{len:76,dmg:2,spin:3.4,kb:220},
@@ -431,8 +436,12 @@ function draw(){
   for(const t of texts){cx.globalAlpha=Math.min(1,t.life*2);cx.lineWidth=5;cx.strokeStyle='#14112e';cx.strokeText(t.t,t.x,t.y);cx.fillStyle=t.col;cx.fillText(t.t,t.x,t.y);}
   cx.globalAlpha=1;cx.restore();
 }
+const TOUCH=(typeof matchMedia==='function'&&matchMedia('(pointer:coarse)').matches)||navigator.maxTouchPoints>0;
+function rvUI(){for(const s of[0,1]){const e=$('rv'+s),on=TOUCH&&human(s)&&(state==='fight'||state==='pause');e.hidden=!on;
+  if(on&&balls[s])e.classList.toggle('cd',balls[s].rcd>0);}}
+for(const s of[0,1])$('rv'+s).addEventListener('pointerdown',e=>{e.preventDefault();e.stopPropagation();if(state==='fight'&&balls[s])rev(balls[s]);});
 function loop(t){const dt=Math.min(.033,(t-last)/1000||0);last=t;
-  if(state==='fight'||state==='over'||state==='round'){for(let i=0;i<speed;i++)step(dt);}draw();requestAnimationFrame(loop);}
+  if(state==='fight'||state==='over'||state==='round'){for(let i=0;i<speed;i++)step(dt);}draw();rvUI();requestAnimationFrame(loop);}
 
 // ---- Poki SDK (works as no-ops when the SDK is not on the page) ----
 const SDK=window.PokiSDK||null;
@@ -549,7 +558,7 @@ cv.addEventListener('pointerdown',e=>{if(!mode||adOn)return;const p=pos(e);let b
   ptrs[e.pointerId]={...p,sx:p.x,sy:p.y,t:performance.now(),b:bi,moved:false,g:false};try{cv.setPointerCapture(e.pointerId);}catch(_){}});
 cv.addEventListener('pointermove',e=>{const q=ptrs[e.pointerId];if(q)Object.assign(q,pos(e));});
 addEventListener('pointerup',e=>{const q=ptrs[e.pointerId];
-  if(q&&performance.now()-q.t<220&&Math.hypot(q.x-q.sx,q.y-q.sy)<20){const b=balls[q.b],dx=q.x-b.x,dy=q.y-b.y,m=Math.hypot(dx,dy)||1;if(m<b.r+14)rev(b);else dash(b,dx/m,dy/m);}
+  if(q&&performance.now()-q.t<220&&Math.hypot(q.x-q.sx,q.y-q.sy)<20){const b=balls[q.b],dx=q.x-b.x,dy=q.y-b.y,m=Math.hypot(dx,dy)||1;dash(b,dx/m,dy/m);}
   delete ptrs[e.pointerId];});
 addEventListener('pointercancel',e=>{delete ptrs[e.pointerId];});
 function fit(){const d=Math.min(2,devicePixelRatio||1);cv.width=cv.height=W*d;cx.setTransform(d,0,0,d,0,0);}
