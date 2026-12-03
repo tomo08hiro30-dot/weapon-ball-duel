@@ -117,7 +117,7 @@ ja:{tag:'武器を持ったボールが戦う。当てるたびに武器が成�
   score:'スコア {a} - {b}',hits:'命中 {n}回',again:'もう一回',next:'次のラウンド',
   stage:'ステージ {n} / {m}',boss:'ボス',vsEnemy:'相手：{w}',clear:'ステージクリア！',nextStage:'次のステージへ',unlock:'新しい武器「{w}」が使えるようになった！',
   allClear:'全ステージ制覇！',allSub:'ラスボスを倒した！ 最強の武器「刀」が使えるようになった',over:'ゲームオーバー',reached:'ステージ {n} で敗北',
-  cont:'▶ 広告を見てコンティニュー',contFree:'コンティニュー',contNote:'相手の残りHP {hp} のまま再開できます（1回だけ）',retry:'ステージ1から',
+  cont:'▶ 広告を見てコンティニュー',contFree:'コンティニュー',contNote:'相手の残りHP {hp} のまま再開できます（あと{n}回）',retry:'ステージ1から',
   locked:'勝ち抜き戦のステージ{n}をクリアで解放',youTag:'（あなた）',left:'左のボール',right:'右のボール',you:'あなたの武器',stages:'ステージ',
   atk:'攻撃',reach:'リーチ',spin:'回転',arrowsN:'矢 {n}本',drain:'吸収',
   w_sword:'ソード',w_spear:'スピア',w_dagger:'ダガー',w_hammer:'ハンマー',w_bow:'ボウ',w_scythe:'サイス',w_katana:'刀',slash:'斬撃',slashCall:'斬！',lastBoss:'ラスボス',
@@ -131,7 +131,7 @@ en:{tag:'Bouncing balls with weapons. Every hit makes your weapon stronger!',gau
   score:'Score {a} - {b}',hits:'{n} hits',again:'Play again',next:'Next round',
   stage:'Stage {n} / {m}',boss:'BOSS',vsEnemy:'Opponent: {w}',clear:'Stage clear!',nextStage:'Next stage',unlock:'New weapon unlocked: {w}!',
   allClear:'All stages cleared!',allSub:'You beat the final boss! The strongest weapon, Katana, is unlocked',over:'Game over',reached:'Defeated at stage {n}',
-  cont:'▶ Watch an ad to continue',contFree:'Continue',contNote:'Resume with the opponent at {hp} HP (once per run)',retry:'Start from stage 1',
+  cont:'▶ Watch an ad to continue',contFree:'Continue',contNote:'Resume with the opponent at {hp} HP ({n} left)',retry:'Start from stage 1',
   locked:'Clear Gauntlet stage {n} to unlock',youTag:' (You)',left:'Left ball',right:'Right ball',you:'Your weapon',stages:'Stages',
   atk:'ATK',reach:'Reach',spin:'Spin',arrowsN:'{n} arrows',drain:'Drain',
   w_sword:'Sword',w_spear:'Spear',w_dagger:'Dagger',w_hammer:'Hammer',w_bow:'Bow',w_scythe:'Scythe',w_katana:'Katana',slash:'Slash',slashCall:'SLASH!',lastBoss:'FINAL BOSS',
@@ -154,6 +154,7 @@ const BUMP={x:300,y:300,r:34};
 const STAGES=[{k:'dagger',hp:.8,atk:0},{k:'sword',hp:.9,atk:0},{k:'spear',hp:1,atk:0},{k:'bow',hp:1,atk:0},
   {k:'hammer',hp:1.15,atk:1},{k:'scythe',hp:1.15,atk:1},{k:'dagger',hp:1.3,atk:1},{k:'katana',hp:1,atk:0,boss:1}];
 const CPU_BOW={keep:250,back:420,side:160,center:.6,flee:130};
+const MAXCONT=5; // ad continues per Gauntlet run
 const UNLOCK={hammer:2,bow:4,scythe:6,katana:8};
 let prog=store.get('prog',{best:0});
 // secret link for the developer: ?zan=k8 unlocks everything on this browser, then the code is removed from the address bar
@@ -463,7 +464,7 @@ function showMenu(){
 }
 function showHelp(back){ov(tr('help'),'','',[{t:tr('back'),f:back}],tr('helpHtml'),'help');}
 function startMode(m){audio();
-  if(m==='g'){mode=1;gaunt={stage:0,cont:false};target=1;gim=true;}
+  if(m==='g'){mode=1;gaunt={stage:0,cont:0};target=1;gim=true;}
   else{mode=m;gaunt=null;target=opt.target;gim=opt.gim;}
   for(const s of[0,1])if(!can(s,pick[s]))pick[s]=s?'spear':'sword';
   if(!gaunt&&pick[1]===pick[0]&&mode===0)pick[1]='spear';
@@ -486,14 +487,15 @@ function showResult(wi,done){
   if(gaunt){
     if(wi===0){const n=gaunt.stage+1;const newly=KEYS.find(k=>UNLOCK[k]===n&&prog.best<n);
       if(n>prog.best){prog.best=n;store.set('prog',prog);}
-      if(n>=STAGES.length){ov(tr('allClear'),'#ffd23f',tr('allSub'),[{t:tr('retry'),c:'go',f:()=>{gaunt={stage:0,cont:false};again();}},{t:tr('menu'),f:showMenu}]);return;}
+      if(n>=STAGES.length){ov(tr('allClear'),'#ffd23f',tr('allSub'),[{t:tr('retry'),c:'go',f:()=>{gaunt={stage:0,cont:0};again();}},{t:tr('menu'),f:showMenu}]);return;}
       ov(tr('clear'),COLS[0],newly?tr('unlock',{w:WEAP[newly].name}):tr('hits',{n:w.hits})+' ・ HP '+Math.ceil(w.hp),
         [{t:tr('nextStage'),c:'go',f:()=>{gaunt.stage++;gaunt.eHp=0;again();}},{t:tr('menu'),f:showMenu}]);return;}
     // continuing keeps the opponent's remaining HP, so the damage you dealt isn't wasted
     const b=[],eHp=Math.max(1,Math.ceil(balls[1].hp));
-    if(!gaunt.cont)b.push({t:SDK?tr('cont'):tr('contFree'),c:'ad',f:()=>P.reward().then(ok=>{if(ok){gaunt.cont=true;gaunt.eHp=eHp;state='ready';setup(true);}})});
-    b.push({t:tr('retry'),c:gaunt.cont?'go':'',f:()=>{gaunt={stage:0,cont:false};again();}},{t:tr('menu'),f:showMenu});
-    ov(tr('over'),COLS[1],tr('reached',{n:gaunt.stage+1})+(gaunt.cont?'':' ・ '+tr('contNote',{hp:eHp})),b);return;}
+    const left=MAXCONT-gaunt.cont;
+    if(left>0)b.push({t:SDK?tr('cont'):tr('contFree'),c:'ad',f:()=>P.reward().then(ok=>{if(ok){gaunt.cont++;gaunt.eHp=eHp;state='ready';setup(true);}})});
+    b.push({t:tr('retry'),c:left>0?'':'go',f:()=>{gaunt={stage:0,cont:0};again();}},{t:tr('menu'),f:showMenu});
+    ov(tr('over'),COLS[1],tr('reached',{n:gaunt.stage+1})+(left>0?' ・ '+tr('contNote',{hp:eHp,n:left}):''),b);return;}
   const who=mode===2?(wi?tr('p2'):tr('p1')):mode===1?(wi===0?tr('youWin'):tr('youLose')):'';
   const sc=target>1?tr('score',{a:wins[0],b:wins[1]}):'';
   if(done)ov(tr('win',{w:w.name||WEAP[w.k].name}),COLS[wi],[who,sc,tr('hits',{n:w.hits})+' ・ '+statTxt(w)].filter(Boolean).join(' ・ '),
