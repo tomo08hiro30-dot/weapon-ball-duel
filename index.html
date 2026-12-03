@@ -121,7 +121,7 @@ ja:{tag:'武器を持ったボールが戦う。当てるたびに武器が成�
   locked:'勝ち抜き戦のステージ{n}をクリアで解放',youTag:'（あなた）',left:'左のボール',right:'右のボール',you:'あなたの武器',stages:'ステージ',
   atk:'攻撃',reach:'リーチ',spin:'回転',arrowsN:'矢 {n}本',drain:'吸収',
   w_sword:'ソード',w_spear:'スピア',w_dagger:'ダガー',w_hammer:'ハンマー',w_bow:'ボウ',w_scythe:'サイス',
-  d_sword:'命中で攻撃力+1',d_spear:'命中でリーチ+10、3回ごとに攻撃+1',d_dagger:'連続ヒット。命中で回転と攻撃が成長',d_hammer:'重い一撃。命中で攻撃+2、そのかわりHPが少ない',d_bow:'矢を連射。命中で矢+1本（最大10本）',d_scythe:'命中でHP吸収、3回ごとに吸収量+1。2回ごとに攻撃+1',
+  d_sword:'命中で攻撃力+1',d_spear:'命中でリーチ+10・攻撃範囲が広がる、3回ごとに攻撃+1',d_dagger:'連続ヒット。命中で回転と攻撃が成長',d_hammer:'重い一撃。命中で攻撃+2、そのかわりHPが少ない',d_bow:'矢を連射。命中で矢+1本（最大10本）',d_scythe:'命中でHP吸収、3回ごとに吸収量+1。2回ごとに攻撃+1',
   helpHtml:'<table><tr><th></th><th>移動</th><th>ダッシュ</th><th>ガード（長押し）</th></tr><tr><td>1P</td><td>WASD</td><td>スペース / F</td><td>E / 左Shift</td></tr><tr><td>2P</td><td>矢印キー</td><td>Enter</td><td>/ / 右Shift</td></tr><tr><td>タッチ</td><td>ボールの近くでドラッグ</td><td>タップ</td><td>動かさずに長押し</td></tr></table><p><b>ダッシュ</b>：1.5秒に1回（黄色い輪が満タンで使える）。ダッシュ中の命中はダメージアップ。ガード中の相手に当てるとガードクラッシュ。<br><b>ガード</b>：受けるダメージが半分。始めた直後に受けるとジャストガードでダメージ0。ゲージが尽きるとガードブレイク。<br><b>ギミック</b>：赤いトゲは3ダメージ、中央のバンパーははじき返す、緑の回復アイテムでHP+6。<br>Esc / P で一時停止。</p>'},
 en:{tag:'Bouncing balls with weapons. Every hit makes your weapon stronger!',gaunt:'Gauntlet',best:'Best: Stage {n}',bestAll:'All stages cleared',
   vsCPU:'1P vs CPU',vs2P:'1P vs 2P',watch:'CPU vs CPU (watch)',fmt1:'Single round',fmtN:'First to {n}',gimOn:'Hazards ON',gimOff:'Hazards OFF',help:'How to play',lang:'日本語',
@@ -135,12 +135,12 @@ en:{tag:'Bouncing balls with weapons. Every hit makes your weapon stronger!',gau
   locked:'Clear Gauntlet stage {n} to unlock',youTag:' (You)',left:'Left ball',right:'Right ball',you:'Your weapon',stages:'Stages',
   atk:'ATK',reach:'Reach',spin:'Spin',arrowsN:'{n} arrows',drain:'Drain',
   w_sword:'Sword',w_spear:'Spear',w_dagger:'Dagger',w_hammer:'Hammer',w_bow:'Bow',w_scythe:'Scythe',
-  d_sword:'Each hit: ATK +1',d_spear:'Each hit: reach +10, ATK +1 every 3 hits',d_dagger:'Rapid hits. Spin and ATK grow',d_hammer:'Heavy blows. Each hit: ATK +2, but less HP',d_bow:'Fires arrows. Each hit: +1 arrow (max 10)',d_scythe:'Hits drain HP; drain +1 every 3 hits. ATK +1 every 2 hits',
+  d_sword:'Each hit: ATK +1',d_spear:'Each hit: reach +10 and a wider hit area, ATK +1 every 3 hits',d_dagger:'Rapid hits. Spin and ATK grow',d_hammer:'Heavy blows. Each hit: ATK +2, but less HP',d_bow:'Fires arrows. Each hit: +1 arrow (max 10)',d_scythe:'Hits drain HP; drain +1 every 3 hits. ATK +1 every 2 hits',
   helpHtml:'<table><tr><th></th><th>Move</th><th>Dash</th><th>Guard (hold)</th></tr><tr><td>1P</td><td>WASD</td><td>Space / F</td><td>E / Left Shift</td></tr><tr><td>2P</td><td>Arrow keys</td><td>Enter</td><td>/ / Right Shift</td></tr><tr><td>Touch</td><td>Drag near your ball</td><td>Tap</td><td>Press and hold still</td></tr></table><p><b>Dash</b>: once every 1.5 s (when the yellow ring is full). Dash hits deal extra damage and crush guards.<br><b>Guard</b>: halves damage. Guard right before a hit for a Just Guard (no damage). An empty gauge means Guard Break.<br><b>Hazards</b>: red spikes deal 3 damage, the bumper bounces you away, green pickups heal 6 HP.<br>Esc / P to pause.</p>'}};
 const tr=(k,o)=>{let s=(TX[LANG]&&TX[LANG][k]!=null)?TX[LANG][k]:(TX.en[k]!=null?TX.en[k]:k);if(o)for(const n in o)s=s.split('{'+n+'}').join(o[n]);return s;};
 const WEAP={
   sword:{len:76,dmg:2,spin:3.4,kb:220},
-  spear:{len:74,dmg:4,spin:2.8,kb:200},
+  spear:{len:74,dmg:3,spin:2.8,kb:200},
   dagger:{len:46,dmg:2,spin:6,kb:120},
   hammer:{len:66,dmg:4,spin:1.9,kb:380,hp:40},
   bow:{len:30,dmg:3,spin:2.4,kb:90},
@@ -188,7 +188,7 @@ document.querySelectorAll('.grid').forEach(g=>g.addEventListener('click',e=>{con
 function mk(i,k,o){o=o||{};
   const d=WEAP[k],a=Math.random()*Math.PI*2,mh=Math.round((d.hp||MAXHP)*(o.hp||1));
   return {i,k,x:i?440:160,y:300+(Math.random()*120-60),vx:Math.cos(a)*240*(i?-1:1),vy:Math.sin(a)*240,r:o.boss?48:38,hp:mh,mhp:mh,
-    ang:Math.random()*6.28,dir:i?-1:1,spin:d.spin,len:d.len,dmg:d.dmg+(o.atk||0),kb:d.kb,arrows:1,fire:1,lifesteal:1,hits:0,flash:0,cd:0,pcd:0,dcd:1,dash:0,trail:[],
+    ang:Math.random()*6.28,dir:i?-1:1,spin:d.spin,len:d.len,dmg:d.dmg+(o.atk||0),kb:d.kb,arrows:1,fire:1,lifesteal:1,wid:0,hits:0,flash:0,cd:0,pcd:0,dcd:1,dash:0,trail:[],
     guard:false,gst:GMAX,gbreak:0,gt:0,cpuG:0,spk:0};
 }
 function setup(full){
@@ -239,7 +239,7 @@ function damage(att,def,amt,x,y,dashHit){
   hitstop=Math.min(.12,.04+amt*.01);shake=Math.min(14,4+amt);snd(220+amt*20,.12,'square',.1);
   if(att){att.hits++;
     if(att.k==='sword')att.dmg+=1;if(att.k==='hammer')att.dmg+=2;
-    if(att.k==='spear'){att.len=Math.min(230,att.len+10);if(att.hits%3===0)att.dmg+=1;}
+    if(att.k==='spear'){att.len=Math.min(230,att.len+10);att.wid=Math.min(16,att.wid+2);if(att.hits%3===0)att.dmg+=1;}
     if(att.k==='dagger'){att.spin=Math.min(14,att.spin+0.8);if(att.hits%2===0)att.dmg+=1;}
     if(att.k==='bow')att.arrows=Math.min(10,att.arrows+1);
     if(att.k==='scythe'){if(att.hits%2===0)att.dmg+=1;att.hp=Math.min(att.mhp,att.hp+att.lifesteal);texts.push({x:att.x,y:att.y-40,t:'+'+att.lifesteal,life:.8,col:'#9dff9d'});if(att.hits%3===0)att.lifesteal+=1;}}
@@ -315,12 +315,12 @@ function step(dt){
     burst((sa[2]+sb[2])/2,(sa[3]+sb[3])/2,'#ffd23f',10,300);snd(1400,.06,'square',.06);}
   for(const[att,def,s]of[[A,B,sa],[B,A,sb]]){
     if(state!=='fight'||att.k==='bow'||att.cd>0||att.guard||att.hp<=0)continue;
-    if(segDist(def.x,def.y,s[0],s[1],s[2],s[3])<def.r){att.cd=att.k==='dagger'?.2:.35;if(att.dash>0&&!def.guard)say(att,'DASH!','#ffd23f');damage(att,def,att.dash>0?att.dmg+Math.max(2,Math.ceil(att.dmg*.6)):att.dmg,def.x,def.y-def.r,att.dash>0);}
+    if(segDist(def.x,def.y,s[0],s[1],s[2],s[3])<def.r+att.wid){att.cd=att.k==='dagger'?.2:.35;if(att.dash>0&&!def.guard)say(att,'DASH!','#ffd23f');damage(att,def,att.dash>0?att.dmg+Math.max(2,Math.ceil(att.dmg*.6)):att.dmg,def.x,def.y-def.r,att.dash>0);}
   }
   for(const a of arrows){a.x+=a.vx*dt;a.y+=a.vy*dt;a.life-=dt;const def=balls[1-a.o];
     if(a.x<0||a.x>W||a.y<0||a.y>W)a.life=0;
 
-    if(def.k!=='bow'){const s=tip(def);if(segDist(a.x,a.y,s[0],s[1],s[2],s[3])<6){a.life=0;burst(a.x,a.y,'#ffd23f',5,200);snd(1600,.03,'square',.03);continue;}}
+    if(def.k!=='bow'){const s=tip(def);if(segDist(a.x,a.y,s[0],s[1],s[2],s[3])<6+def.wid){a.life=0;burst(a.x,a.y,'#ffd23f',5,200);snd(1600,.03,'square',.03);continue;}}
     if(a.life>0&&state==='fight'&&Math.hypot(a.x-def.x,a.y-def.y)<def.r){a.life=0;damage(balls[a.o],def,balls[a.o].dmg,a.x,a.y);}}
   arrows=arrows.filter(a=>a.life>0);
   for(const p of parts){p.x+=p.vx*dt;p.y+=p.vy*dt;p.vx*=.92;p.vy*=.92;p.life-=dt;}parts=parts.filter(p=>p.life>0);
@@ -334,8 +334,8 @@ function drawWeapon(b){
   const steel=cx.createLinearGradient(0,-6,0,6);steel.addColorStop(0,'#ffffff');steel.addColorStop(1,'#9aa6c2');
   if(b.k==='sword'){cx.fillStyle='#6b4b2a';cx.fillRect(r,-3,14,6);cx.fillStyle='#c8a24a';cx.fillRect(r+12,-10,5,20);
     cx.fillStyle=steel;cx.beginPath();cx.moveTo(r+17,-5);cx.lineTo(r+L-12,-5);cx.lineTo(r+L,0);cx.lineTo(r+L-12,5);cx.lineTo(r+17,5);cx.fill();}
-  else if(b.k==='spear'){cx.strokeStyle='#a87444';cx.lineWidth=5;cx.beginPath();cx.moveTo(r,0);cx.lineTo(r+L-14,0);cx.stroke();
-    cx.fillStyle=steel;cx.beginPath();cx.moveTo(r+L-18,-7);cx.lineTo(r+L+4,0);cx.lineTo(r+L-18,7);cx.fill();}
+  else if(b.k==='spear'){const w=b.wid;cx.strokeStyle='#a87444';cx.lineWidth=5+w*.3;cx.beginPath();cx.moveTo(r,0);cx.lineTo(r+L-14,0);cx.stroke();
+    cx.fillStyle=steel;cx.beginPath();cx.moveTo(r+L-18-w,-7-w);cx.lineTo(r+L+4,0);cx.lineTo(r+L-18-w,7+w);cx.fill();}
   else if(b.k==='dagger'){cx.fillStyle='#6b4b2a';cx.fillRect(r,-3,9,6);cx.fillStyle='#c8a24a';cx.fillRect(r+8,-7,4,14);
     cx.fillStyle=steel;cx.beginPath();cx.moveTo(r+12,-4);cx.lineTo(r+L,0);cx.lineTo(r+12,4);cx.fill();}
   else if(b.k==='hammer'){cx.strokeStyle='#a87444';cx.lineWidth=6;cx.beginPath();cx.moveTo(r,0);cx.lineTo(r+L-8,0);cx.stroke();
