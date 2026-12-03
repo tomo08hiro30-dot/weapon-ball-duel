@@ -155,6 +155,8 @@ const STAGES=[{k:'dagger',hp:.8,atk:0},{k:'sword',hp:.9,atk:0},{k:'spear',hp:1,a
   {k:'hammer',hp:1.15,atk:1},{k:'scythe',hp:1.15,atk:1},{k:'dagger',hp:1.3,atk:1},{k:'katana',hp:1,atk:0,boss:1}];
 const UNLOCK={hammer:2,bow:4,scythe:6,katana:8};
 let prog=store.get('prog',{best:0});
+// secret link for the developer: ?zan=k8 unlocks everything on this browser, then the code is removed from the address bar
+if(qs.get('zan')==='k8'){prog.best=STAGES.length;store.set('prog',prog);try{history.replaceState(null,'',location.pathname);}catch(e){}}
 const unlocked=k=>!UNLOCK[k]||prog.best>=UNLOCK[k];
 // the katana stays locked everywhere (even for CPU balls) until the final boss is beaten
 const can=(s,k)=>unlocked(k)||(!human(s)&&k!=='katana');
