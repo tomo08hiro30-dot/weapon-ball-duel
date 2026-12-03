@@ -117,7 +117,7 @@ ja:{tag:'武器を持ったボールが戦う。当てるたびに武器が成�
   score:'スコア {a} - {b}',hits:'命中 {n}回',again:'もう一回',next:'次のラウンド',
   stage:'ステージ {n} / {m}',boss:'ボス',vsEnemy:'相手：{w}',clear:'ステージクリア！',nextStage:'次のステージへ',unlock:'新しい武器「{w}」が使えるようになった！',
   allClear:'全ステージ制覇！',allSub:'ラスボスを倒した！ 最強の武器「刀」が使えるようになった',over:'ゲームオーバー',reached:'ステージ {n} で敗北',
-  cont:'▶ 広告を見てコンティニュー',contFree:'コンティニュー',contNote:'同じステージからやり直せます（1回だけ）',retry:'ステージ1から',
+  cont:'▶ 広告を見てコンティニュー',contFree:'コンティニュー',contNote:'相手の残りHP {hp} のまま再開できます（1回だけ）',retry:'ステージ1から',
   locked:'勝ち抜き戦のステージ{n}をクリアで解放',youTag:'（あなた）',left:'左のボール',right:'右のボール',you:'あなたの武器',stages:'ステージ',
   atk:'攻撃',reach:'リーチ',spin:'回転',arrowsN:'矢 {n}本',drain:'吸収',
   w_sword:'ソード',w_spear:'スピア',w_dagger:'ダガー',w_hammer:'ハンマー',w_bow:'ボウ',w_scythe:'サイス',w_katana:'刀',slash:'斬撃',slashCall:'斬！',lastBoss:'ラスボス',
@@ -131,7 +131,7 @@ en:{tag:'Bouncing balls with weapons. Every hit makes your weapon stronger!',gau
   score:'Score {a} - {b}',hits:'{n} hits',again:'Play again',next:'Next round',
   stage:'Stage {n} / {m}',boss:'BOSS',vsEnemy:'Opponent: {w}',clear:'Stage clear!',nextStage:'Next stage',unlock:'New weapon unlocked: {w}!',
   allClear:'All stages cleared!',allSub:'You beat the final boss! The strongest weapon, Katana, is unlocked',over:'Game over',reached:'Defeated at stage {n}',
-  cont:'▶ Watch an ad to continue',contFree:'Continue',contNote:'Retry the same stage (once per run)',retry:'Start from stage 1',
+  cont:'▶ Watch an ad to continue',contFree:'Continue',contNote:'Resume with the opponent at {hp} HP (once per run)',retry:'Start from stage 1',
   locked:'Clear Gauntlet stage {n} to unlock',youTag:' (You)',left:'Left ball',right:'Right ball',you:'Your weapon',stages:'Stages',
   atk:'ATK',reach:'Reach',spin:'Spin',arrowsN:'{n} arrows',drain:'Drain',
   w_sword:'Sword',w_spear:'Spear',w_dagger:'Dagger',w_hammer:'Hammer',w_bow:'Bow',w_scythe:'Scythe',w_katana:'Katana',slash:'Slash',slashCall:'SLASH!',lastBoss:'FINAL BOSS',
@@ -201,7 +201,7 @@ function mk(i,k,o){o=o||{};
 function setup(full){
   if(full)wins=[0,0];
   const st=gaunt?STAGES[gaunt.stage]:null;if(st)pick[1]=st.k;
-  balls=[mk(0,pick[0]),mk(1,pick[1],st)];arrows=[];slashes=[];parts=[];texts=[];hitstop=0;shake=0;heal=null;healT=6;
+  balls=[mk(0,pick[0]),mk(1,pick[1],st)];if(st&&gaunt.eHp)balls[1].hp=Math.min(balls[1].mhp,gaunt.eHp);arrows=[];slashes=[];parts=[];texts=[];hitstop=0;shake=0;heal=null;healT=6;
   if(state!=='ready'){state='ready';}
   if(state==='ready')showReady();
   hud();renderPick();draw();$('pause').disabled=true;$('spd').hidden=mode!==0;
@@ -488,11 +488,12 @@ function showResult(wi,done){
       if(n>prog.best){prog.best=n;store.set('prog',prog);}
       if(n>=STAGES.length){ov(tr('allClear'),'#ffd23f',tr('allSub'),[{t:tr('retry'),c:'go',f:()=>{gaunt={stage:0,cont:false};again();}},{t:tr('menu'),f:showMenu}]);return;}
       ov(tr('clear'),COLS[0],newly?tr('unlock',{w:WEAP[newly].name}):tr('hits',{n:w.hits})+' ・ HP '+Math.ceil(w.hp),
-        [{t:tr('nextStage'),c:'go',f:()=>{gaunt.stage++;again();}},{t:tr('menu'),f:showMenu}]);return;}
-    const b=[];
-    if(!gaunt.cont)b.push({t:SDK?tr('cont'):tr('contFree'),c:'ad',f:()=>P.reward().then(ok=>{if(ok){gaunt.cont=true;state='ready';setup(true);}})});
+        [{t:tr('nextStage'),c:'go',f:()=>{gaunt.stage++;gaunt.eHp=0;again();}},{t:tr('menu'),f:showMenu}]);return;}
+    // continuing keeps the opponent's remaining HP, so the damage you dealt isn't wasted
+    const b=[],eHp=Math.max(1,Math.ceil(balls[1].hp));
+    if(!gaunt.cont)b.push({t:SDK?tr('cont'):tr('contFree'),c:'ad',f:()=>P.reward().then(ok=>{if(ok){gaunt.cont=true;gaunt.eHp=eHp;state='ready';setup(true);}})});
     b.push({t:tr('retry'),c:gaunt.cont?'go':'',f:()=>{gaunt={stage:0,cont:false};again();}},{t:tr('menu'),f:showMenu});
-    ov(tr('over'),COLS[1],tr('reached',{n:gaunt.stage+1})+(gaunt.cont?'':' ・ '+tr('contNote')),b);return;}
+    ov(tr('over'),COLS[1],tr('reached',{n:gaunt.stage+1})+(gaunt.cont?'':' ・ '+tr('contNote',{hp:eHp})),b);return;}
   const who=mode===2?(wi?tr('p2'):tr('p1')):mode===1?(wi===0?tr('youWin'):tr('youLose')):'';
   const sc=target>1?tr('score',{a:wins[0],b:wins[1]}):'';
   if(done)ov(tr('win',{w:w.name||WEAP[w.k].name}),COLS[wi],[who,sc,tr('hits',{n:w.hits})+' ・ '+statTxt(w)].filter(Boolean).join(' ・ '),
