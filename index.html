@@ -111,7 +111,7 @@ let LANG=qs.get('lang')||store.get('lang',null)||(/^ja/i.test(navigator.language
 const TX={
 ja:{tag:'武器を持ったボールが戦う。当てるたびに武器が成長！',gaunt:'勝ち抜き戦',best:'最高記録：ステージ{n}',bestAll:'全ステージ制覇済み',
   vsCPU:'1P vs CPU',vs2P:'1P vs 2P',watch:'CPU vs CPU（観戦）',fmt1:'1本勝負',fmtN:'{n}本先取',gimOn:'ギミック ON',gimOff:'ギミック OFF',help:'あそびかた',lang:'English',
-  ready:'READY?',hintPick:'左右で武器を選んでスタート',hintG:'左で自分の武器を選んでスタート',fight:'FIGHT!',menu:'メニュー',random:'おまかせ武器',back:'もどる',
+  ready:'READY?',hintPick:'左右で武器を選んでスタート',hintG:'左で自分の武器を選んでスタート。Q（スマホは自分のボールをタップ）で武器の回転を反転できる',fight:'FIGHT!',menu:'メニュー',random:'おまかせ武器',back:'もどる',
   paused:'一時停止',resume:'再開',restart:'やり直し',pauseHint:'Esc / P キーでも再開できます',
   win:'{w} の勝ち！',round:'{w} がラウンド獲得',youWin:'あなたの勝利！',youLose:'あなたの負け…',p1:'1Pの勝利！',p2:'2Pの勝利！',
   score:'スコア {a} - {b}',hits:'命中 {n}回',again:'もう一回',next:'次のラウンド',
@@ -125,7 +125,7 @@ ja:{tag:'武器を持ったボールが戦う。当てるたびに武器が成�
   helpHtml:'<table><tr><th></th><th>移動</th><th>ダッシュ</th><th>ガード（長押し）</th><th>回転反転</th></tr><tr><td>1P</td><td>WASD</td><td>スペース / F</td><td>E / 左Shift</td><td>Q</td></tr><tr><td>2P</td><td>矢印キー</td><td>Enter</td><td>/ / 右Shift</td><td>.（ピリオド）</td></tr><tr><td>タッチ</td><td>ボールの近くでドラッグ</td><td>タップ</td><td>動かさずに長押し</td><td>自分のボールをタップ</td></tr></table><p><b>ダッシュ</b>：1.5秒に1回（黄色い輪が満タンで使える）。ダッシュ中の命中はダメージアップ。ガード中の相手に当てるとガードクラッシュ。<br><b>ガード</b>：受けるダメージが半分。始めた直後に受けるとジャストガードでダメージ0、さらに2秒以内の次の攻撃が<b>カウンター</b>（ダメージアップ・オレンジの輪）。ゲージが尽きるとガードブレイク。<br><b>回転反転</b>：武器の回る向きを逆にする（0.6秒に1回）。相手に向けて振り返そう。<br><b>ギミック</b>：赤いトゲは3ダメージ、中央のバンパーははじき返す、緑の回復アイテムでHP+6。<br>Esc / P で一時停止。</p>'},
 en:{tag:'Bouncing balls with weapons. Every hit makes your weapon stronger!',gaunt:'Gauntlet',best:'Best: Stage {n}',bestAll:'All stages cleared',
   vsCPU:'1P vs CPU',vs2P:'1P vs 2P',watch:'CPU vs CPU (watch)',fmt1:'Single round',fmtN:'First to {n}',gimOn:'Hazards ON',gimOff:'Hazards OFF',help:'How to play',lang:'日本語',
-  ready:'READY?',hintPick:'Pick a weapon for each side, then fight',hintG:'Pick your weapon on the left, then fight',fight:'FIGHT!',menu:'Menu',random:'Random weapons',back:'Back',
+  ready:'READY?',hintPick:'Pick a weapon for each side, then fight',hintG:'Pick your weapon on the left, then fight. Press Q (or tap your ball) to reverse your spin',fight:'FIGHT!',menu:'Menu',random:'Random weapons',back:'Back',
   paused:'Paused',resume:'Resume',restart:'Restart',pauseHint:'Press Esc / P to resume',
   win:'{w} wins!',round:'{w} takes the round',youWin:'You win!',youLose:'You lose...',p1:'1P wins!',p2:'2P wins!',
   score:'Score {a} - {b}',hits:'{n} hits',again:'Play again',next:'Next round',
@@ -151,8 +151,9 @@ for(const k in WEAP)Object.defineProperties(WEAP[k],{name:{get:()=>tr('w_'+k)},d
 const KEYS=Object.keys(WEAP);
 const BUMP={x:300,y:300,r:34};
 // Gauntlet: 8 stages against stronger and stronger CPUs. Clearing stages unlocks weapons.
-const STAGES=[{k:'dagger',hp:.8,atk:0},{k:'sword',hp:.9,atk:0},{k:'spear',hp:1,atk:0},{k:'bow',hp:1,atk:0},
-  {k:'hammer',hp:1.15,atk:1},{k:'scythe',hp:1.15,atk:1},{k:'dagger',hp:1.3,atk:1},{k:'katana',hp:1,atk:0,boss:1}];
+// rv: how often the CPU uses spin-reverse (0 = never, 1 = full) so beginners can learn it on early stages
+const STAGES=[{k:'dagger',hp:.8,atk:0,rv:0},{k:'sword',hp:.9,atk:0,rv:0},{k:'spear',hp:1,atk:0,rv:.25},{k:'bow',hp:1,atk:0,rv:.4},
+  {k:'hammer',hp:1.15,atk:1,rv:.6},{k:'scythe',hp:1.15,atk:1,rv:.8},{k:'dagger',hp:1.3,atk:1,rv:1},{k:'katana',hp:1,atk:0,boss:1,rv:1}];
 const CPU_BOW={keep:250,back:420,side:160,center:.6,flee:130,rev:.6};
 const RCD=.6,CTR=2,MAXCONT=5; // spin-reverse cooldown, counter window (s)
  // ad continues per Gauntlet run
@@ -301,7 +302,7 @@ function step(dt){
         b.vx+=(W/2-b.x)*CPU_BOW.center*dt;b.vy+=(W/2-b.y)*CPU_BOW.center*dt;
       }else{b.vx+=ux*190*fs*dt;b.vy+=uy*190*fs*dt;}
       if(fight&&!b.guard&&b.rcd<=0&&(om<230||b.k==='bow')){let d=Math.atan2(uy,ux)-b.ang;d=Math.atan2(Math.sin(d),Math.cos(d));
-        if(Math.sign(d)!==b.dir&&Math.abs(d)>.7&&Math.random()<dt*(b.k==='bow'?CPU_BOW.rev:3))rev(b);}
+        if(Math.sign(d)!==b.dir&&Math.abs(d)>.7&&Math.random()<dt*(b.k==='bow'?CPU_BOW.rev:3)*(gaunt?STAGES[gaunt.stage].rv:1))rev(b);}
       if(heal&&b.hp<b.mhp*.6){const hx=heal.x-b.x,hy=heal.y-b.y,hm=Math.hypot(hx,hy)||1;b.vx+=hx/hm*120*dt;b.vy+=hy/hm*120*dt;}
       if(fight&&!b.guard&&b.dcd<=0&&Math.random()<dt*.9){
         if(b.k==='bow'&&o.k!=='bow'){if(om<CPU_BOW.flee)dash(b,-ux,-uy);}else if(om<240)dash(b,ux,uy);}
