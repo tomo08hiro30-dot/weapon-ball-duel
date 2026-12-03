@@ -71,7 +71,7 @@ button.ad{background:#1f7a3a;border-color:#3fbf6a;color:#fff}
   .side{display:contents}
   #side0 .hpbox{grid-area:h0}#side1 .hpbox{grid-area:h1}#side0 .pickbox{grid-area:p0}#side1 .pickbox{grid-area:p1}
   .ring{grid-area:ring}
-  .grid{grid-template-columns:repeat(3,1fr);gap:4px}
+  .grid{grid-template-columns:repeat(4,1fr);gap:4px}
   .w{min-height:46px;font-size:11px}.w svg{width:22px;height:22px}
   .pickbox h3{display:none}.desc{min-height:30px;font-size:11px;margin-top:4px}
   .nm{font-size:13px}
@@ -116,12 +116,12 @@ ja:{tag:'武器を持ったボールが戦う。当てるたびに武器が成�
   win:'{w} の勝ち！',round:'{w} がラウンド獲得',youWin:'あなたの勝利！',youLose:'あなたの負け…',p1:'1Pの勝利！',p2:'2Pの勝利！',
   score:'スコア {a} - {b}',hits:'命中 {n}回',again:'もう一回',next:'次のラウンド',
   stage:'ステージ {n} / {m}',boss:'ボス',vsEnemy:'相手：{w}',clear:'ステージクリア！',nextStage:'次のステージへ',unlock:'新しい武器「{w}」が使えるようになった！',
-  allClear:'全ステージ制覇！',allSub:'おめでとう！ 全6種の武器が使えます',over:'ゲームオーバー',reached:'ステージ {n} で敗北',
+  allClear:'全ステージ制覇！',allSub:'ラスボスを倒した！ 最強の武器「刀」が使えるようになった',over:'ゲームオーバー',reached:'ステージ {n} で敗北',
   cont:'▶ 広告を見てコンティニュー',contFree:'コンティニュー',contNote:'同じステージからやり直せます（1回だけ）',retry:'ステージ1から',
   locked:'勝ち抜き戦のステージ{n}をクリアで解放',youTag:'（あなた）',left:'左のボール',right:'右のボール',you:'あなたの武器',stages:'ステージ',
   atk:'攻撃',reach:'リーチ',spin:'回転',arrowsN:'矢 {n}本',drain:'吸収',
-  w_sword:'ソード',w_spear:'スピア',w_dagger:'ダガー',w_hammer:'ハンマー',w_bow:'ボウ',w_scythe:'サイス',
-  d_sword:'命中で攻撃力+1',d_spear:'命中でリーチ+10・攻撃範囲が広がる、3回ごとに攻撃+1',d_dagger:'連続ヒット。命中で回転と攻撃が成長',d_hammer:'重い一撃。命中で攻撃+2、そのかわりHPが少ない',d_bow:'矢を連射。命中で矢+1本（最大10本）',d_scythe:'命中でHP吸収、3回ごとに吸収量+1。2回ごとに攻撃+1',
+  w_sword:'ソード',w_spear:'スピア',w_dagger:'ダガー',w_hammer:'ハンマー',w_bow:'ボウ',w_scythe:'サイス',w_katana:'刀',slash:'斬撃',slashCall:'斬！',lastBoss:'ラスボス',
+  d_sword:'命中で攻撃力+1',d_katana:'最強の武器。動きが速く、ゲージがたまると斬撃を放つ。命中ごとに斬撃の数+1',lockedBoss:'勝ち抜き戦のラスボスを倒すと解放',d_spear:'命中でリーチ+10・攻撃範囲が広がる、3回ごとに攻撃+1',d_dagger:'連続ヒット。命中で回転と攻撃が成長',d_hammer:'重い一撃。命中で攻撃+2、そのかわりHPが少ない',d_bow:'矢を連射。命中で矢+1本（最大10本）',d_scythe:'命中でHP吸収、3回ごとに吸収量+1。2回ごとに攻撃+1',
   helpHtml:'<table><tr><th></th><th>移動</th><th>ダッシュ</th><th>ガード（長押し）</th></tr><tr><td>1P</td><td>WASD</td><td>スペース / F</td><td>E / 左Shift</td></tr><tr><td>2P</td><td>矢印キー</td><td>Enter</td><td>/ / 右Shift</td></tr><tr><td>タッチ</td><td>ボールの近くでドラッグ</td><td>タップ</td><td>動かさずに長押し</td></tr></table><p><b>ダッシュ</b>：1.5秒に1回（黄色い輪が満タンで使える）。ダッシュ中の命中はダメージアップ。ガード中の相手に当てるとガードクラッシュ。<br><b>ガード</b>：受けるダメージが半分。始めた直後に受けるとジャストガードでダメージ0。ゲージが尽きるとガードブレイク。<br><b>ギミック</b>：赤いトゲは3ダメージ、中央のバンパーははじき返す、緑の回復アイテムでHP+6。<br>Esc / P で一時停止。</p>'},
 en:{tag:'Bouncing balls with weapons. Every hit makes your weapon stronger!',gaunt:'Gauntlet',best:'Best: Stage {n}',bestAll:'All stages cleared',
   vsCPU:'1P vs CPU',vs2P:'1P vs 2P',watch:'CPU vs CPU (watch)',fmt1:'Single round',fmtN:'First to {n}',gimOn:'Hazards ON',gimOff:'Hazards OFF',help:'How to play',lang:'日本語',
@@ -130,12 +130,12 @@ en:{tag:'Bouncing balls with weapons. Every hit makes your weapon stronger!',gau
   win:'{w} wins!',round:'{w} takes the round',youWin:'You win!',youLose:'You lose...',p1:'1P wins!',p2:'2P wins!',
   score:'Score {a} - {b}',hits:'{n} hits',again:'Play again',next:'Next round',
   stage:'Stage {n} / {m}',boss:'BOSS',vsEnemy:'Opponent: {w}',clear:'Stage clear!',nextStage:'Next stage',unlock:'New weapon unlocked: {w}!',
-  allClear:'All stages cleared!',allSub:'Congratulations! All 6 weapons are unlocked',over:'Game over',reached:'Defeated at stage {n}',
+  allClear:'All stages cleared!',allSub:'You beat the final boss! The strongest weapon, Katana, is unlocked',over:'Game over',reached:'Defeated at stage {n}',
   cont:'▶ Watch an ad to continue',contFree:'Continue',contNote:'Retry the same stage (once per run)',retry:'Start from stage 1',
   locked:'Clear Gauntlet stage {n} to unlock',youTag:' (You)',left:'Left ball',right:'Right ball',you:'Your weapon',stages:'Stages',
   atk:'ATK',reach:'Reach',spin:'Spin',arrowsN:'{n} arrows',drain:'Drain',
-  w_sword:'Sword',w_spear:'Spear',w_dagger:'Dagger',w_hammer:'Hammer',w_bow:'Bow',w_scythe:'Scythe',
-  d_sword:'Each hit: ATK +1',d_spear:'Each hit: reach +10 and a wider hit area, ATK +1 every 3 hits',d_dagger:'Rapid hits. Spin and ATK grow',d_hammer:'Heavy blows. Each hit: ATK +2, but less HP',d_bow:'Fires arrows. Each hit: +1 arrow (max 10)',d_scythe:'Hits drain HP; drain +1 every 3 hits. ATK +1 every 2 hits',
+  w_sword:'Sword',w_spear:'Spear',w_dagger:'Dagger',w_hammer:'Hammer',w_bow:'Bow',w_scythe:'Scythe',w_katana:'Katana',slash:'Slash',slashCall:'SLASH!',lastBoss:'FINAL BOSS',
+  d_sword:'Each hit: ATK +1',d_katana:'The strongest. Fast; fires slash waves when charged. Each hit: +1 slash',lockedBoss:'Beat the Gauntlet final boss to unlock',d_spear:'Each hit: reach +10 and a wider hit area, ATK +1 every 3 hits',d_dagger:'Rapid hits. Spin and ATK grow',d_hammer:'Heavy blows. Each hit: ATK +2, but less HP',d_bow:'Fires arrows. Each hit: +1 arrow (max 10)',d_scythe:'Hits drain HP; drain +1 every 3 hits. ATK +1 every 2 hits',
   helpHtml:'<table><tr><th></th><th>Move</th><th>Dash</th><th>Guard (hold)</th></tr><tr><td>1P</td><td>WASD</td><td>Space / F</td><td>E / Left Shift</td></tr><tr><td>2P</td><td>Arrow keys</td><td>Enter</td><td>/ / Right Shift</td></tr><tr><td>Touch</td><td>Drag near your ball</td><td>Tap</td><td>Press and hold still</td></tr></table><p><b>Dash</b>: once every 1.5 s (when the yellow ring is full). Dash hits deal extra damage and crush guards.<br><b>Guard</b>: halves damage. Guard right before a hit for a Just Guard (no damage). An empty gauge means Guard Break.<br><b>Hazards</b>: red spikes deal 3 damage, the bumper bounces you away, green pickups heal 6 HP.<br>Esc / P to pause.</p>'}};
 const tr=(k,o)=>{let s=(TX[LANG]&&TX[LANG][k]!=null)?TX[LANG][k]:(TX.en[k]!=null?TX.en[k]:k);if(o)for(const n in o)s=s.split('{'+n+'}').join(o[n]);return s;};
 const WEAP={
@@ -144,19 +144,22 @@ const WEAP={
   dagger:{len:46,dmg:2,spin:6,kb:120},
   hammer:{len:66,dmg:4,spin:1.9,kb:380,hp:40},
   bow:{len:30,dmg:3,spin:2.4,kb:90},
-  scythe:{len:72,dmg:3,spin:3.2,kb:180}
+  scythe:{len:72,dmg:3,spin:3.2,kb:180},
+  katana:{len:75,dmg:2,spin:3.5,kb:220,ct:8,hc:.18,sl:1,fast:1.25,mx:7,fan:.26}
 };
 for(const k in WEAP)Object.defineProperties(WEAP[k],{name:{get:()=>tr('w_'+k)},desc:{get:()=>tr('d_'+k)}});
 const KEYS=Object.keys(WEAP);
 const BUMP={x:300,y:300,r:34};
 // Gauntlet: 8 stages against stronger and stronger CPUs. Clearing stages unlocks weapons.
 const STAGES=[{k:'dagger',hp:.8,atk:0},{k:'sword',hp:.9,atk:0},{k:'spear',hp:1,atk:0},{k:'bow',hp:1,atk:0},
-  {k:'hammer',hp:1.15,atk:1},{k:'scythe',hp:1.15,atk:1},{k:'dagger',hp:1.3,atk:1},{k:'sword',hp:1.7,atk:2,boss:1}];
-const UNLOCK={hammer:2,bow:4,scythe:6};
+  {k:'hammer',hp:1.15,atk:1},{k:'scythe',hp:1.15,atk:1},{k:'dagger',hp:1.3,atk:1},{k:'katana',hp:1,atk:0,boss:1}];
+const UNLOCK={hammer:2,bow:4,scythe:6,katana:8};
 let prog=store.get('prog',{best:0});
 const unlocked=k=>!UNLOCK[k]||prog.best>=UNLOCK[k];
+// the katana stays locked everywhere (even for CPU balls) until the final boss is beaten
+const can=(s,k)=>unlocked(k)||(!human(s)&&k!=='katana');
 let gaunt=null,opt=store.get('opt',{target:2,gim:true});
-let pick=['sword','spear'],mode=0,speed=1,state='menu',balls=[],arrows=[],parts=[],texts=[],hitstop=0,shake=0,keys={},ptrs={},actx=null,last=0;
+let pick=['sword','spear'],mode=0,speed=1,state='menu',balls=[],arrows=[],slashes=[],parts=[],texts=[],hitstop=0,shake=0,keys={},ptrs={},actx=null,last=0;
 let target=2,wins=[0,0],gim=true,heal=null,healT=6,bumpFlash=0,muted=false,adOn=false;
 
 function icon(k){
@@ -165,7 +168,8 @@ function icon(k){
   dagger:'<path d="M14 26 28 12l2 2-14 14z" fill="#dfe6f5"/><path d="M10 26l6 6" stroke="#c8a24a" stroke-width="3"/><path d="M9 31l-3 3" stroke="#6b4b2a" stroke-width="3"/>',
   hammer:'<path d="M8 32 24 16" stroke="#a87444" stroke-width="4"/><rect x="20" y="4" width="10" height="20" rx="2" transform="rotate(45 25 14)" fill="#8f98ad"/>',
   bow:'<path d="M10 6q24 14 0 28" stroke="#a87444" stroke-width="3" fill="none"/><path d="M10 6v28" stroke="#ddd" stroke-width="1"/><path d="M8 20h24l-4-3m4 3-4 3" stroke="#dfe6f5" stroke-width="2" fill="none"/>',
-  scythe:'<path d="M10 34 26 8" stroke="#a87444" stroke-width="3"/><path d="M26 8q-14-2-20 10 10-6 20-6z" fill="#b9a7ff"/>'}[k];
+  scythe:'<path d="M10 34 26 8" stroke="#a87444" stroke-width="3"/><path d="M26 8q-14-2-20 10 10-6 20-6z" fill="#b9a7ff"/>',
+  katana:'<path d="M6 34 12 28" stroke="#2a2340" stroke-width="4"/><ellipse cx="13" cy="27" rx="2" ry="5" transform="rotate(45 13 27)" fill="#c8a24a"/><path d="M14 26Q27 17 35 4Q31 19 16 28z" fill="#dfe6f5"/>'}[k];
   return '<svg viewBox="0 0 40 40" aria-hidden="true">'+m+'</svg>';
 }
 const human=s=>s===0?mode>=1:mode===2;
@@ -175,26 +179,26 @@ function renderPick(){
       $('g1').innerHTML=STAGES.map((st,i)=>`<button class="w${i===gaunt.stage?' cur':i<gaunt.stage?' done':''}" tabindex="-1">${icon(st.k)}<b>${st.boss?tr('boss'):i+1}</b></button>`).join('');
       const st=STAGES[gaunt.stage];$('d1').textContent=tr('vsEnemy',{w:WEAP[st.k].name})+' — '+WEAP[st.k].desc;return;}
     $('h'+s).textContent=gaunt?tr('you'):s?tr('right'):tr('left');
-    $('g'+s).innerHTML=KEYS.map(k=>{const lk=human(s)&&!unlocked(k);
+    $('g'+s).innerHTML=KEYS.map(k=>{const lk=!can(s,k);
       return `<button class="w${pick[s]===k?' sel':''}${lk?' lock':''}" data-s="${s}" data-k="${k}">${icon(k)}<b>${WEAP[k].name}</b></button>`;}).join('');
     $('d'+s).textContent=WEAP[pick[s]].desc;});
 }
 document.querySelectorAll('.grid').forEach(g=>g.addEventListener('click',e=>{const b=e.target.closest('.w');if(!b||!b.dataset.k)return;
   const s=+b.dataset.s,k=b.dataset.k;
   if(state==='fight'||state==='pause'||state==='menu')return;
-  if(human(s)&&!unlocked(k)){$('d'+s).textContent='🔒 '+tr('locked',{n:UNLOCK[k]});return;}
+  if(!can(s,k)){$('d'+s).textContent='🔒 '+(k==='katana'?tr('lockedBoss'):tr('locked',{n:UNLOCK[k]}));return;}
   pick[s]=k;state='ready';setup(true);}));
 
 function mk(i,k,o){o=o||{};
   const d=WEAP[k],a=Math.random()*Math.PI*2,mh=Math.round((d.hp||MAXHP)*(o.hp||1));
   return {i,k,x:i?440:160,y:300+(Math.random()*120-60),vx:Math.cos(a)*240*(i?-1:1),vy:Math.sin(a)*240,r:o.boss?48:38,hp:mh,mhp:mh,
-    ang:Math.random()*6.28,dir:i?-1:1,spin:d.spin,len:d.len,dmg:d.dmg+(o.atk||0),kb:d.kb,arrows:1,fire:1,lifesteal:1,wid:0,hits:0,flash:0,cd:0,pcd:0,dcd:1,dash:0,trail:[],
+    ang:Math.random()*6.28,dir:i?-1:1,spin:d.spin,len:d.len,dmg:d.dmg+(o.atk||0),kb:d.kb,arrows:1,fire:1,lifesteal:1,wid:0,sp:0,sn:1,hits:0,flash:0,cd:0,pcd:0,dcd:1,dash:0,trail:[],
     guard:false,gst:GMAX,gbreak:0,gt:0,cpuG:0,spk:0};
 }
 function setup(full){
   if(full)wins=[0,0];
   const st=gaunt?STAGES[gaunt.stage]:null;if(st)pick[1]=st.k;
-  balls=[mk(0,pick[0]),mk(1,pick[1],st)];arrows=[];parts=[];texts=[];hitstop=0;shake=0;heal=null;healT=6;
+  balls=[mk(0,pick[0]),mk(1,pick[1],st)];arrows=[];slashes=[];parts=[];texts=[];hitstop=0;shake=0;heal=null;healT=6;
   if(state!=='ready'){state='ready';}
   if(state==='ready')showReady();
   hud();renderPick();draw();$('pause').disabled=true;$('spd').hidden=mode!==0;
@@ -207,7 +211,7 @@ function hud(){
     $('p'+i).textContent=target>1?'★'.repeat(wins[i])+'☆'.repeat(target-wins[i]):'';});
 }
 function statTxt(b){const A=tr('atk')+' '+b.dmg;
-  return {sword:A,spear:A+' ・ '+tr('reach')+' '+Math.round(b.len),dagger:A+' ・ '+tr('spin')+' '+b.spin.toFixed(1),hammer:A,bow:tr('arrowsN',{n:b.arrows}),scythe:A+' ・ '+tr('drain')+' '+b.lifesteal}[b.k];}
+  return {sword:A,spear:A+' ・ '+tr('reach')+' '+Math.round(b.len),dagger:A+' ・ '+tr('spin')+' '+b.spin.toFixed(1),hammer:A,bow:tr('arrowsN',{n:b.arrows}),scythe:A+' ・ '+tr('drain')+' '+b.lifesteal,katana:A+' ・ '+tr('slash')+'×'+b.sn+' '+Math.floor(b.sp*100)+'%'}[b.k];}
 
 function tip(b){const c=Math.cos(b.ang),s=Math.sin(b.ang);return [b.x+c*(b.r-4),b.y+s*(b.r-4),b.x+c*(b.r+b.len),b.y+s*(b.r+b.len)];}
 function segDist(px,py,x1,y1,x2,y2){const dx=x2-x1,dy=y2-y1,t=Math.max(0,Math.min(1,((px-x1)*dx+(py-y1)*dy)/(dx*dx+dy*dy)));return Math.hypot(px-x1-t*dx,py-y1-t*dy);}
@@ -242,6 +246,7 @@ function damage(att,def,amt,x,y,dashHit){
     if(att.k==='spear'){att.len=Math.min(230,att.len+10);att.wid=Math.min(16,att.wid+2);if(att.hits%3===0)att.dmg+=1;}
     if(att.k==='dagger'){att.spin=Math.min(14,att.spin+0.8);if(att.hits%2===0)att.dmg+=1;}
     if(att.k==='bow')att.arrows=Math.min(10,att.arrows+1);
+    if(att.k==='katana'){if(att.hits%2===0)att.dmg+=1;att.sp=Math.min(1,att.sp+WEAP.katana.hc);att.sn=Math.min(WEAP.katana.mx,att.sn+1);}
     if(att.k==='scythe'){if(att.hits%2===0)att.dmg+=1;att.hp=Math.min(att.mhp,att.hp+att.lifesteal);texts.push({x:att.x,y:att.y-40,t:'+'+att.lifesteal,life:.8,col:'#9dff9d'});if(att.hits%3===0)att.lifesteal+=1;}}
   hud();
   if(def.hp<=0)end(1-def.i);
@@ -263,6 +268,7 @@ function cpuGuard(b,o,dt){
   let threat=false;
   if(o.k!=='bow'&&o.cd<=0){const s=tip(o);threat=segDist(b.x,b.y,s[0],s[1],s[2],s[3])<b.r+30;}
   else if(o.k==='bow')threat=arrows.some(a=>a.o===o.i&&Math.hypot(a.x-b.x,a.y-b.y)<110&&((b.x-a.x)*a.vx+(b.y-a.y)*a.vy)>0);
+  if(!threat&&o.k==='katana')threat=slashes.some(s=>s.o===o.i&&Math.hypot(s.x-b.x,s.y-b.y)<150&&((b.x-s.x)*s.vx+(b.y-s.y)*s.vy)>0);
   if(threat&&Math.random()<dt*2.5){b.cpuG=.3+Math.random()*.25;return true;}
   return false;}
 
@@ -278,11 +284,11 @@ function step(dt){
     if(!b.guard)b.ang+=b.spin*b.dir*dt;
     b.flash=Math.max(0,b.flash-dt);b.cd=Math.max(0,b.cd-dt);b.pcd=Math.max(0,b.pcd-dt);b.dcd=Math.max(0,b.dcd-dt);b.spk=Math.max(0,b.spk-dt);
     b.dash-=dt;if(b.dash>0)b.trail.push([b.x,b.y]);if(b.trail.length>8||(b.dash<=0&&b.trail.length))b.trail.shift();
-    const base=b.guard?170:290;
+    const fs=b.k==='katana'?WEAP.katana.fast:1,base=(b.guard?170:290)*fs;
     if(ctrl){const[ax,ay]=input(b);
       b.vx+=ax*1300*dt;b.vy+=ay*1300*dt;let sp=Math.hypot(b.vx,b.vy)||1;
-      const tg=(ax||ay)?Math.min(b.guard?220:400,Math.max(b.guard?150:210,sp)):base+(sp-base)*Math.pow(.3,dt);if(b.dash<=0){b.vx*=tg/sp;b.vy*=tg/sp;}
-    }else{const ox=o.x-b.x,oy=o.y-b.y,om=Math.hypot(ox,oy)||1;b.vx+=ox/om*190*dt;b.vy+=oy/om*190*dt;
+      const tg=(ax||ay)?Math.min((b.guard?220:400)*fs,Math.max((b.guard?150:210)*fs,sp)):base+(sp-base)*Math.pow(.3,dt);if(b.dash<=0){b.vx*=tg/sp;b.vy*=tg/sp;}
+    }else{const ox=o.x-b.x,oy=o.y-b.y,om=Math.hypot(ox,oy)||1;b.vx+=ox/om*190*fs*dt;b.vy+=oy/om*190*fs*dt;
       if(heal&&b.hp<b.mhp*.6){const hx=heal.x-b.x,hy=heal.y-b.y,hm=Math.hypot(hx,hy)||1;b.vx+=hx/hm*120*dt;b.vy+=hy/hm*120*dt;}
       if(fight&&!b.guard&&b.dcd<=0&&om<240&&Math.random()<dt*.9)dash(b,ox/om,oy/om);
       const sp=Math.hypot(b.vx,b.vy)||1,t=base+(sp-base)*Math.pow(.2,dt);if(b.dash<=0){b.vx*=t/sp;b.vy*=t/sp;}}
@@ -299,6 +305,11 @@ function step(dt){
       if(heal&&Math.hypot(heal.x-b.x,heal.y-b.y)<b.r+14&&b.hp>0&&state==='fight'){const h=Math.min(6,b.mhp-b.hp);b.hp+=h;
         texts.push({x:b.x,y:b.y-50,t:'+'+Math.round(h),life:.8,col:'#9dff9d'});burst(heal.x,heal.y,'#9dff9d',16,220);snd(880,.15,'triangle',.08);heal=null;healT=9;hud();}
     }
+    if(b.k==='katana'&&b.hp>0&&state==='fight'){b.sp=Math.min(1,b.sp+dt/WEAP.katana.ct);
+      if(b.sp>=1&&!b.guard){const a=Math.atan2(o.y-b.y,o.x-b.x);b.sp=0;
+        for(let j=0;j<b.sn;j++){const q=a+(j-(b.sn-1)/2)*WEAP.katana.fan;
+          slashes.push({x:b.x+Math.cos(q)*(b.r+12),y:b.y+Math.sin(q)*(b.r+12),vx:Math.cos(q)*470,vy:Math.sin(q)*470,a:q,o:b.i,life:1.4});}
+        say(b,tr('slashCall')+(b.sn>1?' ×'+b.sn:''),'#9be7ff');burst(b.x+Math.cos(a)*b.r,b.y+Math.sin(a)*b.r,'#9be7ff',16,300);snd(1300,.3,'sawtooth',.08);}}
     if(b.k==='bow'&&!b.guard&&b.hp>0){b.fire-=dt;if(b.fire<=0){b.fire=.65;
       for(let j=0;j<b.arrows;j++){const a=b.ang+(j-(b.arrows-1)/2)*.12;arrows.push({x:b.x+Math.cos(a)*(b.r+20),y:b.y+Math.sin(a)*(b.r+20),vx:Math.cos(a)*520,vy:Math.sin(a)*520,o:b.i,life:2});}
       snd(700,.05,'triangle',.05);}}
@@ -323,6 +334,10 @@ function step(dt){
     if(def.k!=='bow'){const s=tip(def);if(segDist(a.x,a.y,s[0],s[1],s[2],s[3])<6+def.wid){a.life=0;burst(a.x,a.y,'#ffd23f',5,200);snd(1600,.03,'square',.03);continue;}}
     if(a.life>0&&state==='fight'&&Math.hypot(a.x-def.x,a.y-def.y)<def.r){a.life=0;damage(balls[a.o],def,balls[a.o].dmg,a.x,a.y);}}
   arrows=arrows.filter(a=>a.life>0);
+  for(const s of slashes){s.x+=s.vx*dt;s.y+=s.vy*dt;s.life-=dt;const def=balls[1-s.o];
+    if(s.x<-40||s.x>W+40||s.y<-40||s.y>W+40)s.life=0;
+    if(s.life>0&&state==='fight'&&Math.hypot(s.x-def.x,s.y-def.y)<def.r+22){s.life=0;burst(s.x,s.y,'#e8f7ff',14,300);damage(balls[s.o],def,balls[s.o].dmg+WEAP.katana.sl,s.x,s.y);}}
+  slashes=slashes.filter(s=>s.life>0);
   for(const p of parts){p.x+=p.vx*dt;p.y+=p.vy*dt;p.vx*=.92;p.vy*=.92;p.life-=dt;}parts=parts.filter(p=>p.life>0);
   for(const t of texts){t.y-=40*dt;t.life-=dt;}texts=texts.filter(t=>t.life>0);
   shake*=Math.pow(.02,dt);
@@ -342,6 +357,9 @@ function drawWeapon(b){
     cx.fillStyle='#8f98ad';cx.fillRect(r+L-16,-18,22,36);cx.fillStyle='#c6cde0';cx.fillRect(r+L-16,-18,22,6);}
   else if(b.k==='bow'){cx.strokeStyle='#a87444';cx.lineWidth=5;cx.beginPath();cx.arc(r+4,0,26,-1.2,1.2);cx.stroke();
     cx.strokeStyle='#eee';cx.lineWidth=1.5;cx.beginPath();cx.moveTo(r+4+Math.cos(-1.2)*26,Math.sin(-1.2)*26);cx.lineTo(r+4+Math.cos(1.2)*26,Math.sin(1.2)*26);cx.stroke();}
+  else if(b.k==='katana'){cx.fillStyle='#2a2340';cx.fillRect(r,-3,16,6);cx.fillStyle='#c8a24a';cx.beginPath();cx.ellipse(r+17,0,3,9,0,0,7);cx.fill();
+    cx.fillStyle=steel;cx.beginPath();cx.moveTo(r+20,-3);cx.quadraticCurveTo(r+L*.6,-8,r+L+2,-7);cx.lineTo(r+L-10,2);cx.quadraticCurveTo(r+L*.6,-1,r+20,3);cx.closePath();cx.fill();
+    if(b.sp>=.8){cx.strokeStyle='#9be7ff';cx.lineWidth=2;cx.globalAlpha=.6+.4*Math.sin(performance.now()/60);cx.stroke();}}
   else if(b.k==='scythe'){cx.strokeStyle='#a87444';cx.lineWidth=5;cx.beginPath();cx.moveTo(r,0);cx.lineTo(r+L,0);cx.stroke();
     cx.fillStyle='#b9a7ff';cx.beginPath();cx.moveTo(r+L,0);cx.quadraticCurveTo(r+L-6,-40,r+L-44,-36);cx.quadraticCurveTo(r+L-14,-26,r+L-6,0);cx.fill();}
   cx.restore();
@@ -385,6 +403,8 @@ function draw(){
   drawArena();
   for(const a of arrows){cx.save();cx.translate(a.x,a.y);cx.rotate(Math.atan2(a.vy,a.vx));cx.strokeStyle='#e8d9b5';cx.lineWidth=3;cx.beginPath();cx.moveTo(-18,0);cx.lineTo(4,0);cx.stroke();
     cx.fillStyle='#dfe6f5';cx.beginPath();cx.moveTo(10,0);cx.lineTo(2,-4);cx.lineTo(2,4);cx.fill();cx.restore();}
+  for(const s of slashes){cx.save();cx.translate(s.x,s.y);cx.rotate(s.a);cx.globalAlpha=Math.min(1,s.life*2);cx.shadowColor='#9be7ff';cx.shadowBlur=18;cx.fillStyle='#eaf8ff';
+    cx.beginPath();cx.arc(-22,0,48,-1.15,1.15);cx.arc(-42,0,42,1.05,-1.05,true);cx.closePath();cx.fill();cx.restore();}cx.globalAlpha=1;
   for(const b of balls)if(b.hp>0||state==='fight')drawWeapon(b);
   for(const b of balls)drawBall(b);
   for(const p of parts){cx.globalAlpha=Math.min(1,p.life*2);cx.fillStyle=p.col;cx.fillRect(p.x-3,p.y-3,6,6);}cx.globalAlpha=1;
@@ -433,19 +453,19 @@ function showHelp(back){ov(tr('help'),'','',[{t:tr('back'),f:back}],tr('helpHtml
 function startMode(m){audio();
   if(m==='g'){mode=1;gaunt={stage:0,cont:false};target=1;gim=true;}
   else{mode=m;gaunt=null;target=opt.target;gim=opt.gim;}
-  for(const s of[0,1])if(human(s)&&!unlocked(pick[s]))pick[s]='sword';
+  for(const s of[0,1])if(!can(s,pick[s]))pick[s]=s?'spear':'sword';
   if(!gaunt&&pick[1]===pick[0]&&mode===0)pick[1]='spear';
   state='ready';setup(true);}
 function showReady(){
   if(gaunt){const st=STAGES[gaunt.stage];
-    ov(st.boss?tr('boss')+'!':tr('stage',{n:gaunt.stage+1,m:STAGES.length}),st.boss?'#ff5a5f':'',tr('vsEnemy',{w:WEAP[st.k].name})+' — '+tr('hintG'),
+    ov(st.boss?tr('lastBoss'):tr('stage',{n:gaunt.stage+1,m:STAGES.length}),st.boss?'#ff5a5f':'',tr('vsEnemy',{w:WEAP[st.k].name})+' — '+tr('hintG'),
       [{t:tr('fight'),c:'go',f:begin},{t:tr('menu'),f:showMenu}]);return;}
   ov(tr('ready'),'',tr('hintPick'),[{t:tr('fight'),c:'go',f:begin},{t:tr('random'),f:randomPick},{t:tr('menu'),f:showMenu}]);}
-function randomPick(){for(const s of[0,1]){const ok=KEYS.filter(k=>!human(s)||unlocked(k));pick[s]=ok[Math.random()*ok.length|0];}setup(true);}
+function randomPick(){for(const s of[0,1]){const ok=KEYS.filter(k=>can(s,k));pick[s]=ok[Math.random()*ok.length|0];}setup(true);}
 function begin(){audio();
   $('ov').hidden=true;state='fight';$('pause').disabled=false;$('spd').hidden=mode!==0;
   if(document.activeElement&&document.activeElement.blur)document.activeElement.blur();
-  texts.push({x:300,y:240,t:gaunt?(STAGES[gaunt.stage].boss?'BOSS':'STAGE '+(gaunt.stage+1)):target>1?'ROUND '+(wins[0]+wins[1]+1):'FIGHT!',life:1.2,col:'#ffd23f'});
+  texts.push({x:300,y:240,t:gaunt?(STAGES[gaunt.stage].boss?'FINAL BOSS':'STAGE '+(gaunt.stage+1)):target>1?'ROUND '+(wins[0]+wins[1]+1):'FIGHT!',life:1.2,col:'#ffd23f'});
   P.start();}
 function again(){P.brk().then(()=>{state='ready';setup(true);});}
 function showResult(wi,done){
