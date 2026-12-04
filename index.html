@@ -35,6 +35,7 @@ body{background:radial-gradient(circle at 50% 0,#2d2670 0,var(--bg) 70%);color:v
 .w.lock::after{content:"🔒";position:absolute;top:2px;right:4px;font-size:11px}
 .w.cur{border-color:var(--hot);background:#4a1f4f}.w.done{opacity:.45}
 .desc{font-size:12px;color:var(--mute);margin:6px 0 0;min-height:34px}
+.mu{display:block;margin-top:3px}.mu .g{color:#9dff9d;font-weight:800}.mu .b{color:#ff9d9d;font-weight:800}
 .ring{position:relative;width:var(--S);height:var(--S);border-radius:16px;padding:6px;background:linear-gradient(145deg,var(--hot),#c2185b 50%,var(--sun));box-shadow:0 14px 40px #0008;justify-self:center}
 canvas{display:block;width:100%;height:100%;border-radius:11px;background:#0f0c2b;touch-action:none}
 .ov{position:absolute;inset:6px;display:grid;place-items:center;text-align:center;border-radius:11px;background:#0f0c2bd9;overflow:auto;padding:10px}
@@ -125,7 +126,7 @@ ja:{tag:'武器を持ったボールが戦う。当てるたびに武器が成�
   cont:'▶ 広告を見てコンティニュー',contFree:'コンティニュー',contNote:'相手の残りHP {hp} のまま再開できます（あと{n}回）',retry:'ステージ1から',
   locked:'勝ち抜き戦のステージ{n}をクリアで解放',youTag:'（あなた）',left:'左のボール',right:'右のボール',you:'あなたの武器',stages:'ステージ',
   atk:'攻撃',reach:'リーチ',spin:'回転',arrowsN:'矢 {n}本',drain:'吸収',
-  w_sword:'ソード',w_spear:'スピア',w_dagger:'ダガー',w_hammer:'ハンマー',w_bow:'ボウ',w_scythe:'サイス',w_chainsaw:'チェーンソー',d_chainsaw:'当てると少しの間ゴリゴリ削り続ける。相手をほとんど弾かず、ガードも削る。刃がぶつかると相手の伸びたリーチを切る。4回ごとに攻撃+1',w_katana:'刀',slash:'斬撃',slashCall:'斬！',lastBoss:'ラスボス',
+  w_sword:'ソード',w_spear:'スピア',w_dagger:'ダガー',w_hammer:'ハンマー',w_bow:'ボウ',w_scythe:'サイス',w_chainsaw:'チェーンソー',d_chainsaw:'当てると少しの間ゴリゴリ削り続ける。相手をほとんど弾かず、ガードも削る。刃がぶつかると相手の伸びたリーチを切る。4回ごとに攻撃+1',w_katana:'刀',slash:'斬撃',slashCall:'斬！',lastBoss:'ラスボス',good:'得意',bad:'苦手',none:'なし',sep:'・',muAll:'すべての武器に強い',tipCounter:'ヒント：{w}には{c}が有利',tipKatana:'ヒント：斬撃はガードで半分、ジャストガードなら0にできる',
   d_sword:'命中で攻撃力+1',d_katana:'最強の武器。動きが速く、ゲージがたまると斬撃を放つ。命中ごとに斬撃の数+1',lockedBoss:'勝ち抜き戦のラスボスを倒すと解放',d_spear:'命中でリーチ+10・攻撃範囲が広がる、3回ごとに攻撃+1。長い柄で矢を弾きやすい',d_dagger:'連続ヒット。命中で回転と攻撃が成長',d_hammer:'重い一撃。命中で攻撃+2、そのかわりHPが少ない',d_bow:'矢を連射。命中で矢+1本（最大10本）',d_scythe:'命中でHP吸収。60%の確率で吸収量+2（攻撃力は成長しない）',
   helpHtml:'<table><tr><th></th><th>移動</th><th>ダッシュ</th><th>ガード（長押し）</th><th>回転反転</th></tr><tr><td>1P</td><td>WASD</td><td>スペース / F</td><td>E / 左Shift</td><td>Q</td></tr><tr><td>2P</td><td>矢印キー</td><td>Enter</td><td>/ / 右Shift</td><td>.（ピリオド）</td></tr><tr><td>タッチ</td><td>ボールの近くでドラッグ</td><td>タップ</td><td>動かさずに長押し</td><td>画面の ↻ ボタン</td></tr></table><p><b>ダッシュ</b>：1.5秒に1回（黄色い輪が満タンで使える）。ダッシュ中の命中はダメージアップ。ガード中の相手に当てるとガードクラッシュ。<br><b>ガード</b>：受けるダメージが半分。始めた直後に受けるとジャストガードでダメージ0、さらに2秒以内の次の攻撃が<b>カウンター</b>（ダメージアップ・オレンジの輪）。ゲージが尽きるとガードブレイク。<br><b>回転反転</b>：武器の回る向きを逆にする（0.6秒に1回）。相手に向けて振り返そう。<br><b>ギミック</b>：赤いトゲは3ダメージ、中央のバンパーははじき返す、緑の回復アイテムでHP+6。<br>Esc / P で一時停止。</p>'},
 en:{tag:'Bouncing balls with weapons. Every hit makes your weapon stronger!',gaunt:'Gauntlet',best:'Best: Stage {n}',bestAll:'All stages cleared',
@@ -139,7 +140,7 @@ en:{tag:'Bouncing balls with weapons. Every hit makes your weapon stronger!',gau
   cont:'▶ Watch an ad to continue',contFree:'Continue',contNote:'Resume with the opponent at {hp} HP ({n} left)',retry:'Start from stage 1',
   locked:'Clear Gauntlet stage {n} to unlock',youTag:' (You)',left:'Left ball',right:'Right ball',you:'Your weapon',stages:'Stages',
   atk:'ATK',reach:'Reach',spin:'Spin',arrowsN:'{n} arrows',drain:'Drain',
-  w_sword:'Sword',w_spear:'Spear',w_dagger:'Dagger',w_hammer:'Hammer',w_bow:'Bow',w_scythe:'Scythe',w_chainsaw:'Chainsaw',d_chainsaw:'Each hit keeps grinding for a moment. Barely knocks back and wears down guards. Clashing blades saw off grown reach. ATK +1 every 4 hits',w_katana:'Katana',slash:'Slash',slashCall:'SLASH!',lastBoss:'FINAL BOSS',
+  w_sword:'Sword',w_spear:'Spear',w_dagger:'Dagger',w_hammer:'Hammer',w_bow:'Bow',w_scythe:'Scythe',w_chainsaw:'Chainsaw',d_chainsaw:'Each hit keeps grinding for a moment. Barely knocks back and wears down guards. Clashing blades saw off grown reach. ATK +1 every 4 hits',w_katana:'Katana',slash:'Slash',slashCall:'SLASH!',lastBoss:'FINAL BOSS',good:'Strong vs',bad:'Weak vs',none:'none',sep:', ',muAll:'Strong against everything',tipCounter:'Tip: {c} has the edge against {w}',tipKatana:'Tip: Guard halves slash damage, and a Just Guard blocks it completely',
   d_sword:'Each hit: ATK +1',d_katana:'The strongest. Fast; fires slash waves when charged. Each hit: +1 slash',lockedBoss:'Beat the Gauntlet final boss to unlock',d_spear:'Each hit: reach +10 and a wider hit area, ATK +1 every 3 hits. Its long shaft blocks arrows easily',d_dagger:'Rapid hits. Spin and ATK grow',d_hammer:'Heavy blows. Each hit: ATK +2, but less HP',d_bow:'Fires arrows. Each hit: +1 arrow (max 10)',d_scythe:'Hits drain HP; 60% chance per hit: drain +2 (ATK does not grow)',
   helpHtml:'<table><tr><th></th><th>Move</th><th>Dash</th><th>Guard (hold)</th><th>Reverse spin</th></tr><tr><td>1P</td><td>WASD</td><td>Space / F</td><td>E / Left Shift</td><td>Q</td></tr><tr><td>2P</td><td>Arrow keys</td><td>Enter</td><td>/ / Right Shift</td><td>. (period)</td></tr><tr><td>Touch</td><td>Drag near your ball</td><td>Tap</td><td>Press and hold still</td><td>On-screen ↻ button</td></tr></table><p><b>Dash</b>: once every 1.5 s (when the yellow ring is full). Dash hits deal extra damage and crush guards.<br><b>Guard</b>: halves damage. Guard right before a hit for a Just Guard (no damage) — your next hit within 2 s is a <b>Counter</b> with bonus damage (orange ring). An empty gauge means Guard Break.<br><b>Reverse spin</b>: flip the spin direction of your weapon (every 0.6 s). Swing it back into your opponent.<br><b>Hazards</b>: red spikes deal 3 damage, the bumper bounces you away, green pickups heal 6 HP.<br>Esc / P to pause.</p>'}};
 const tr=(k,o)=>{let s=(TX[LANG]&&TX[LANG][k]!=null)?TX[LANG][k]:(TX.en[k]!=null?TX.en[k]:k);if(o)for(const n in o)s=s.split('{'+n+'}').join(o[n]);return s;};
@@ -155,6 +156,15 @@ const WEAP={
 };
 for(const k in WEAP)Object.defineProperties(WEAP[k],{name:{get:()=>tr('w_'+k)},desc:{get:()=>tr('d_'+k)}});
 const KEYS=Object.keys(WEAP);
+// clear matchups only (about 55%+ / 45%-), shown as hints
+const MATCH={sword:{g:['bow'],b:['dagger','scythe']},spear:{g:['bow'],b:['chainsaw']},dagger:{g:['sword'],b:[]},
+  hammer:{g:['sword'],b:['chainsaw']},bow:{g:['scythe'],b:['spear']},scythe:{g:['chainsaw','sword'],b:['bow']},
+  chainsaw:{g:['spear','sword'],b:['scythe']}};
+const names=ks=>ks.length?ks.map(k=>WEAP[k].name).join(tr('sep')):tr('none');
+function muHtml(k){const m=MATCH[k];if(!m)return '<span class="mu"><b class="g">'+tr('muAll')+'</b></span>';
+  return '<span class="mu"><b class="g">'+tr('good')+'</b> '+names(m.g)+'　<b class="b">'+tr('bad')+'</b> '+names(m.b)+'</span>';}
+function counterHint(k){if(k==='katana')return tr('tipKatana');
+  const c=KEYS.filter(x=>MATCH[x]&&MATCH[x].g.includes(k)&&can(0,x));return c.length?tr('tipCounter',{w:WEAP[k].name,c:names(c)}):'';}
 const BUMP={x:300,y:300,r:34};
 // Gauntlet: 8 stages against stronger and stronger CPUs. Clearing stages unlocks weapons.
 // rv: how often the CPU uses spin-reverse (0 = never, 1 = full) so beginners can learn it on early stages
@@ -192,11 +202,11 @@ function renderPick(){
   [0,1].forEach(s=>{
     if(s===1&&gaunt){$('h1').textContent=tr('stages');
       $('g1').innerHTML=STAGES.map((st,i)=>`<button class="w${i===gaunt.stage?' cur':i<gaunt.stage?' done':''}" tabindex="-1">${icon(st.k)}<b>${st.boss?tr('boss'):i+1}</b></button>`).join('');
-      const st=STAGES[gaunt.stage];$('d1').textContent=tr('vsEnemy',{w:WEAP[st.k].name})+' — '+WEAP[st.k].desc;return;}
+      const st=STAGES[gaunt.stage];$('d1').innerHTML=tr('vsEnemy',{w:WEAP[st.k].name})+' — '+WEAP[st.k].desc+muHtml(st.k);return;}
     $('h'+s).textContent=gaunt?tr('you'):s?tr('right'):tr('left');
     $('g'+s).innerHTML=KEYS.map(k=>{const lk=!can(s,k);
       return `<button class="w${pick[s]===k?' sel':''}${lk?' lock':''}" data-s="${s}" data-k="${k}">${icon(k)}<b>${WEAP[k].name}</b></button>`;}).join('');
-    $('d'+s).textContent=WEAP[pick[s]].desc;});
+    $('d'+s).innerHTML=WEAP[pick[s]].desc+muHtml(pick[s]);});
 }
 document.querySelectorAll('.grid').forEach(g=>g.addEventListener('click',e=>{const b=e.target.closest('.w');if(!b||!b.dataset.k)return;
   const s=+b.dataset.s,k=b.dataset.k;
@@ -502,7 +512,7 @@ function startMode(m){audio();
   state='ready';setup(true);}
 function showReady(){
   if(gaunt){const st=STAGES[gaunt.stage];
-    ov(st.boss?tr('lastBoss'):tr('stage',{n:gaunt.stage+1,m:STAGES.length}),st.boss?'#ff5a5f':'',tr('vsEnemy',{w:WEAP[st.k].name})+' — '+tr('hintG'),
+    ov(st.boss?tr('lastBoss'):tr('stage',{n:gaunt.stage+1,m:STAGES.length}),st.boss?'#ff5a5f':'',tr('vsEnemy',{w:WEAP[st.k].name})+' — '+tr('hintG')+(counterHint(st.k)?' ／ '+counterHint(st.k):''),
       [{t:tr('fight'),c:'go',f:begin},{t:tr('menu'),f:showMenu}]);return;}
   ov(tr('ready'),'',tr('hintPick'),[{t:tr('fight'),c:'go',f:begin},{t:tr('random'),f:randomPick},{t:tr('menu'),f:showMenu}]);}
 function randomPick(){for(const s of[0,1]){const ok=KEYS.filter(k=>can(s,k));pick[s]=ok[Math.random()*ok.length|0];}setup(true);}
@@ -526,7 +536,7 @@ function showResult(wi,done){
     const left=MAXCONT-gaunt.cont;
     if(left>0)b.push({t:SDK?tr('cont'):tr('contFree'),c:'ad',f:()=>P.reward().then(ok=>{if(ok){gaunt.cont++;gaunt.eHp=eHp;state='ready';setup(true);}})});
     b.push({t:tr('retry'),c:left>0?'':'go',f:()=>{gaunt={stage:0,cont:0};again();}},{t:tr('menu'),f:showMenu});
-    ov(tr('over'),COLS[1],tr('reached',{n:gaunt.stage+1})+(left>0?' ・ '+tr('contNote',{hp:eHp,n:left}):''),b);return;}
+    ov(tr('over'),COLS[1],tr('reached',{n:gaunt.stage+1})+(left>0?' ・ '+tr('contNote',{hp:eHp,n:left}):'')+(counterHint(STAGES[gaunt.stage].k)?' ／ '+counterHint(STAGES[gaunt.stage].k):''),b);return;}
   const who=mode===2?(wi?tr('p2'):tr('p1')):mode===1?(wi===0?tr('youWin'):tr('youLose')):'';
   const sc=target>1?tr('score',{a:wins[0],b:wins[1]}):'';
   if(done)ov(tr('win',{w:w.name||WEAP[w.k].name}),COLS[wi],[who,sc,tr('hits',{n:w.hits})+' ・ '+statTxt(w)].filter(Boolean).join(' ・ '),
