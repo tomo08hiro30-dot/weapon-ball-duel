@@ -4,6 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <title>Weapon Ball Duel</title>
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 
 <style>
 /* VOICE: loud arcade fight night, playful not grim
@@ -107,6 +110,17 @@ button.ad{background:#1f7a3a;border-color:#3fbf6a;color:#fff}
 .shop small,.achs small{font-weight:500;color:var(--mute);font-size:11px}
 .achs button.got{border-color:#3fbf6a}.achs button:not(.got){opacity:.5}
 @media (max-width:520px),(max-height:560px){.ov.menu p{display:none}.ov.menu h2{margin-bottom:6px}.ov.menu .opts{gap:4px}.ov.menu .opts button{min-height:28px;padding:0 8px;font-size:11px}.ov.menu .btns .best{font-size:10px}.coinbar{font-size:12px}}
+/* phone held sideways: during a fight the pickers hide, HP gets big and the touch buttons move into the side margins */
+@media (orientation:landscape) and (max-height:500px){
+  #app{--S:min(calc(100dvh - 8px),calc(100vw - 290px));padding:4px;gap:8px}
+  body.fighting .pickbox{display:none}
+  body.fighting .side{justify-content:flex-start;padding-top:12px}
+  body.fighting .nm{font-size:19px}
+  body.fighting .bar{height:24px;border-radius:12px}body.fighting .bar i{border-radius:9px}
+  body.fighting .stat{font-size:15px;font-weight:800;color:var(--ink)}
+  .tc{left:calc((var(--S) - 100vw)/2 + 10px)}
+  .tc.R{left:auto;right:calc((var(--S) - 100vw)/2 + 10px)}
+}
 .btns button.p0{border-color:#ff6b6b;background:#5a1f2e}.btns button.p1{border-color:#4dd2ff;background:#173a5a}
 </style>
 </head>
@@ -154,6 +168,7 @@ ja:{tag:'武器を持ったボールが戦う。当てるたびに武器が成�
   atk:'攻撃',reach:'リーチ',spin:'回転',arrowsN:'矢 {n}本',drain:'吸収',
   w_sword:'ソード',w_spear:'スピア',w_dagger:'ダガー',w_hammer:'ハンマー',w_bow:'ボウ',w_scythe:'サイス',w_chainsaw:'チェーンソー',d_chainsaw:'当てると少しの間ゴリゴリ削り続ける。相手をほとんど弾かず、ガードも削る。刃がぶつかると相手の伸びたリーチを切る。4回ごとに攻撃+1',w_katana:'刀',slash:'斬撃',slashCall:'斬！',lastBoss:'ラスボス',pickPerk:'強化を1つ選ぼう',perksNow:'強化：{p}',pk_atk:'攻撃+1|攻撃力が1上がる',pk_hp:'HP+10|最大HPが10増える',pk_dash:'ダッシュ短縮|ダッシュの待ち時間が30%短くなる',pk_reach:'リーチ+12|武器が長くなる（ボウは矢+1本）',pk_spin:'回転アップ|武器の回転が15%速くなる',pk_just:'見切り|ジャストガードの受付時間が長くなる',pk_regen:'自然回復|3秒ごとにHPが1回復する',pk_heal:'回復ブースト|回復アイテムの回復量が2倍',pk_counter:'倍返し|カウンターの追加ダメージが2倍',good:'得意',bad:'苦手',none:'なし',sep:'・',muAll:'すべての武器に強い',tipCounter:'ヒント：{w}には{c}が有利',tipKatana:'ヒント：斬撃はガードで半分、ジャストガードなら0にできる',
   d_sword:'命中で攻撃力+1',d_katana:'最強の武器。動きが速く、ゲージがたまると斬撃を放つ。命中ごとに斬撃の数+1',lockedBoss:'勝ち抜き戦のラスボスを倒すと解放',d_spear:'命中でリーチ+10・攻撃範囲が広がる、3回ごとに攻撃+1。長い柄で矢を弾きやすい',d_dagger:'連続ヒット。命中で回転と攻撃が成長',d_hammer:'重い一撃。命中で攻撃+2、そのかわりHPが少ない',d_bow:'矢を連射。命中で矢+1本（最大10本）',d_scythe:'命中でHP吸収。60%の確率で吸収量+2（攻撃力は成長しない）',
+  fsOn:'全画面',fsOff:'全画面をやめる',
   mvAuto:'移動：おまかせ',mvMan:'移動：手動',
   endless:'エンドレス',daily:'今日のチャレンジ',predict:'勝敗予想',endSubM:'強くなる敵と連戦',predSubM:'当ててコインを稼ごう',dailyRw:'報酬 {c} コイン',dailyDone:'今日はクリア済み',endBest:'最高 {n}連勝',
   arOpt:'ステージ：{a}',ar_normal:'ノーマル',ar_ice:'アイスリンク',ar_spikes:'動くトゲ',ar_shrink:'縮むリング',ar_random:'ランダム',shop:'ショップ',achB:'実績・称号',
@@ -178,6 +193,7 @@ en:{tag:'Bouncing balls with weapons. Every hit makes your weapon stronger!',gau
   atk:'ATK',reach:'Reach',spin:'Spin',arrowsN:'{n} arrows',drain:'Drain',
   w_sword:'Sword',w_spear:'Spear',w_dagger:'Dagger',w_hammer:'Hammer',w_bow:'Bow',w_scythe:'Scythe',w_chainsaw:'Chainsaw',d_chainsaw:'Each hit keeps grinding for a moment. Barely knocks back and wears down guards. Clashing blades saw off grown reach. ATK +1 every 4 hits',w_katana:'Katana',slash:'Slash',slashCall:'SLASH!',lastBoss:'FINAL BOSS',pickPerk:'Pick a power-up',perksNow:'Power-ups: {p}',pk_atk:'ATK +1|Weapon damage +1',pk_hp:'HP +10|Max HP +10',pk_dash:'Quick Dash|Dash cooldown 30% shorter',pk_reach:'Reach +12|Longer weapon (Bow: +1 arrow)',pk_spin:'Spin Up|Weapon spins 15% faster',pk_just:'Keen Eye|Longer Just Guard window',pk_regen:'Regen|Recover 1 HP every 3 s',pk_heal:'Heal Boost|Heal pickups restore double',pk_counter:'Payback|Counter bonus damage x2',good:'Strong vs',bad:'Weak vs',none:'none',sep:', ',muAll:'Strong against everything',tipCounter:'Tip: {c} has the edge against {w}',tipKatana:'Tip: Guard halves slash damage, and a Just Guard blocks it completely',
   d_sword:'Each hit: ATK +1',d_katana:'The strongest. Fast; fires slash waves when charged. Each hit: +1 slash',lockedBoss:'Beat the Gauntlet final boss to unlock',d_spear:'Each hit: reach +10 and a wider hit area, ATK +1 every 3 hits. Its long shaft blocks arrows easily',d_dagger:'Rapid hits. Spin and ATK grow',d_hammer:'Heavy blows. Each hit: ATK +2, but less HP',d_bow:'Fires arrows. Each hit: +1 arrow (max 10)',d_scythe:'Hits drain HP; 60% chance per hit: drain +2 (ATK does not grow)',
+  fsOn:'Fullscreen',fsOff:'Exit fullscreen',
   mvAuto:'Move: Auto',mvMan:'Move: Manual',
   endless:'Endless',daily:'Daily Challenge',predict:'Predict',endSubM:'Fight tougher foes in a row',predSubM:'Guess right, earn coins',dailyRw:'Reward: {c} coins',dailyDone:'Cleared today',endBest:'Best: {n} wins',
   arOpt:'Arena: {a}',ar_normal:'Normal',ar_ice:'Ice Rink',ar_spikes:'Moving Spikes',ar_shrink:'Shrinking Ring',ar_random:'Random',shop:'Shop',achB:'Achievements',
@@ -605,7 +621,13 @@ function draw(){
 }
 const TOUCH=(typeof matchMedia==='function'&&matchMedia('(pointer:coarse)').matches)||navigator.maxTouchPoints>0;
 if(opt.auto==null)opt.auto=TOUCH; // phones start with auto-move on
-function rvUI(){for(const s of[0,1]){const e=$('tc'+s),on=TOUCH&&human(s)&&state==='fight';e.hidden=!on;
+// fullscreen hides the browser bars so the arena can be bigger (phones only, not inside an iframe such as Poki, which has its own)
+const DE=document.documentElement,canFS=TOUCH&&window.top===window&&!!(DE.requestFullscreen||DE.webkitRequestFullscreen);
+const isFS=()=>!!(document.fullscreenElement||document.webkitFullscreenElement);
+function goFS(on){try{const p=on?(DE.requestFullscreen||DE.webkitRequestFullscreen).call(DE,{navigationUI:'hide'}):(document.exitFullscreen||document.webkitExitFullscreen).call(document);
+  if(p&&p.catch)p.catch(()=>{});}catch(e){}}
+function rvUI(){if(document.body)document.body.classList.toggle('fighting',state!=='ready'&&state!=='menu');
+  for(const s of[0,1]){const e=$('tc'+s),on=TOUCH&&human(s)&&state==='fight';e.hidden=!on;
   if(on&&balls[s]){const b=balls[s];e.classList.toggle('R',s===1||mode===1);$('tcR'+s).classList.toggle('cd',b.rcd>0);$('tcD'+s).classList.toggle('cd',b.dcd>0);
     $('tcG'+s).classList.toggle('cd',b.gbreak>0);$('tcG'+s).classList.toggle('on',!!b.guard);}}}
 for(const s of[0,1]){const ok=()=>state==='fight'&&balls[s]&&!adOn;
@@ -650,11 +672,12 @@ function showMenu(){
     {t:tr('predict')+sub(tr('predSubM')),f:()=>startMode('p')},
     {t:tr('vsCPU'),f:()=>startMode(1)},{t:tr('vs2P'),f:()=>startMode(2)},{t:tr('watch'),f:()=>startMode(0)}],
     `<div class="coinbar"><span>${coinTx(prog.coins)}</span><span class="ttl">${prog.title?tr('titleNow',{t:achTx(prog.title,0)}):tr('noTitle')}</span></div>`+
-    `<div class="opts"><button id="oS">${tr('shop')}</button><button id="oC">${tr('achB')}</button><button id="oF">${opt.target>1?tr('fmtN',{n:opt.target}):tr('fmt1')}</button><button id="oG" class="${opt.gim?'on':''}">${opt.gim?tr('gimOn'):tr('gimOff')}</button><button id="oM" class="${opt.auto?'on':''}">${opt.auto?tr('mvAuto'):tr('mvMan')}</button><button id="oA">${tr('arOpt',{a:tr('ar_'+(opt.arena||'normal'))})}</button><button id="oH">${tr('help')}</button><button id="oL">${tr('lang')}</button></div>`,'menu');
+    `<div class="opts"><button id="oS">${tr('shop')}</button><button id="oC">${tr('achB')}</button><button id="oF">${opt.target>1?tr('fmtN',{n:opt.target}):tr('fmt1')}</button><button id="oG" class="${opt.gim?'on':''}">${opt.gim?tr('gimOn'):tr('gimOff')}</button><button id="oM" class="${opt.auto?'on':''}">${opt.auto?tr('mvAuto'):tr('mvMan')}</button><button id="oA">${tr('arOpt',{a:tr('ar_'+(opt.arena||'normal'))})}</button>${canFS?`<button id="oX">${isFS()?tr('fsOff'):tr('fsOn')}</button>`:''}<button id="oH">${tr('help')}</button><button id="oL">${tr('lang')}</button></div>`,'menu');
   $('oF').onclick=()=>{opt.target=opt.target%3+1;store.set('opt',opt);showMenu();};
   $('oG').onclick=()=>{opt.gim=!opt.gim;store.set('opt',opt);showMenu();};
   $('oA').onclick=()=>{opt.arena=AR_OPTS[(AR_OPTS.indexOf(opt.arena||'normal')+1)%AR_OPTS.length];store.set('opt',opt);showMenu();};
   $('oM').onclick=()=>{opt.auto=!opt.auto;store.set('opt',opt);showMenu();};
+  if(canFS)$('oX').onclick=()=>{goFS(!isFS());setTimeout(showMenu,300);};
   $('oS').onclick=showShop;$('oC').onclick=showAch;
   $('oH').onclick=()=>showHelp(showMenu);
   $('oL').onclick=()=>{LANG=LANG==='ja'?'en':'ja';store.set('lang',LANG);document.documentElement.lang=LANG;renderPick();hud();showMenu();};
@@ -697,7 +720,7 @@ function showReady(){const ar=arena!=='normal'?' ・ '+tr('ar_'+arena):'';
       [{t:tr('fight'),c:'go',f:begin},{t:tr('menu'),f:showMenu}]);return;}
   ov(tr('ready'),'',tr('hintPick')+ar,[{t:tr('fight'),c:'go',f:begin},{t:tr('random'),f:randomPick},{t:tr('menu'),f:showMenu}]);}
 function randomPick(){for(const s of[0,1]){const ok=KEYS.filter(k=>can(s,k));pick[s]=ok[Math.random()*ok.length|0];}setup(true);}
-function begin(){audio();
+function begin(){audio();if(canFS&&!isFS()&&innerWidth>innerHeight)goFS(true);
   $('ov').hidden=true;state='fight';$('pause').disabled=false;$('spd').hidden=mode!==0;
   if(document.activeElement&&document.activeElement.blur)document.activeElement.blur();
   texts.push({x:300,y:240,t:gaunt?(STAGES[gaunt.stage].boss?'FINAL BOSS':'STAGE '+(gaunt.stage+1)):target>1?'ROUND '+(wins[0]+wins[1]+1):'FIGHT!',life:1.2,col:'#ffd23f'});
