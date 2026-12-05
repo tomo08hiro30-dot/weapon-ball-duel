@@ -605,7 +605,7 @@ function draw(){
 }
 const TOUCH=(typeof matchMedia==='function'&&matchMedia('(pointer:coarse)').matches)||navigator.maxTouchPoints>0;
 if(opt.auto==null)opt.auto=TOUCH; // phones start with auto-move on
-function rvUI(){for(const s of[0,1]){const e=$('tc'+s),on=TOUCH&&human(s)&&(state==='fight'||state==='pause');e.hidden=!on;
+function rvUI(){for(const s of[0,1]){const e=$('tc'+s),on=TOUCH&&human(s)&&state==='fight';e.hidden=!on;
   if(on&&balls[s]){const b=balls[s];e.classList.toggle('R',s===1||mode===1);$('tcR'+s).classList.toggle('cd',b.rcd>0);$('tcD'+s).classList.toggle('cd',b.dcd>0);
     $('tcG'+s).classList.toggle('cd',b.gbreak>0);$('tcG'+s).classList.toggle('on',!!b.guard);}}}
 for(const s of[0,1]){const ok=()=>state==='fight'&&balls[s]&&!adOn;
