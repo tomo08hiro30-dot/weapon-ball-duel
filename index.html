@@ -128,6 +128,23 @@ body.big .nm{font-size:19px}body.big .bar{height:24px;border-radius:12px}body.bi
 body.big #app{--S:min(calc(100dvh - 16px),calc(100vw - 240px))}
 @media (orientation:landscape) and (max-height:500px){body.big #app{--S:min(calc(100dvh - 8px),calc(100vw - 240px))}}
 @media (max-aspect-ratio:6/5){body.big #app{--S:min(calc(100vw - 16px),calc(100dvh - 96px));grid-template-rows:auto var(--S);grid-template-areas:"h0 h1" "ring ring"}}
+/* movement pads: a stick area outside the arena (under the HP on a sideways phone, under the arena when upright) */
+.pad{display:none;position:relative;min-height:150px;border:2px dashed #ffffff33;border-radius:16px;background:#ffffff08;touch-action:none}
+body.pads .pad.on{display:block}
+body.pads .pickbox{display:none}
+.pad .lbl{position:absolute;inset:0;display:grid;place-items:center;align-content:center;gap:4px;color:#ffffff55;font-weight:800;font-size:13px;pointer-events:none}
+.pad .lbl b{width:58px;height:58px;border-radius:50%;border:3px solid #ffffff40;display:grid;place-items:center}.pad .lbl b::after{content:"";width:24px;height:24px;border-radius:50%;background:#ffffff40}
+.pad .base,.pad .knob{position:absolute;border-radius:50%;pointer-events:none;transform:translate(-50%,-50%);display:none}
+.pad .base{width:104px;height:104px;border:3px solid #ffffff70}
+.pad .knob{width:46px;height:46px;background:#ff6b6bb0}#pad1 .knob{background:#4dd2ffb0}
+.pad.act .base,.pad.act .knob{display:block}.pad.act .lbl{display:none}
+@media (min-aspect-ratio:6/5){body.pads .side{justify-content:flex-start;padding-top:12px}body.pads .pad.on{flex:1;min-height:110px;margin-bottom:6px}}
+@media (max-aspect-ratio:6/5){
+  #pad0{grid-area:p0}#pad1{grid-area:p1}.pad{min-height:180px}
+  body.pads .tc{top:calc(100% + 12px);bottom:auto;left:4px}body.pads .tc.R{left:auto;right:4px}
+  body.pads.p2 .tc{top:calc(100% + 64px)}body.pads.p2 .pad .lbl{align-content:start;padding-top:14px}
+  body.big.pads #app{--S:min(calc(100vw - 16px),calc(100dvh - 290px));grid-template-rows:auto var(--S) auto;grid-template-areas:"h0 h1" "ring ring" "p0 p1"}
+}
 .btns button.p0{border-color:#ff6b6b;background:#5a1f2e}.btns button.p1{border-color:#4dd2ff;background:#173a5a}
 </style>
 </head>
@@ -136,6 +153,7 @@ body.big #app{--S:min(calc(100dvh - 16px),calc(100vw - 240px))}
   <div class="side" id="side0">
     <div class="hpbox"><span class="nm" id="n0">—</span><div class="bar"><i id="b0"></i></div><span class="stat"><span class="pips" id="p0"></span> <span id="s0"></span></span></div>
     <div class="pickbox"><h3 id="h0" style="color:#ff6b6b"></h3><div class="grid" id="g0"></div><p class="desc" id="d0"></p></div>
+    <div class="pad" id="pad0"><span class="lbl"><b></b><span data-t="padL"></span></span><i class="base"></i><i class="knob"></i></div>
   </div>
   <div class="ring">
     <canvas id="cv" width="600" height="600"></canvas>
@@ -150,6 +168,7 @@ body.big #app{--S:min(calc(100dvh - 16px),calc(100vw - 240px))}
   <div class="side" id="side1">
     <div class="hpbox r"><span class="nm" id="n1">—</span><div class="bar"><i id="b1"></i></div><span class="stat"><span id="s1"></span> <span class="pips" id="p1"></span></span></div>
     <div class="pickbox r"><h3 id="h1" style="color:#4dd2ff"></h3><div class="grid" id="g1"></div><p class="desc" id="d1"></p></div>
+    <div class="pad" id="pad1"><span class="lbl"><b></b><span data-t="padL"></span></span><i class="base"></i><i class="knob"></i></div>
   </div>
 </div>
 <script>
@@ -176,6 +195,7 @@ ja:{tag:'武器を持ったボールが戦う。当てるたびに武器が成�
   atk:'攻撃',reach:'リーチ',spin:'回転',arrowsN:'矢 {n}本',drain:'吸収',
   w_sword:'ソード',w_spear:'スピア',w_dagger:'ダガー',w_hammer:'ハンマー',w_bow:'ボウ',w_scythe:'サイス',w_chainsaw:'チェーンソー',d_chainsaw:'当てると少しの間ゴリゴリ削り続ける。相手をほとんど弾かず、ガードも削る。刃がぶつかると相手の伸びたリーチを切る。4回ごとに攻撃+1',w_katana:'刀',slash:'斬撃',slashCall:'斬！',lastBoss:'ラスボス',pickPerk:'強化を1つ選ぼう',perksNow:'強化：{p}',pk_atk:'攻撃+1|攻撃力が1上がる',pk_hp:'HP+10|最大HPが10増える',pk_dash:'ダッシュ短縮|ダッシュの待ち時間が30%短くなる',pk_reach:'リーチ+12|武器が長くなる（ボウは矢+1本）',pk_spin:'回転アップ|武器の回転が15%速くなる',pk_just:'見切り|ジャストガードの受付時間が長くなる',pk_regen:'自然回復|3秒ごとにHPが1回復する',pk_heal:'回復ブースト|回復アイテムの回復量が2倍',pk_counter:'倍返し|カウンターの追加ダメージが2倍',good:'得意',bad:'苦手',none:'なし',sep:'・',muAll:'すべての武器に強い',tipCounter:'ヒント：{w}には{c}が有利',tipKatana:'ヒント：斬撃はガードで半分、ジャストガードなら0にできる',
   d_sword:'命中で攻撃力+1',d_katana:'最強の武器。動きが速く、ゲージがたまると斬撃を放つ。命中ごとに斬撃の数+1',lockedBoss:'勝ち抜き戦のラスボスを倒すと解放',d_spear:'命中でリーチ+10・攻撃範囲が広がる、3回ごとに攻撃+1。長い柄で矢を弾きやすい',d_dagger:'連続ヒット。命中で回転と攻撃が成長',d_hammer:'重い一撃。命中で攻撃+2、そのかわりHPが少ない',d_bow:'矢を連射。命中で矢+1本（最大10本）',d_scythe:'命中でHP吸収。60%の確率で吸収量+2（攻撃力は成長しない）',
+  padL:'移動',
   fsOn:'全画面',fsOff:'全画面をやめる',
   mvAuto:'移動：おまかせ',mvMan:'移動：手動',
   endless:'エンドレス',daily:'今日のチャレンジ',predict:'勝敗予想',endSubM:'強くなる敵と連戦',predSubM:'当ててコインを稼ごう',dailyRw:'報酬 {c} コイン',dailyDone:'今日はクリア済み',endBest:'最高 {n}連勝',
@@ -187,7 +207,7 @@ ja:{tag:'武器を持ったボールが戦う。当てるたびに武器が成�
   it_cap:'ぼうし',it_ribbon:'リボン',it_blush:'ほっぺ',it_stache:'ちょびひげ',it_catears:'ネコ耳',it_whisk:'ネコひげ',it_shades:'サングラス',it_horns:'ツノ',it_halo:'天使の輪',it_crown:'王冠',
   achT:'実績・称号',achSub:'{n}/{m} 達成 ・ 達成した称号をタップで装備',achGot:'実績解除「{t}」',titleNow:'称号：{t}',noTitle:'称号なし',
   a_win1:'はじめの一勝|CPUに1回勝つ',a_win30:'歴戦の戦士|CPUに30回勝つ',a_just10:'見切りの達人|ジャストガードを10回決める',a_ctr5:'カウンター名人|カウンターを5回決める',a_cut:'リーチ泥棒|チェーンソーで相手の伸びたリーチを切る',a_combo10:'連撃王|10HITコンボを決める',a_rev50:'くるくる|回転反転を50回使う',a_stage4:'挑戦者|勝ち抜き戦のステージ4をクリア',a_gclear:'覇者|勝ち抜き戦を全クリア',a_nocont:'不屈|コンティニューなしで勝ち抜き戦を全クリア',a_end10:'無限の闘志|エンドレスで10連勝',a_pred5:'予言者|勝敗予想を5連続で当てる',a_daily:'日課|今日のチャレンジをクリア',a_allw:'武器マスター|すべての武器でCPUに勝つ',
-  helpHtml:'<table><tr><th></th><th>移動</th><th>ダッシュ</th><th>ガード（長押し）</th><th>回転反転</th></tr><tr><td>1P</td><td>WASD</td><td>スペース / F</td><td>E / 左Shift</td><td>Q</td></tr><tr><td>2P</td><td>矢印キー</td><td>Enter</td><td>/ / 右Shift</td><td>.（ピリオド）</td></tr><tr><td>タッチ</td><td>画面のどこかをなぞる（スティック）</td><td>» ボタン</td><td>盾ボタン（押している間）</td><td>↻ ボタン</td></tr></table><p><b>ダッシュ</b>：1.5秒に1回（黄色い輪が満タンで使える）。ダッシュ中の命中はダメージアップ。ガード中の相手に当てるとガードクラッシュ。<br><b>ガード</b>：受けるダメージが半分。始めた直後に受けるとジャストガードでダメージ0、さらに2秒以内の次の攻撃が<b>カウンター</b>（ダメージアップ・オレンジの輪）。ゲージが尽きるとガードブレイク。<br><b>回転反転</b>：武器の回る向きを逆にする（0.6秒に1回）。相手に向けて振り返そう。<br><b>ギミック</b>：赤いトゲは3ダメージ、中央のバンパーははじき返す、緑の回復アイテムでHP+6。<br><b>移動：おまかせ</b>（メニューで切り替え）：指をはなしている間は自動で相手に向かう。ボタンだけでも戦える。<br><b>ステージ</b>：アイスリンクはすべりやすい。動くトゲは壁のトゲが動く。縮むリングは時間とともにせまくなる。<br>Esc / P で一時停止。</p>'},
+  helpHtml:'<table><tr><th></th><th>移動</th><th>ダッシュ</th><th>ガード（長押し）</th><th>回転反転</th></tr><tr><td>1P</td><td>WASD</td><td>スペース / F</td><td>E / 左Shift</td><td>Q</td></tr><tr><td>2P</td><td>矢印キー</td><td>Enter</td><td>/ / 右Shift</td><td>.（ピリオド）</td></tr><tr><td>タッチ</td><td>「移動」エリア（盤面でもOK）をなぞる</td><td>» ボタン</td><td>盾ボタン（押している間）</td><td>↻ ボタン</td></tr></table><p><b>ダッシュ</b>：1.5秒に1回（黄色い輪が満タンで使える）。ダッシュ中の命中はダメージアップ。ガード中の相手に当てるとガードクラッシュ。<br><b>ガード</b>：受けるダメージが半分。始めた直後に受けるとジャストガードでダメージ0、さらに2秒以内の次の攻撃が<b>カウンター</b>（ダメージアップ・オレンジの輪）。ゲージが尽きるとガードブレイク。<br><b>回転反転</b>：武器の回る向きを逆にする（0.6秒に1回）。相手に向けて振り返そう。<br><b>ギミック</b>：赤いトゲは3ダメージ、中央のバンパーははじき返す、緑の回復アイテムでHP+6。<br><b>移動：おまかせ</b>（メニューで切り替え）：指をはなしている間は自動で相手に向かう。ボタンだけでも戦える。<br><b>ステージ</b>：アイスリンクはすべりやすい。動くトゲは壁のトゲが動く。縮むリングは時間とともにせまくなる。<br>Esc / P で一時停止。</p>'},
 en:{tag:'Bouncing balls with weapons. Every hit makes your weapon stronger!',gaunt:'Gauntlet',best:'Best: Stage {n}',bestAll:'All stages cleared',
   vsCPU:'1P vs CPU',vs2P:'1P vs 2P',watch:'CPU vs CPU (watch)',fmt1:'Single round',fmtN:'First to {n}',gimOn:'Hazards ON',gimOff:'Hazards OFF',help:'How to play',lang:'日本語',
   ready:'READY?',hintPick:'Pick a weapon for each side, then fight',hintG:'Pick your weapon on the left, then fight. Press Q (or the ↻ button) to reverse your spin',fight:'FIGHT!',menu:'Menu',random:'Random weapons',back:'Back',
@@ -201,6 +221,7 @@ en:{tag:'Bouncing balls with weapons. Every hit makes your weapon stronger!',gau
   atk:'ATK',reach:'Reach',spin:'Spin',arrowsN:'{n} arrows',drain:'Drain',
   w_sword:'Sword',w_spear:'Spear',w_dagger:'Dagger',w_hammer:'Hammer',w_bow:'Bow',w_scythe:'Scythe',w_chainsaw:'Chainsaw',d_chainsaw:'Each hit keeps grinding for a moment. Barely knocks back and wears down guards. Clashing blades saw off grown reach. ATK +1 every 4 hits',w_katana:'Katana',slash:'Slash',slashCall:'SLASH!',lastBoss:'FINAL BOSS',pickPerk:'Pick a power-up',perksNow:'Power-ups: {p}',pk_atk:'ATK +1|Weapon damage +1',pk_hp:'HP +10|Max HP +10',pk_dash:'Quick Dash|Dash cooldown 30% shorter',pk_reach:'Reach +12|Longer weapon (Bow: +1 arrow)',pk_spin:'Spin Up|Weapon spins 15% faster',pk_just:'Keen Eye|Longer Just Guard window',pk_regen:'Regen|Recover 1 HP every 3 s',pk_heal:'Heal Boost|Heal pickups restore double',pk_counter:'Payback|Counter bonus damage x2',good:'Strong vs',bad:'Weak vs',none:'none',sep:', ',muAll:'Strong against everything',tipCounter:'Tip: {c} has the edge against {w}',tipKatana:'Tip: Guard halves slash damage, and a Just Guard blocks it completely',
   d_sword:'Each hit: ATK +1',d_katana:'The strongest. Fast; fires slash waves when charged. Each hit: +1 slash',lockedBoss:'Beat the Gauntlet final boss to unlock',d_spear:'Each hit: reach +10 and a wider hit area, ATK +1 every 3 hits. Its long shaft blocks arrows easily',d_dagger:'Rapid hits. Spin and ATK grow',d_hammer:'Heavy blows. Each hit: ATK +2, but less HP',d_bow:'Fires arrows. Each hit: +1 arrow (max 10)',d_scythe:'Hits drain HP; 60% chance per hit: drain +2 (ATK does not grow)',
+  padL:'MOVE',
   fsOn:'Fullscreen',fsOff:'Exit fullscreen',
   mvAuto:'Move: Auto',mvMan:'Move: Manual',
   endless:'Endless',daily:'Daily Challenge',predict:'Predict',endSubM:'Fight tougher foes in a row',predSubM:'Guess right, earn coins',dailyRw:'Reward: {c} coins',dailyDone:'Cleared today',endBest:'Best: {n} wins',
@@ -212,7 +233,7 @@ en:{tag:'Bouncing balls with weapons. Every hit makes your weapon stronger!',gau
   it_cap:'Cap',it_ribbon:'Ribbon',it_blush:'Blush',it_stache:'Mustache',it_catears:'Cat Ears',it_whisk:'Whiskers',it_shades:'Shades',it_horns:'Horns',it_halo:'Halo',it_crown:'Crown',
   achT:'Achievements',achSub:'{n}/{m} unlocked ・ Tap an unlocked title to wear it',achGot:'Achievement: {t}',titleNow:'Title: {t}',noTitle:'No title',
   a_win1:'First Win|Beat the CPU once',a_win30:'Veteran|Beat the CPU 30 times',a_just10:'Sharp Eyes|Land 10 Just Guards',a_ctr5:'Counter Puncher|Land 5 Counters',a_cut:'Reach Thief|Saw off grown reach with the Chainsaw',a_combo10:'Combo King|Land a 10-hit combo',a_rev50:'Spinner|Reverse your spin 50 times',a_stage4:'Challenger|Clear Gauntlet stage 4',a_gclear:'Champion|Clear the Gauntlet',a_nocont:'Unbreakable|Clear the Gauntlet without continuing',a_end10:'Endless Spirit|Win 10 in a row in Endless',a_pred5:'Prophet|Predict 5 winners in a row',a_daily:'Daily Habit|Clear a Daily Challenge',a_allw:'Weapon Master|Beat the CPU with every weapon',
-  helpHtml:'<table><tr><th></th><th>Move</th><th>Dash</th><th>Guard (hold)</th><th>Reverse spin</th></tr><tr><td>1P</td><td>WASD</td><td>Space / F</td><td>E / Left Shift</td><td>Q</td></tr><tr><td>2P</td><td>Arrow keys</td><td>Enter</td><td>/ / Right Shift</td><td>. (period)</td></tr><tr><td>Touch</td><td>Drag anywhere (stick)</td><td>» button</td><td>Shield button (hold)</td><td>↻ button</td></tr></table><p><b>Dash</b>: once every 1.5 s (when the yellow ring is full). Dash hits deal extra damage and crush guards.<br><b>Guard</b>: halves damage. Guard right before a hit for a Just Guard (no damage) — your next hit within 2 s is a <b>Counter</b> with bonus damage (orange ring). An empty gauge means Guard Break.<br><b>Reverse spin</b>: flip the spin direction of your weapon (every 0.6 s). Swing it back into your opponent.<br><b>Hazards</b>: red spikes deal 3 damage, the bumper bounces you away, green pickups heal 6 HP.<br><b>Move: Auto</b> (switch in the menu): while you are not steering, your ball heads for the opponent by itself, so the buttons alone are enough.<br><b>Arenas</b>: Ice Rink is slippery, Moving Spikes slide along the walls, Shrinking Ring closes in over time.<br>Esc / P to pause.</p>'}};
+  helpHtml:'<table><tr><th></th><th>Move</th><th>Dash</th><th>Guard (hold)</th><th>Reverse spin</th></tr><tr><td>1P</td><td>WASD</td><td>Space / F</td><td>E / Left Shift</td><td>Q</td></tr><tr><td>2P</td><td>Arrow keys</td><td>Enter</td><td>/ / Right Shift</td><td>. (period)</td></tr><tr><td>Touch</td><td>Drag in the MOVE area (or on the arena)</td><td>» button</td><td>Shield button (hold)</td><td>↻ button</td></tr></table><p><b>Dash</b>: once every 1.5 s (when the yellow ring is full). Dash hits deal extra damage and crush guards.<br><b>Guard</b>: halves damage. Guard right before a hit for a Just Guard (no damage) — your next hit within 2 s is a <b>Counter</b> with bonus damage (orange ring). An empty gauge means Guard Break.<br><b>Reverse spin</b>: flip the spin direction of your weapon (every 0.6 s). Swing it back into your opponent.<br><b>Hazards</b>: red spikes deal 3 damage, the bumper bounces you away, green pickups heal 6 HP.<br><b>Move: Auto</b> (switch in the menu): while you are not steering, your ball heads for the opponent by itself, so the buttons alone are enough.<br><b>Arenas</b>: Ice Rink is slippery, Moving Spikes slide along the walls, Shrinking Ring closes in over time.<br>Esc / P to pause.</p>'}};
 const tr=(k,o)=>{let s=(TX[LANG]&&TX[LANG][k]!=null)?TX[LANG][k]:(TX.en[k]!=null?TX.en[k]:k);if(o)for(const n in o)s=s.split('{'+n+'}').join(o[n]);return s;};
 const WEAP={
   sword:{len:76,dmg:2,spin:3.4,kb:220},
@@ -622,7 +643,7 @@ function draw(){
     big(b.combo+' HIT!',0,0,30,COLS[b.i],6);cx.restore();}
   if(ko&&ko.t<1.6){cx.save();cx.translate(W/2,W/2-20);const s=1+Math.max(0,.25-ko.t)*4;cx.scale(s,s);cx.globalAlpha=ko.t>1.3?(1.6-ko.t)/.3:Math.min(1,ko.t/.08);
     big('KO!',0,0,110,'#ffd23f',12);if(ko.c)big(ko.c+' HIT!',0,60,38,'#ff9d5c',7);cx.restore();}
-  if(state==='fight')for(const id in ptrs){const p=ptrs[id];if(!p.joy)continue;const dx=p.x-p.ox,dy=p.y-p.oy,m=Math.hypot(dx,dy),k=m>48?48/m:1;
+  if(state==='fight')for(const id in ptrs){const p=ptrs[id];if(!p.joy||p.pad!=null)continue;const dx=p.x-p.ox,dy=p.y-p.oy,m=Math.hypot(dx,dy),k=m>48?48/m:1;
     cx.globalAlpha=.4;cx.strokeStyle='#ffffff';cx.lineWidth=3;cx.beginPath();cx.arc(p.ox,p.oy,52,0,7);cx.stroke();
     cx.globalAlpha=.6;cx.fillStyle=COLS[p.b];cx.beginPath();cx.arc(p.ox+dx*k,p.oy+dy*k,22,0,7);cx.fill();}
   cx.globalAlpha=1;
@@ -634,10 +655,24 @@ const DE=document.documentElement,canFS=TOUCH&&window.top===window&&!!(DE.reques
 const isFS=()=>!!(document.fullscreenElement||document.webkitFullscreenElement);
 function goFS(on){try{const p=on?(DE.requestFullscreen||DE.webkitRequestFullscreen).call(DE,{navigationUI:'hide'}):(document.exitFullscreen||document.webkitExitFullscreen).call(document);
   if(p&&p.catch)p.catch(()=>{});}catch(e){}}
-function rvUI(){if(document.body)document.body.classList.toggle('fighting',state!=='ready'&&state!=='menu');
+function rvUI(){const fighting=state!=='ready'&&state!=='menu';let anyPad=false;
+  for(const s of[0,1]){const pd=$('pad'+s),on=TOUCH&&fighting&&human(s);pd.classList.toggle('on',on);if(on)anyPad=true;
+    let q=null;for(const id in ptrs)if(ptrs[id].pad===s)q=ptrs[id];pd.classList.toggle('act',!!q);
+    if(q){const dx=q.x-q.ox,dy=q.y-q.oy,m=Math.hypot(dx,dy),k=m>46?46/m:1,bs=pd.children[1].style,ks=pd.children[2].style;
+      bs.left=q.ox-q.rl+'px';bs.top=q.oy-q.rt+'px';ks.left=q.ox-q.rl+dx*k+'px';ks.top=q.oy-q.rt+dy*k+'px';}}
+  if(document.body){document.body.classList.toggle('fighting',fighting);document.body.classList.toggle('pads',anyPad);document.body.classList.toggle('p2',mode===2);}
   for(const s of[0,1]){const e=$('tc'+s),on=TOUCH&&human(s)&&state==='fight';e.hidden=!on;
   if(on&&balls[s]){const b=balls[s];e.classList.toggle('R',s===1||mode===1);$('tcR'+s).classList.toggle('cd',b.rcd>0);$('tcD'+s).classList.toggle('cd',b.dcd>0);
     $('tcG'+s).classList.toggle('cd',b.gbreak>0);$('tcG'+s).classList.toggle('on',!!b.guard);}}}
+// movement pads: where the finger lands becomes the stick center (screen px)
+for(const s of[0,1]){const pd=$('pad'+s);
+  pd.addEventListener('pointerdown',e=>{e.preventDefault();if(state!=='fight'||adOn)return;const r=pd.getBoundingClientRect();
+    ptrs[e.pointerId]={pad:s,b:s,joy:true,x:e.clientX,y:e.clientY,ox:e.clientX,oy:e.clientY,sx:e.clientX,sy:e.clientY,rl:r.left,rt:r.top,t:performance.now(),moved:true,g:false};
+    try{pd.setPointerCapture(e.pointerId);}catch(_){}});
+  pd.addEventListener('pointermove',e=>{const q=ptrs[e.pointerId];if(!q||q.pad!==s)return;q.x=e.clientX;q.y=e.clientY;
+    const dx=q.x-q.ox,dy=q.y-q.oy,m=Math.hypot(dx,dy);if(m>60){q.ox=q.x-dx/m*60;q.oy=q.y-dy/m*60;}});
+  for(const ev of['pointerup','pointercancel','lostpointercapture'])pd.addEventListener(ev,e=>{delete ptrs[e.pointerId];});}
+document.querySelectorAll('[data-t]').forEach(e=>{e.textContent=tr(e.dataset.t);});
 for(const s of[0,1]){const ok=()=>state==='fight'&&balls[s]&&!adOn;
   const on=(id,f)=>$(id).addEventListener('pointerdown',e=>{e.preventDefault();e.stopPropagation();if(ok())f(e);});
   on('tcD'+s,()=>{const b=balls[s],[ax,ay]=input(b);dash(b,ax,ay);});
@@ -688,7 +723,7 @@ function showMenu(){
   if(canFS)$('oX').onclick=()=>{goFS(!isFS());setTimeout(showMenu,300);};
   $('oS').onclick=showShop;$('oC').onclick=showAch;
   $('oH').onclick=()=>showHelp(showMenu);
-  $('oL').onclick=()=>{LANG=LANG==='ja'?'en':'ja';store.set('lang',LANG);document.documentElement.lang=LANG;renderPick();hud();showMenu();};
+  $('oL').onclick=()=>{LANG=LANG==='ja'?'en':'ja';store.set('lang',LANG);document.documentElement.lang=LANG;document.querySelectorAll('[data-t]').forEach(e=>{e.textContent=tr(e.dataset.t);});renderPick();hud();showMenu();};
   renderPick();hud();
 }
 function showHelp(back){ov(tr('help'),'','',[{t:tr('back'),f:back}],tr('helpHtml'),'help');}
