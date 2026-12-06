@@ -108,7 +108,7 @@ button.ad{background:#1f7a3a;border-color:#3fbf6a;color:#fff}
 .shop canvas{width:54px;height:54px;background:none;border-radius:0}
 .shop button.eq,.achs button.eq{border-color:var(--sun);background:#3a3070}
 .shop small,.achs small{font-weight:500;color:var(--mute);font-size:11px}
-.achs button.got{border-color:#3fbf6a}.achs button:not(.got){opacity:.5}
+.achs button.got{border-color:#3fbf6a}.achs button:not(.got):not(.wk){opacity:.5}
 @media (max-width:520px),(max-height:560px){.ov.menu p{display:none}.ov.menu h2{margin-bottom:6px}.ov.menu .opts{gap:4px}.ov.menu .opts button{min-height:28px;padding:0 8px;font-size:11px}.ov.menu .btns .best{font-size:10px}.coinbar{font-size:12px}}
 /* phone held sideways: during a fight the pickers hide, HP gets big and the touch buttons move into the side margins */
 @media (orientation:landscape) and (max-height:500px){
@@ -182,6 +182,10 @@ ja:{tag:'武器を持ったボールが戦う。当てるたびに武器が成�
   atk:'攻撃',reach:'リーチ',spin:'回転',arrowsN:'矢 {n}本',drain:'吸収',
   w_sword:'ソード',w_spear:'スピア',w_dagger:'ダガー',w_hammer:'ハンマー',w_bow:'ボウ',w_scythe:'サイス',w_chainsaw:'チェーンソー',d_chainsaw:'当てると少しの間ゴリゴリ削り続ける。相手をほとんど弾かず、ガードも削る。刃がぶつかると相手の伸びたリーチを切る。4回ごとに攻撃+1',w_katana:'刀',slash:'斬撃',slashCall:'斬！',lastBoss:'ラスボス',pickPerk:'強化を1つ選ぼう',perksNow:'強化：{p}',pk_atk:'攻撃+1|攻撃力が1上がる',pk_hp:'HP+10|最大HPが10増える',pk_dash:'ダッシュ短縮|ダッシュの待ち時間が30%短くなる',pk_reach:'リーチ+12|武器が長くなる（ボウは矢+1本）',pk_spin:'回転アップ|武器の回転が15%速くなる',pk_just:'見切り|ジャストガードの受付時間が長くなる',pk_regen:'自然回復|3秒ごとにHPが1回復する',pk_heal:'回復ブースト|回復アイテムの回復量が2倍',pk_counter:'倍返し|カウンターの追加ダメージが2倍',good:'得意',bad:'苦手',none:'なし',sep:'・',muAll:'すべての武器に強い',tipCounter:'ヒント：{w}には{c}が有利',tipKatana:'ヒント：斬撃はガードで半分、ジャストガードなら0にできる',
   d_sword:'命中で攻撃力+1',d_katana:'最強の武器。動きが速く、ゲージがたまると斬撃を放つ。命中ごとに斬撃の数+1',lockedBoss:'勝ち抜き戦のラスボスを倒すと解放',d_spear:'命中でリーチ+10・攻撃範囲が広がる、3回ごとに攻撃+1。長い柄で矢を弾きやすい',d_dagger:'連続ヒット。命中で回転と攻撃が成長',d_hammer:'重い一撃。命中で攻撃+2、そのかわりHPが少ない',d_bow:'矢を連射。命中で矢+1本（最大10本）',d_scythe:'命中でHP吸収。60%の確率で吸収量+2（攻撃力は成長しない）',
+  replay:'🎬 リプレイ',replayTap:'タップでスキップ',bossCome:'最強の敵が現れた！',rage:'本気モード！',vibOn:'振動：オン',vibOff:'振動：オフ',
+  chalB:'今週のお題',chalT:'今週のお題',chalSub:'毎週月曜に新しいお題 ・ あと{d}日 ・ 全部達成で +{b} コイン',chalGet:'お題クリア！',chalAllGet:'今週のお題 全部クリア！',
+  c_winw:'{w}で{n}回勝つ',c_winhp:'HPを半分以上残して{n}回勝つ',c_just:'ジャストガードを{n}回決める',c_ult:'必殺技を{n}回使う',c_ctr:'カウンターを{n}回決める',
+  c_end:'エンドレスで{n}連勝する',c_pbest:'勝敗予想で{n}連続的中する',c_gst:'勝ち抜き戦でステージ{n}をクリアする',c_combo:'{n}コンボを決める',
   w_pizza:'ピザカッター',d_pizza:'隠し武器。先の丸い刃で切る。命中ごとに刃が大きくなり、8回目で「ピザ完成！」大ダメージ＋回復',wheel:'刃',pizzaCall:'ピザ完成！',lockedPred:'？？？ 勝敗予想で{n}連続的中すると解放',unlockPizza:'隠し武器「ピザカッター」が使えるようになった！',u_pizza:'八等分カット',e_pizza:'業務用ピザカッター',
   w_sashimi:'刺身包丁',d_sashimi:'隠し武器。会心の一撃でダメージ2倍。命中ごとに会心率+7%、3回ごとに攻撃+1',crit:'会心',critCall:'会心！',lockedEnd:'？？？ エンドレスで{n}連勝すると解放',unlockSashimi:'隠し武器「刺身包丁」が使えるようになった！',u_sashimi:'三枚おろし',e_sashimi:'名刀・柳刃',
   settings:'設定',setSub:'形式・ギミック・ステージ・進化は 1P vs CPU／1P vs 2P／観戦 で使われます',snd2:'音：BGM＋効果音',snd1:'音：効果音のみ',snd0:'音：なし',evoOn:'進化 ON',evoOff:'進化 OFF',
@@ -212,6 +216,10 @@ en:{tag:'Bouncing balls with weapons. Every hit makes your weapon stronger!',gau
   atk:'ATK',reach:'Reach',spin:'Spin',arrowsN:'{n} arrows',drain:'Drain',
   w_sword:'Sword',w_spear:'Spear',w_dagger:'Dagger',w_hammer:'Hammer',w_bow:'Bow',w_scythe:'Scythe',w_chainsaw:'Chainsaw',d_chainsaw:'Each hit keeps grinding for a moment. Barely knocks back and wears down guards. Clashing blades saw off grown reach. ATK +1 every 4 hits',w_katana:'Katana',slash:'Slash',slashCall:'SLASH!',lastBoss:'FINAL BOSS',pickPerk:'Pick a power-up',perksNow:'Power-ups: {p}',pk_atk:'ATK +1|Weapon damage +1',pk_hp:'HP +10|Max HP +10',pk_dash:'Quick Dash|Dash cooldown 30% shorter',pk_reach:'Reach +12|Longer weapon (Bow: +1 arrow)',pk_spin:'Spin Up|Weapon spins 15% faster',pk_just:'Keen Eye|Longer Just Guard window',pk_regen:'Regen|Recover 1 HP every 3 s',pk_heal:'Heal Boost|Heal pickups restore double',pk_counter:'Payback|Counter bonus damage x2',good:'Strong vs',bad:'Weak vs',none:'none',sep:', ',muAll:'Strong against everything',tipCounter:'Tip: {c} has the edge against {w}',tipKatana:'Tip: Guard halves slash damage, and a Just Guard blocks it completely',
   d_sword:'Each hit: ATK +1',d_katana:'The strongest. Fast; fires slash waves when charged. Each hit: +1 slash',lockedBoss:'Beat the Gauntlet final boss to unlock',d_spear:'Each hit: reach +10 and a wider hit area, ATK +1 every 3 hits. Its long shaft blocks arrows easily',d_dagger:'Rapid hits. Spin and ATK grow',d_hammer:'Heavy blows. Each hit: ATK +2, but less HP',d_bow:'Fires arrows. Each hit: +1 arrow (max 10)',d_scythe:'Hits drain HP; 60% chance per hit: drain +2 (ATK does not grow)',
+  replay:'🎬 Replay',replayTap:'Tap to skip',bossCome:'The strongest foe appears!',rage:'RAGE MODE!',vibOn:'Vibration: on',vibOff:'Vibration: off',
+  chalB:'Weekly',chalT:'Weekly tasks',chalSub:'New tasks every Monday ・ {d} days left ・ All done: +{b} coins',chalGet:'Task done!',chalAllGet:'All weekly tasks done!',
+  c_winw:'Win {n} times with {w}',c_winhp:'Win {n} times with half HP or more',c_just:'Land {n} just guards',c_ult:'Use special moves {n} times',c_ctr:'Land {n} counters',
+  c_end:'Win {n} in a row in Endless',c_pbest:'Guess {n} in a row in Predict',c_gst:'Clear Gauntlet stage {n}',c_combo:'Land a {n}-hit combo',
   w_pizza:'Pizza Cutter',d_pizza:'Hidden weapon. Cuts with a round blade that grows each hit. Every 8th hit: PIZZA! big damage + heal',wheel:'Blade',pizzaCall:'PIZZA!',lockedPred:'??? Guess {n} in a row in Predict to unlock',unlockPizza:'Hidden weapon unlocked: Pizza Cutter!',u_pizza:'Eight Slices',e_pizza:'Pro Pizza Cutter',
   w_sashimi:'Sashimi Knife',d_sashimi:'Hidden weapon. Critical hits deal double damage. Each hit: crit chance +7%, ATK +1 every 3 hits',crit:'Crit',critCall:'CRITICAL!',lockedEnd:'??? Win {n} in a row in Endless to unlock',unlockSashimi:'Hidden weapon unlocked: Sashimi Knife!',u_sashimi:'Fillet Flurry',e_sashimi:'Master Yanagiba',
   settings:'Settings',setSub:'Format, hazards, arena and evolution apply to 1P vs CPU / 1P vs 2P / Watch',snd2:'Sound: Music + SFX',snd1:'Sound: SFX only',snd0:'Sound: Off',evoOn:'Evolution ON',evoOff:'Evolution OFF',
@@ -262,7 +270,7 @@ const BUMP={x:300,y:300,r:34};
 // Gauntlet: 8 stages against stronger and stronger CPUs. Clearing stages unlocks weapons.
 // rv: how often the CPU uses spin-reverse (0 = never, 1 = full) so beginners can learn it on early stages
 const STAGES=[{k:'dagger',hp:.8,atk:0,rv:0},{k:'sword',hp:.9,atk:0,rv:0},{k:'spear',hp:1,atk:0,rv:.25},{k:'bow',hp:1,atk:0,rv:.4},
-  {k:'hammer',hp:1.15,atk:1,rv:.6},{k:'scythe',hp:1.15,atk:1,rv:.8},{k:'chainsaw',hp:1.3,atk:1,rv:1},{k:'katana',hp:1,atk:0,boss:1,rv:1}];
+  {k:'hammer',hp:1.15,atk:1,rv:.6},{k:'scythe',hp:1.15,atk:1,rv:.8},{k:'chainsaw',hp:1.3,atk:1,rv:1},{k:'katana',hp:.92,atk:0,boss:1,rv:1}];
 const CPU_BOW={keep:250,back:420,side:160,center:.6,flee:130,rev:.6};
 // RPS: chainsaw clash cuts grown reach, spear blocks arrows more widely
 const RPS={cut:20,block:10};
@@ -306,8 +314,26 @@ function toast(h){tq.push(h);if(!tOn)nextToast();}
 function nextToast(){const e=$('toast'),h=tq.shift();if(h==null){e.hidden=true;tOn=false;return;}tOn=true;e.innerHTML=h;e.hidden=true;e.hidden=false;setTimeout(nextToast,2400);}
 function checkAch(){for(const[id,f,r]of ACH)if(!prog.ach.includes(id)&&f(prog.st)){prog.ach.push(id);prog.coins+=r;
   toast('🏆 '+tr('achGot',{t:achTx(id,0)})+' <i class="coin"></i>+'+r);}save();}
-function stat(k,n){prog.st[k]=(prog.st[k]||0)+(n||1);checkAch();}
-function statMax(k,v){if(v>(prog.st[k]||0)){prog.st[k]=v;checkAch();}}
+// weekly challenges: 3 tasks picked from the pool by the week (Monday start); progress resets each week
+// [event, max-type?, [easy n, hard n], coins, needs a weapon?]
+const CHAL={winw:['winw',0,[3,5],40,1],winhp:['winhp',0,[3,5],40],just:['just',0,[8,15],40],ult:['ult',0,[5,10],30],ctr:['ctr',0,[5,10],40],
+  end:['end',1,[4,7],60],pbest:['pbest',1,[3,4],50],gst:['gst',1,[4,6],60],combo:['combo',1,[5,7],40]},CHAL_BONUS=50;
+function weekStart(){const d=new Date();d.setHours(0,0,0,0);d.setDate(d.getDate()-((d.getDay()+6)%7));return d;}
+function weekKey(){const d=weekStart();return d.getFullYear()+'-'+(d.getMonth()+1)+'-'+d.getDate();}
+function weekTasks(key){const R=rng('wk'+key),ids=Object.keys(CHAL).sort((a,b)=>a<b?-1:1);
+  for(let i=ids.length-1;i>0;i--){const j=R()*(i+1)|0;[ids[i],ids[j]]=[ids[j],ids[i]];}
+  const ws=KEYS.filter(k=>!UNLOCK[k]&&!HID.includes(k));
+  return ids.slice(0,3).map(id=>{const c=CHAL[id],hard=R()<.4;return {id,ev:c[0],max:c[1],n:c[2][hard?1:0],rw:c[3]+(hard?20:0),w:c[4]?ws[R()*ws.length|0]:null};});}
+function wkState(){const key=weekKey();if(!prog.wk||prog.wk.key!==key)prog.wk={key,v:[0,0,0],got:[0,0,0],all:0};return prog.wk;}
+function chalTx(t){return tr('c_'+t.id,{n:t.n,w:t.w?WEAP[t.w].name:''});}
+function chal(ev,v,k){if(mode===0&&ev!=='pbest')return;const s=wkState(),ts=weekTasks(s.key);let ch=false;
+  ts.forEach((t,i)=>{if(t.ev!==ev||s.got[i]||(t.w&&t.w!==k))return;s.v[i]=t.max?Math.max(s.v[i],v):s.v[i]+v;ch=true;
+    if(s.v[i]>=t.n){s.got[i]=1;prog.coins+=t.rw;toast('🎯 '+tr('chalGet')+' '+chalTx(t)+' <i class="coin"></i>+'+t.rw);}});
+  if(ch&&!s.all&&s.got.every(Boolean)){s.all=1;prog.coins+=CHAL_BONUS;toast('🎉 '+tr('chalAllGet')+' <i class="coin"></i>+'+CHAL_BONUS);}
+  if(ch)save();}
+function stat(k,n){prog.st[k]=(prog.st[k]||0)+(n||1);chal(k,n||1);checkAch();}
+function statMax(k,v){chal(k,v);if(v>(prog.st[k]||0)){prog.st[k]=v;checkAch();}}
+function vib(p){if(opt.vib===false||adOn||!navigator.vibrate)return;try{navigator.vibrate(p);}catch(e){}}
 function addCoins(n){prog.coins+=n;checkAch();}
 const coinTx=n=>'<i class="coin"></i>'+n;
 function dayKey(){const d=new Date();return d.getFullYear()+'-'+(d.getMonth()+1)+'-'+d.getDate();}
@@ -326,7 +352,7 @@ function curStage(){return gaunt?STAGES[gaunt.stage]:run?(run.list?run.list[run.
 const lockPick=s=>!!bet||(!!run&&(s===1||run.type==='d'||run.n>0));
 let gaunt=null,opt=store.get('opt',{target:2,gim:true,arena:'normal'});
 let pick=['sword','spear'],mode=0,speed=1,state='menu',balls=[],arrows=[],slashes=[],parts=[],texts=[],hitstop=0,shake=0,keys={},ptrs={},actx=null,last=0;
-let target=2,wins=[0,0],gim=true,heal=null,healT=6,bumpFlash=0,muted=false,adOn=false,run=null,bet=null,arena='normal',arenaT=0,rvScale=1,ko=null,predStreak=0,btnG=[false,false],shocks=[],master=null,sfxG=null,bgmG=null,noiseBuf=null;
+let target=2,wins=[0,0],gim=true,heal=null,healT=6,bumpFlash=0,muted=false,adOn=false,run=null,bet=null,arena='normal',arenaT=0,rvScale=1,ko=null,warnT=0,rec=[],rp=null,rt=0,rpOK=false,predStreak=0,btnG=[false,false],shocks=[],master=null,sfxG=null,bgmG=null,noiseBuf=null;
 
 function icon(k){
   const m={sword:'<path d="M8 32 30 10l2 2L10 34z" fill="#dfe6f5"/><path d="M6 30l6 6M9 27l8 8" stroke="#c8a24a" stroke-width="3"/>',
@@ -362,7 +388,7 @@ function mk(i,k,o){o=o||{};
   const d=WEAP[k],a=Math.random()*Math.PI*2,mh=Math.round((d.hp||MAXHP)*(o.hp||1));
   return {i,k,x:i?440:160,y:300+(Math.random()*120-60),vx:Math.cos(a)*240*(i?-1:1),vy:Math.sin(a)*240,r:o.boss?48:38,hp:mh,mhp:mh,
     ang:Math.random()*6.28,dir:i?-1:1,spin:d.spin,len:d.len,dmg:d.dmg+(o.atk||0),kb:d.kb,arrows:1,fire:1,ctr:0,rcd:0,grind:0,saw:0,sawT:0,sawC:0,lifesteal:d.ls0||1,crit:d.cr0||0,wheel:d.wh||0,pcs:0,wid:0,ult:0,ultT:0,lenX:0,evo:0,combo:0,comboT:0,cpop:0,sp:0,sn:1,hits:0,flash:0,cd:0,pcd:0,dcd:1,dash:0,trail:[],
-    guard:false,gst:GMAX,gbreak:0,gt:0,cpuG:0,spk:0};
+    boss:!!o.boss,rage:0,guard:false,gst:GMAX,gbreak:0,gt:0,cpuG:0,spk:0};
 }
 function setup(full){
   if(full)wins=[0,0];
@@ -403,26 +429,29 @@ const sfx={hit:p=>{tone(150,45,.14,'sine',.28*p);noise(.07,.2*p,'lowpass',2600);
   ko:()=>{tone(95,28,.8,'sine',.4);noise(.7,.28,'lowpass',700);[523,659,784,1047].forEach((f,i)=>tone(f,f,.35,'triangle',.07,actx&&actx.currentTime+.18+i*.09));},
   dash:()=>noise(.2,.1,'bandpass',1600),just:()=>{tone(1760,1760,.25,'triangle',.08);tone(2637,2637,.3,'sine',.05);},
   ult:()=>{tone(180,1400,.45,'sawtooth',.07);noise(.45,.12,'highpass',2500);tone(90,40,.4,'sine',.3);},
+  warn:()=>{for(let j=0;j<3;j++){const t0=actx?actx.currentTime+j*.55:0;tone(620,930,.24,'square',.05,t0);tone(930,620,.24,'square',.05,t0+.26);}},
+  rage:()=>{tone(70,30,.7,'sawtooth',.12);noise(.6,.2,'lowpass',500);},
   evo:()=>[784,988,1175,1568].forEach((f,i)=>tone(f,f,.4,'triangle',.07,actx&&actx.currentTime+i*.07))};
 // ---- background music: a tiny step sequencer scheduled ahead on the audio clock ----
-const NT=m=>440*Math.pow(2,(m-69)/12),CHORD={57:[0,3,7,12],53:[0,4,7,12],48:[0,4,7,12],55:[0,4,7,12]};
-const BGM={fight:{bpm:148,prog:[57,53,48,55]},menu:{bpm:92,prog:[53,55,57,57]}};
+const NT=m=>440*Math.pow(2,(m-69)/12),CHORD={58:[0,4,7,12],52:[0,4,7,12],57:[0,3,7,12],53:[0,4,7,12],48:[0,4,7,12],55:[0,4,7,12]};
+const BGM={boss:{bpm:170,prog:[57,58,57,52]},fight:{bpm:148,prog:[57,53,48,55]},menu:{bpm:92,prog:[53,55,57,57]}};
 let bgmCur=null,bgmT=0,bgmStep=0;
 function bgmStepPlay(k,s,t,sp){const P=BGM[k],root=P.prog[(s>>4)%P.prog.length],i=s&15,c=CHORD[root];
-  if(k==='fight'){if(i%2===0)tone(NT(root-24),NT(root-24),sp*1.6,'sawtooth',.06,t,bgmG);
+  if(k==='boss'&&i%8===4)tone(NT(root+31),NT(root+30),sp*3,'sawtooth',.025,t,bgmG);
+  if(k==='fight'||k==='boss'){if(i%2===0)tone(NT(root-24),NT(root-24),sp*1.6,'sawtooth',.06,t,bgmG);
     tone(NT(root+12+c[i%4]),NT(root+12+c[i%4]),sp*.8,'square',.02,t,bgmG);
     if((s>>4)%2===1&&i%3===0)tone(NT(root+24+c[(i/3|0)%3]),NT(root+24+c[(i/3|0)%3]),sp*2.2,'triangle',.04,t,bgmG);
     if(i%4===0)tone(150,40,.14,'sine',.3,t,bgmG);if(i===4||i===12)noise(.12,.12,'highpass',1500,bgmG,t);if(i%2===1)noise(.03,.03,'highpass',7000,bgmG,t);}
   else{if(i%2===0)tone(NT(root+12+c[(i/2)%4]),NT(root+12+c[(i/2)%4]),sp*1.8,'triangle',.05,t,bgmG);
     if(i===0||i===8)tone(NT(root-12),NT(root-12),sp*6,'triangle',.08,t,bgmG);if(i%4===2)noise(.02,.015,'highpass',8000,bgmG,t);}}
-function bgmTick(){const want=state==='fight'||state==='round'?'fight':state==='pause'?null:'menu';
+function bgmTick(){const st=curStage(),want=state==='fight'||state==='round'?(st&&st.boss?'boss':'fight'):state==='pause'?null:'menu';
   if(!actx||muted||actx.state!=='running'||!bgmG||(opt.snd==null?2:opt.snd)<2){bgmCur=null;return;}
   if(want!==bgmCur||bgmT<actx.currentTime-.1){bgmCur=want;bgmT=actx.currentTime+.05;bgmStep=0;}
   if(!bgmCur)return;const sp=60/BGM[bgmCur].bpm/4;
   while(bgmT<actx.currentTime+.2){bgmStepPlay(bgmCur,bgmStep,bgmT,sp);bgmT+=sp;bgmStep=(bgmStep+1)%(16*BGM[bgmCur].prog.length);}}
 // ---- special moves and evolution ----
 function ult(b){if(state!=='fight'||!b||b.hp<=0||b.ult<1)return;const u=ULT[b.k],o=balls[1-b.i],a=Math.atan2(o.y-b.y,o.x-b.x);b.ult=0;b.ultT=u.t;
-  say(b,tr('u_'+b.k)+'!','#ffd23f');burst(b.x,b.y,'#ffd23f',30,360);hitstop=Math.max(hitstop,.12);shake=Math.max(shake,8);sfx.ult();
+  say(b,tr('u_'+b.k)+'!','#ffd23f');burst(b.x,b.y,'#ffd23f',30,360);hitstop=Math.max(hitstop,.12);shake=Math.max(shake,8);sfx.ult();if(human(b.i)){chal('ult',1);vib(35);}
   if(u.heal){const h=Math.min(u.heal,b.mhp-b.hp);b.hp+=h;texts.push({x:b.x,y:b.y-60,t:'+'+h,life:.8,col:'#9dff9d'});}
   if(u.dash){b.vx=Math.cos(a)*u.dash;b.vy=Math.sin(a)*u.dash;b.dash=.45;}
   if(u.shock)shocks.push({x:b.x,y:b.y,r:b.r,o:b.i,hit:false});
@@ -444,7 +473,7 @@ function damage(att,def,amt,x,y,dashHit){
   if(def.guard){
     if(def.gt<JUST*(def.justM||1)&&att){ // just guard
       def.gst=Math.min(GMAX,def.gst+.5);att.cd=.8;att.dir*=-1;att.vx-=Math.cos(a)*300;att.vy-=Math.sin(a)*300;
-      def.ctr=CTR;if(human(def.i))stat('just');say(def,'JUST!','#9be7ff');burst(x,y,'#9be7ff',18,320);hitstop=.1;shake=6;snd(1800,.12,'triangle',.1);sfx.just();return;}
+      def.ctr=CTR;if(human(def.i)){stat('just');vib(25);}say(def,'JUST!','#9be7ff');burst(x,y,'#9be7ff',18,320);hitstop=.1;shake=6;snd(1800,.12,'triangle',.1);sfx.just();return;}
     if(dashHit){def.guard=false;def.gst=0;def.gbreak=1.2;say(def,'CRUSH!','#ffd23f');snd(160,.25,'sawtooth',.09);}
     else{amt=Math.max(1,Math.ceil(amt*.5));def.gst-=.4;if(att&&att.k==='chainsaw'){def.saw=att.i;def.sawT=WEAP.chainsaw.bl;}def.vx+=Math.cos(a)*src.kb*.5;def.vy+=Math.sin(a)*src.kb*.5;
     def.hp-=amt;gain(att,def,amt);texts.push({x,y,t:'-'+amt,life:.6,col:'#9be7ff'});burst(x,y,'#9be7ff',8,200);snd(900,.06,'square',.05);
@@ -454,7 +483,7 @@ function damage(att,def,amt,x,y,dashHit){
   if(att&&att.ultT>0&&ULT[att.k].d)amt+=ULT[att.k].d;
   if(att&&att.k==='pizza'&&(att.pcs+1)%WEAP.pizza.pc===0){amt+=WEAP.pizza.pcD;const h=Math.min(WEAP.pizza.pcH,att.mhp-att.hp);att.hp+=h;say(att,tr('pizzaCall'),'#ffb347');burst(x,y,'#ffcc4d',24,360);if(h>0)texts.push({x:att.x,y:att.y-40,t:'+'+h,life:.8,col:'#9dff9d'});}
   if(att&&att.k==='sashimi'&&Math.random()<(att.ultT>0?1:att.crit)){amt*=2;say(att,tr('critCall'),'#ff5a7a');burst(x,y,'#ffffff',18,340);}
-  def.hp-=amt;def.flash=.15;gain(att,def,amt);
+  def.hp-=amt;def.flash=.15;gain(att,def,amt);if(human(def.i))vib(Math.min(60,18+amt*4));else if(att&&human(att.i))vib(12);
   def.vx+=Math.cos(a)*src.kb;def.vy+=Math.sin(a)*src.kb;
   texts.push({x,y,t:'-'+amt,life:.8,col:'#fff'});burst(x,y,COLS[def.i],14,260);
   if(att&&att.k==='chainsaw'){hitstop=Math.max(hitstop,.012);shake=Math.max(shake,3);snd(130+att.dmg*25,.05,'sawtooth',.05);}else{
@@ -480,7 +509,8 @@ function end(wi){
   state=done?'over':'round';$('pause').disabled=true;burst(balls[1-wi].x,balls[1-wi].y,COLS[1-wi],60,420);snd(110,.6,'sawtooth',.08);sfx.ko();hud();P.stop();
   // KO finisher: slow motion + zoom on the loser (see loop/draw)
   ko={t:0,i:1-wi,c:w.comboT>0&&w.combo>=3?w.combo:0};
-  if(done&&mode===1&&wi===0){const ww=prog.st.ww=prog.st.ww||[];if(!ww.includes(w.k))ww.push(w.k);stat('wins');}
+  if(done&&mode===1&&wi===0){const ww=prog.st.ww=prog.st.ww||[];if(!ww.includes(w.k))ww.push(w.k);stat('wins');chal('winw',1,w.k);if(w.hp>=w.mhp/2)chal('winhp',1);}
+  if(human(0)||human(1))vib([50,40,90]);
   setTimeout(()=>showResult(wi,done),1500);}
 // arena helpers: shrinking ring inset and moving spike centers (per wall: 0 left, 1 right, 2 top, 3 bottom)
 function ringLo(){return arena==='shrink'?Math.min(120,Math.max(0,(arenaT-12)*4)):0;}
@@ -507,6 +537,7 @@ function step(dt){
   const lo=ringLo(),hi=W-lo,ice=arena==='ice';
   for(const b of balls){
     const o=balls[1-b.i],ctrl=b.i<mode,fight=state==='fight'&&b.hp>0;
+    if(b.boss&&!b.rage&&fight&&b.hp<=b.mhp/2){b.rage=1;b.spin*=1.08;b.ult=1;texts.push({x:b.x,y:b.y-b.r-70,t:tr('rage'),life:1.5,col:'#ff3b3b'});burst(b.x,b.y,'#ff3b3b',40,420);shake=Math.max(shake,12);hitstop=Math.max(hitstop,.15);sfx.rage();}
     // guard state
     const want=fight&&(ctrl?guardHeld(b):cpuGuard(b,o,dt));
     if(want&&b.gbreak<=0&&b.gst>0){if(!b.guard)b.gt=0;b.guard=true;b.gt+=dt;b.gst-=dt;if(b.gst<=0)guardBreak(b);}
@@ -641,6 +672,7 @@ function drawBall(b){
   cx.lineWidth=3;cx.strokeStyle='#0f0c2b';cx.stroke();
   const live=(state==='fight'||state==='pause')&&b.hp>0;
   if(live){cx.lineWidth=4;cx.strokeStyle=b.dcd>0?'#ffffff55':'#ffd23f';cx.beginPath();cx.arc(b.x,b.y,b.r+6,-Math.PI/2,-Math.PI/2+6.283*(1-b.dcd/(DCD*(b.dcdM||1))));cx.stroke();}
+  if(live&&b.rage){cx.lineWidth=4;cx.strokeStyle='#ff3b3b';cx.globalAlpha=.3+.3*Math.sin(performance.now()/70);cx.beginPath();cx.arc(b.x,b.y,b.r+10+3*Math.sin(performance.now()/90),0,7);cx.stroke();cx.globalAlpha=1;}
   if(live&&b.ult>=1){cx.lineWidth=3;cx.strokeStyle='#ffd23f';cx.globalAlpha=.35+.35*Math.sin(performance.now()/110);cx.beginPath();cx.arc(b.x,b.y,b.r+18,0,7);cx.stroke();cx.globalAlpha=1;}
   if(live&&b.ctr>0){cx.lineWidth=3;cx.strokeStyle='#ff9d5c';cx.globalAlpha=.5+.5*Math.sin(performance.now()/70);cx.beginPath();cx.arc(b.x,b.y,b.r+12,0,7);cx.stroke();cx.globalAlpha=1;}
   const sp=Math.hypot(b.vx,b.vy)||1,ex=b.vx/sp*6,ey=b.vy/sp*6,mad=state==='fight';
@@ -723,7 +755,28 @@ function draw(){
     cx.globalAlpha=.4;cx.strokeStyle='#ffffff';cx.lineWidth=3;cx.beginPath();cx.arc(p.ox,p.oy,52,0,7);cx.stroke();
     cx.globalAlpha=.6;cx.fillStyle=COLS[p.b];cx.beginPath();cx.arc(p.ox+dx*k,p.oy+dy*k,22,0,7);cx.fill();}
   cx.globalAlpha=1;
+  if(warnT>0){const a=Math.min(1,warnT/.3),bl=.55+.45*Math.sin(performance.now()/90);cx.save();cx.globalAlpha=a*.25*bl;cx.fillStyle='#ff1a2e';cx.fillRect(0,0,W,W);
+    cx.globalAlpha=a;cx.fillStyle='#14112ee0';cx.fillRect(0,W/2-90,W,150);cx.fillStyle='#ff3b3b';
+    const off=(performance.now()/12)%40;for(const y of[W/2-90,W/2+50])for(let x=-40+off;x<W;x+=40){cx.beginPath();cx.moveTo(x,y);cx.lineTo(x+20,y);cx.lineTo(x+10,y+10);cx.lineTo(x-10,y+10);cx.fill();}
+    cx.globalAlpha=a*(.6+.4*bl);big('WARNING',W/2,W/2-4,76,'#ff3b3b',10);cx.globalAlpha=a;cx.font='26px "Dela Gothic One",sans-serif';cx.fillStyle='#ffd23f';cx.fillText(tr('bossCome'),W/2,W/2+38);cx.restore();}
 }
+// ---- instant replay: the last seconds before the KO are kept as copies of the drawable state ----
+function recFrame(dt){rt+=dt;const cp=o=>Object.assign({},o);
+  rec.push({t:rt,slow:!!ko,balls:balls.map(b=>Object.assign({},b,{trail:b.trail.map(p=>p.slice())})),arrows:arrows.map(cp),slashes:slashes.map(cp),shocks:shocks.map(cp),
+    parts:parts.map(cp),texts:texts.map(cp),heal:heal&&cp(heal),arenaT,shake,ko:ko&&cp(ko)});
+  while(rec.length&&rec[0].t<rt-4.3)rec.shift();}
+function playReplay(){if(rec.length<20)return;let pt=0;const fr=rec.slice();fr[0].pt=0;
+  for(let i=1;i<fr.length;i++){pt+=(fr[i].t-fr[i-1].t)/(fr[i-1].slow?1:.5);fr[i].pt=pt;}
+  rp={t:0,fr,end:pt};$('ov').hidden=true;}
+function stopReplay(){if(!rp)return;rp=null;$('ov').hidden=false;draw();hud();}
+function rpTick(dt){rp.t+=dt;if(rp.t>rp.end+.5){stopReplay();return;}const fr=rp.fr;let i=0;while(i<fr.length-1&&fr[i+1].pt<=rp.t)i++;const f=fr[i];
+  const sv={balls,arrows,slashes,shocks,parts,texts,heal,arenaT,shake,ko};
+  balls=f.balls;arrows=f.arrows;slashes=f.slashes;shocks=f.shocks;parts=f.parts;texts=f.texts;heal=f.heal;arenaT=f.arenaT;shake=f.shake;ko=f.ko;
+  draw();hud();({balls,arrows,slashes,shocks,parts,texts,heal,arenaT,shake,ko}=sv);
+  cx.save();cx.fillStyle='#000';cx.fillRect(0,0,W,26);cx.fillRect(0,W-26,W,26);
+  cx.globalAlpha=.5+.5*Math.sin(performance.now()/160);cx.fillStyle='#ff3b3b';cx.beginPath();cx.arc(W-150,56,9,0,7);cx.fill();cx.globalAlpha=1;
+  cx.textAlign='left';cx.font='26px "Dela Gothic One",sans-serif';cx.lineWidth=6;cx.strokeStyle='#14112e';cx.strokeText('REPLAY',W-132,66);cx.fillStyle='#fff';cx.fillText('REPLAY',W-132,66);
+  cx.textAlign='center';cx.font='16px sans-serif';cx.fillStyle='#ffffffb0';cx.fillText(tr('replayTap'),W/2,W-8);cx.restore();}
 const TOUCH=(typeof matchMedia==='function'&&matchMedia('(pointer:coarse)').matches)||navigator.maxTouchPoints>0;
 if(opt.auto==null)opt.auto=TOUCH; // phones start with auto-move on
 // fullscreen hides the browser bars so the arena can be bigger (phones only, not inside an iframe such as Poki, which has its own)
@@ -743,8 +796,12 @@ for(const s of[0,1]){const ok=()=>state==='fight'&&balls[s]&&!adOn;
   on('tcG'+s,e=>{btnG[s]=true;try{e.currentTarget.setPointerCapture(e.pointerId);}catch(_){}});
   for(const ev of['pointerup','pointercancel','lostpointercapture'])$('tcG'+s).addEventListener(ev,()=>{btnG[s]=false;});}
 function loop(t){const dt=Math.min(.033,(t-last)/1000||0);last=t;
+  if(rp){rpTick(dt);rvUI();bgmTick();requestAnimationFrame(loop);return;}
+  const hold=warnT>0&&state==='fight';if(hold)warnT-=dt;
   if(ko&&ko.t<3)ko.t+=dt;const sd=ko&&ko.t<1?dt*.3:dt;
-  if(state==='fight'||state==='over'||state==='round'){for(let i=0;i<speed;i++)step(sd);}draw();rvUI();bgmTick();requestAnimationFrame(loop);}
+  if(!hold&&(state==='fight'||state==='over'||state==='round')){for(let i=0;i<speed;i++)step(sd);}
+  if(!hold&&(state==='fight'||(ko&&ko.t<1.3&&(state==='over'||state==='round'))))recFrame(dt);
+  draw();rvUI();bgmTick();requestAnimationFrame(loop);}
 
 // ---- Poki SDK (works as no-ops when the SDK is not on the page) ----
 const SDK=window.PokiSDK||null;
@@ -762,6 +819,7 @@ const P={playing:false,
 // ---- overlay screens ----
 function ov(title,col,sub,btns,extra,cls){
   $('ovT').innerHTML=title;$('ovT').style.color=col||'';$('ovP').textContent=sub||'';$('ovP').hidden=!sub;
+  if(rpOK){rpOK=false;if(rec.length>=20)btns=btns.concat([{t:tr('replay'),f:playReplay}]);}
   const box=$('ovB');box.innerHTML='';
   for(const b of btns){const e=document.createElement('button');e.innerHTML=b.t;if(b.c)e.className=b.c;e.onclick=()=>{if(!adOn)b.f();};box.appendChild(e);}
   $('ovX').innerHTML=extra||'';$('ov').className='ov '+(cls||'');$('ov').hidden=false;
@@ -772,8 +830,9 @@ function audio(){try{if(!actx){actx=new (window.AudioContext||window.webkitAudio
     const nb=actx.createBuffer(1,actx.sampleRate,actx.sampleRate),d=nb.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=Math.random()*2-1;noiseBuf=nb;applySnd();}
   if(actx.state==='suspended'&&!muted)actx.resume();}catch(e){}}
 addEventListener('pointerdown',audio);addEventListener('keydown',audio);
+addEventListener('pointerup',()=>{if(rp)stopReplay();});addEventListener('keydown',e=>{if(rp){e.preventDefault();stopReplay();}},true);
 function showMenu(){
-  state='menu';gaunt=null;run=null;bet=null;ko=null;P.stop();$('pause').disabled=true;$('spd').hidden=true;
+  state='menu';gaunt=null;run=null;bet=null;ko=null;warnT=0;rp=null;P.stop();$('pause').disabled=true;$('spd').hidden=true;
   const best=prog.best>=STAGES.length?tr('bestAll'):prog.best?tr('best',{n:prog.best}):'';
   const sub=t=>t?'<span class="best">'+t+'</span>':'';
   ov('Weapon Ball <b>Duel</b>','',tr('tag'),[
@@ -783,8 +842,8 @@ function showMenu(){
     {t:tr('predict')+sub(tr('predSubM')),f:()=>startMode('p')},
     {t:tr('vsCPU'),f:()=>startMode(1)},{t:tr('vs2P'),f:()=>startMode(2)},{t:tr('watch'),f:()=>startMode(0)}],
     `<div class="coinbar"><span>${coinTx(prog.coins)}</span><span class="ttl">${prog.title?tr('titleNow',{t:achTx(prog.title,0)}):tr('noTitle')}</span></div>`+
-    `<div class="opts"><button id="oS">${tr('shop')}</button><button id="oC">${tr('achB')}</button><button id="oT">${tr('settings')}</button><button id="oH">${tr('help')}</button></div>`,'menu');
-  $('oS').onclick=showShop;$('oC').onclick=showAch;$('oT').onclick=showSet;
+    `<div class="opts"><button id="oW">🎯 ${tr('chalB')} ${wkState().got.filter(Boolean).length}/3</button><button id="oS">${tr('shop')}</button><button id="oC">${tr('achB')}</button><button id="oT">${tr('settings')}</button><button id="oH">${tr('help')}</button></div>`,'menu');
+  $('oW').onclick=showChal;$('oS').onclick=showShop;$('oC').onclick=showAch;$('oT').onclick=showSet;
   $('oH').onclick=()=>showHelp(showMenu);
   renderPick();hud();
 }
@@ -795,9 +854,13 @@ function showSet(){const sv=opt.snd==null?2:opt.snd,it=[
     [tr('arOpt',{a:tr('ar_'+(opt.arena||'normal'))}),()=>{opt.arena=AR_OPTS[(AR_OPTS.indexOf(opt.arena||'normal')+1)%AR_OPTS.length];}],
     [opt.evo!==false?tr('evoOn'):tr('evoOff'),()=>{opt.evo=opt.evo===false;}],
     [opt.auto?tr('mvAuto'):tr('mvMan'),()=>{opt.auto=!opt.auto;}],
+    !!navigator.vibrate&&[opt.vib!==false?tr('vibOn'):tr('vibOff'),()=>{opt.vib=opt.vib===false;if(opt.vib)vib(40);}],
     canFS&&[isFS()?tr('fsOff'):tr('fsOn'),()=>{goFS(!isFS());setTimeout(()=>{if(state==='menu')showSet();},300);}],
     [tr('lang'),()=>{LANG=LANG==='ja'?'en':'ja';store.set('lang',LANG);document.documentElement.lang=LANG;renderPick();hud();}]].filter(Boolean);
   state='menu';ov(tr('settings'),'',tr('setSub'),[{t:tr('back'),c:'go',f:showMenu}].concat(it.map(([t,f])=>({t,f:()=>{f();store.set('opt',opt);showSet();}}))),'','menu');}
+function showChal(){const s=wkState(),ts=weekTasks(s.key),left=7-((new Date().getDay()+6)%7);
+  ov(tr('chalT'),'',tr('chalSub',{d:left,b:CHAL_BONUS}),[{t:tr('back'),f:showMenu}],'<div class="achs">'+ts.map((t,i)=>{const g=s.got[i];
+    return `<button class="wk${g?' got':''}" tabindex="-1"><b>${g?'✅ ':''}${chalTx(t)}</b><small>${Math.min(s.v[i],t.n)} / ${t.n}</small><small>${coinTx(t.rw)}</small></button>`;}).join('')+'</div>','list');}
 function showHelp(back){ov(tr('help'),'','',[{t:tr('back'),f:back}],tr('helpHtml'),'help');}
 function showShop(){
   ov(tr('shopT'),'',tr('shopSub',{c:prog.coins}),[{t:tr('back'),f:showMenu}],'<div class="shop">'+SHOP.map(([id,t,p])=>{const own=prog.own.includes(id),eq=prog[t]===id;
@@ -836,7 +899,8 @@ function showReady(){const ar=arena!=='normal'?' ・ '+tr('ar_'+arena):'';
   ov(tr('ready'),'',tr('hintPick')+ar,[{t:tr('fight'),c:'go',f:begin},{t:tr('random'),f:randomPick},{t:tr('menu'),f:showMenu}]);}
 function randomPick(){for(const s of[0,1]){const ok=KEYS.filter(k=>can(s,k));pick[s]=ok[Math.random()*ok.length|0];}setup(true);}
 function begin(){audio();if(canFS&&!isFS()&&innerWidth>innerHeight)goFS(true);
-  $('ov').hidden=true;state='fight';$('pause').disabled=false;$('spd').hidden=mode!==0;
+  $('ov').hidden=true;state='fight';$('pause').disabled=false;$('spd').hidden=mode!==0;rec=[];rt=0;rp=null;
+  const bs=curStage();warnT=bs&&bs.boss&&!(wins[0]+wins[1])?2.4:0;if(warnT)sfx.warn();
   if(document.activeElement&&document.activeElement.blur)document.activeElement.blur();
   texts.push({x:300,y:240,t:gaunt?(STAGES[gaunt.stage].boss?'FINAL BOSS':'STAGE '+(gaunt.stage+1)):target>1?'ROUND '+(wins[0]+wins[1]+1):'FIGHT!',life:1.2,col:'#ffd23f'});
   if(arena!=='normal')texts.push({x:300,y:290,t:tr('ar_'+arena),life:1.4,col:'#9be7ff'});
@@ -849,7 +913,7 @@ function showPerks(newly){const p=gaunt.perks=gaunt.perks||{};
     f:()=>{p[id]=(p[id]||0)+1;snd(1200,.12,'triangle',.08);go();}})));}
 function again(){P.brk().then(()=>{state='ready';setup(true);});}
 function showResult(wi,done){
-  if(state!=='over'&&state!=='round')return;
+  if(state!=='over'&&state!=='round')return;rpOK=true;
   const w=balls[wi];
   if(bet){const hit=wi===bet.c;let rw=0;
     const newP=hit&&!unlocked('pizza')&&predStreak+1>=PIZZA_WINS;
@@ -859,7 +923,7 @@ function showResult(wi,done){
       [{t:tr('nextMatch'),c:'go',f:()=>P.brk().then(predNext)},{t:tr('menu'),f:showMenu}]);return;}
   if(run){const st=curStage();
     if(wi===0){run.n++;const hp=Math.min(balls[0].mhp,Math.ceil(balls[0].hp)+RUN_HEAL);run.hp=hp;
-      if(run.type==='e'){const newS=prog.endless<SASHIMI_WINS&&run.n>=SASHIMI_WINS;prog.endless=Math.max(prog.endless,run.n);addCoins(3);run.cur=endlessFoe(run.n);
+      if(run.type==='e'){const newS=prog.endless<SASHIMI_WINS&&run.n>=SASHIMI_WINS;prog.endless=Math.max(prog.endless,run.n);chal('end',run.n);addCoins(3);run.cur=endlessFoe(run.n);
         if(newS){toast('🔪 '+tr('unlockSashimi'));renderPick();}
         ov(tr('endWin',{n:run.n}),COLS[0],(newS?tr('unlockSashimi')+' ・ ':'')+tr('coinGet',{n:3})+' ・ '+tr('hpNext',{hp}),[{t:tr('nextFight'),c:'go',f:again},{t:tr('menu'),f:showMenu}]);return;}
       if(run.n>=run.list.length){const first=prog.daily!==run.day;if(first){prog.daily=run.day;addCoins(DAILY_RW);stat('daily');}
@@ -869,7 +933,7 @@ function showResult(wi,done){
     ov(tr('dailyFail'),COLS[1],tr('dailyAt',{i:run.n+1}),[{t:tr('dailyAgain'),c:'go',f:()=>{run=dailyRun();again();}},{t:tr('menu'),f:showMenu}]);return;}
   if(gaunt){
     if(wi===0){const n=gaunt.stage+1;const newly=KEYS.find(k=>UNLOCK[k]===n&&prog.best<n);
-      if(n>prog.best)prog.best=n;
+      if(n>prog.best)prog.best=n;chal('gst',n);
       if(n>=STAGES.length){if(!gaunt.cont)stat('nocont');addCoins(100);
         ov(tr('allClear'),'#ffd23f',tr('allSub')+' ・ '+tr('coinGet',{n:100}),[{t:tr('retry'),c:'go',f:()=>{gaunt={stage:0,cont:0};again();}},{t:tr('menu'),f:showMenu}]);return;}
       addCoins(10);
