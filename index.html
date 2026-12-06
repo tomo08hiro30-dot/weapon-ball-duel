@@ -247,11 +247,12 @@ const WEAP={
 for(const k in WEAP)Object.defineProperties(WEAP[k],{name:{get:()=>tr('w_'+k)},desc:{get:()=>tr('d_'+k)}});
 const KEYS=Object.keys(WEAP);
 // clear matchups only (about 55%+ / 45%-), shown as hints
-const MATCH={sword:{g:['bow'],b:['dagger','scythe']},spear:{g:['bow'],b:['chainsaw']},dagger:{g:['sword'],b:[]},
-  hammer:{g:['sword'],b:['chainsaw']},bow:{g:['scythe'],b:['spear']},scythe:{g:['chainsaw','sword'],b:['bow']},
-  chainsaw:{g:['spear','sword'],b:['scythe']},
-  sashimi:{g:['sword','spear'],b:['scythe']},
-  pizza:{g:['dagger','chainsaw'],b:['bow']}};
+// matchups from the all-pairs bench (CPU vs CPU, no evolution): good = wins 56%+, bad = wins 45% or less. Hidden weapons are not listed for normal weapons.
+const MATCH={sword:{g:['chainsaw','dagger'],b:['hammer','scythe']},spear:{g:['bow'],b:['chainsaw']},dagger:{g:['chainsaw'],b:['sword']},
+  hammer:{g:['sword'],b:['chainsaw']},bow:{g:['scythe'],b:['spear']},scythe:{g:['chainsaw','sword','spear'],b:['bow']},
+  chainsaw:{g:['spear'],b:['scythe','dagger']},
+  sashimi:{g:['sword','spear','chainsaw'],b:[]},
+  pizza:{g:['chainsaw','spear','dagger'],b:[]}};
 const names=ks=>ks.length?ks.map(k=>WEAP[k].name).join(tr('sep')):tr('none');
 function muHtml(k){const m=MATCH[k];if(!m)return '<span class="mu"><b class="g">'+tr('muAll')+'</b></span>';
   return '<span class="mu"><b class="g">'+tr('good')+'</b> '+names(m.g)+'　<b class="b">'+tr('bad')+'</b> '+names(m.b)+'</span>';}
