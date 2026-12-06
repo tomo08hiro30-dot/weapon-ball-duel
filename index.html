@@ -106,6 +106,7 @@ button.ad{background:#1f7a3a;border-color:#3fbf6a;color:#fff}
 .shop,.achs{display:grid;grid-template-columns:repeat(auto-fill,minmax(112px,1fr));gap:6px;width:min(500px,96%);margin:10px auto 0}
 .shop button,.achs button{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;padding:6px 4px;min-height:0;font-size:12px;line-height:1.25}
 .shop canvas{width:54px;height:54px;background:none;border-radius:0}
+.modh{margin:14px 0 0;font-size:16px}.modp{margin:2px 0 0;font-size:12px;color:var(--mute)}.mods .mic{font-size:28px;line-height:1.2}
 .shop button.eq,.achs button.eq{border-color:var(--sun);background:#3a3070}
 .shop small,.achs small{font-weight:500;color:var(--mute);font-size:11px}
 .achs button.got{border-color:#3fbf6a}.achs button:not(.got):not(.wk){opacity:.5}
@@ -199,6 +200,10 @@ ja:{tag:'武器を持ったボールが戦う。当てるたびに武器が成�
   endT:'エンドレス {n}戦目',endBoss:'{n}戦目 ボス戦！',hintE:'左で武器を選んでスタート（2戦目からは変更できません）',hpNow:'あなたのHP {hp}',endWin:'{n}連勝！',hpNext:'HPを少し回復して次へ（HP {hp}）',nextFight:'次の戦いへ',endOver:'エンドレス終了',endRes:'{n}連勝（最高 {b}連勝）',retry0:'最初から',
   dailyT:'今日のチャレンジ {i}/{m}',dailyW:'今日の武器：{w}',dailyClear:'チャレンジ達成！',dailyFail:'チャレンジ失敗',dailyAt:'{i}戦目で敗北',dailyAgain:'1戦目から',
   shopT:'ショップ',shopSub:'所持 {c} コイン ・ 買ったアイテムはあなたのボールに付く',equip:'装備する',equipped:'装備中',notEnough:'コインが足りない',
+  modT:'武器カスタマイズ',modSub:'エンドレス専用 ・ 1つだけ装備できる',modNow:'カスタマイズ：{m}',burnCall:'炎上！',frzCall:'氷結！',
+  md_slow:'鈍足',mdd_slow:'当てると相手が2.5秒遅くなる（回転も）',md_poison:'毒',mdd_poison:'当てると毒（2秒間で2ダメージ）',md_vamp:'吸血',mdd_vamp:'当てると60%でHPが1回復',
+  md_burn:'炎上',mdd_burn:'25%で追加ダメージ+2',md_freeze:'氷結',mdd_freeze:'35%で相手の回転が1.3秒止まる',
+  it_flame:'炎のオーラ',lockedFlame:'？？？ 今日のチャレンジを{n}日連続でクリアすると手に入る',unlockFlame:'隠しアイテム「炎のオーラ」を手に入れた！ショップで装備できます',dStreak:'{n}日連続',
   it_cap:'ぼうし',it_ribbon:'リボン',it_blush:'ほっぺ',it_stache:'ちょびひげ',it_catears:'ネコ耳',it_whisk:'ネコひげ',it_shades:'サングラス',it_horns:'ツノ',it_halo:'天使の輪',it_crown:'王冠',
   achT:'実績・称号',achSub:'{n}/{m} 達成 ・ 達成した称号をタップで装備',achGot:'実績解除「{t}」',titleNow:'称号：{t}',noTitle:'称号なし',
   a_win1:'はじめの一勝|CPUに1回勝つ',a_win30:'歴戦の戦士|CPUに30回勝つ',a_just10:'見切りの達人|ジャストガードを10回決める',a_ctr5:'カウンター名人|カウンターを5回決める',a_cut:'リーチ泥棒|チェーンソーで相手の伸びたリーチを切る',a_combo10:'連撃王|10HITコンボを決める',a_rev50:'くるくる|回転反転を50回使う',a_stage4:'挑戦者|勝ち抜き戦のステージ4をクリア',a_gclear:'覇者|勝ち抜き戦を全クリア',a_nocont:'不屈|コンティニューなしで勝ち抜き戦を全クリア',a_end10:'無限の闘志|エンドレスで10連勝',a_pred5:'予言者|勝敗予想を5連続で当てる',a_daily:'日課|今日のチャレンジをクリア',a_allw:'武器マスター|すべての武器でCPUに勝つ',
@@ -233,6 +238,10 @@ en:{tag:'Bouncing balls with weapons. Every hit makes your weapon stronger!',gau
   endT:'Endless: fight {n}',endBoss:'Fight {n}: BOSS!',hintE:'Pick your weapon on the left (locked after the first fight)',hpNow:'Your HP {hp}',endWin:'{n} wins in a row!',hpNext:'Heal a little and go on (HP {hp})',nextFight:'Next fight',endOver:'Endless over',endRes:'{n} wins (best {b})',retry0:'Start over',
   dailyT:'Daily Challenge {i}/{m}',dailyW:'Weapon of the day: {w}',dailyClear:'Challenge complete!',dailyFail:'Challenge failed',dailyAt:'Defeated in fight {i}',dailyAgain:'Start from fight 1',
   shopT:'Shop',shopSub:'{c} coins ・ Items you buy are worn by your ball',equip:'Wear',equipped:'Wearing',notEnough:'Not enough coins',
+  modT:'Weapon mods',modSub:'Endless only ・ Wear one at a time',modNow:'Mod: {m}',burnCall:'BURN!',frzCall:'FREEZE!',
+  md_slow:'Slow',mdd_slow:'Hits slow the foe (and its spin) for 2.5s',md_poison:'Poison',mdd_poison:'Hits poison the foe (2 damage over 2s)',md_vamp:'Vampire',mdd_vamp:'Hits: 60% to heal 1 HP',
+  md_burn:'Burn',mdd_burn:'25%: +2 bonus damage',md_freeze:'Freeze',mdd_freeze:'35%: stops the foe spin for 1.3s',
+  it_flame:'Flame Aura',lockedFlame:'??? Clear the Daily Challenge {n} days in a row to get it',unlockFlame:'Hidden item: Flame Aura! Wear it from the Shop',dStreak:'{n}-day streak',
   it_cap:'Cap',it_ribbon:'Ribbon',it_blush:'Blush',it_stache:'Mustache',it_catears:'Cat Ears',it_whisk:'Whiskers',it_shades:'Shades',it_horns:'Horns',it_halo:'Halo',it_crown:'Crown',
   achT:'Achievements',achSub:'{n}/{m} unlocked ・ Tap an unlocked title to wear it',achGot:'Achievement: {t}',titleNow:'Title: {t}',noTitle:'No title',
   a_win1:'First Win|Beat the CPU once',a_win30:'Veteran|Beat the CPU 30 times',a_just10:'Sharp Eyes|Land 10 Just Guards',a_ctr5:'Counter Puncher|Land 5 Counters',a_cut:'Reach Thief|Saw off grown reach with the Chainsaw',a_combo10:'Combo King|Land a 10-hit combo',a_rev50:'Spinner|Reverse your spin 50 times',a_stage4:'Challenger|Clear Gauntlet stage 4',a_gclear:'Champion|Clear the Gauntlet',a_nocont:'Unbreakable|Clear the Gauntlet without continuing',a_end10:'Endless Spirit|Win 10 in a row in Endless',a_pred5:'Prophet|Predict 5 winners in a row',a_daily:'Daily Habit|Clear a Daily Challenge',a_allw:'Weapon Master|Beat the CPU with every weapon',
@@ -297,14 +306,20 @@ const UNLOCK={hammer:2,bow:4,scythe:6,chainsaw:7,katana:8};
 let prog=Object.assign({best:0,coins:0,own:[],hat:'',face:'',title:'',st:{},ach:[],daily:'',endless:0},store.get('prog',{}));
 const AREN=['normal','ice','spikes','shrink'],AR_OPTS=AREN.concat('random'),DAILY_RW=50,RUN_HEAL=15;
 // cosmetics shop: [id, slot, price]
-const SHOP=[['cap','hat',50],['ribbon','hat',60],['blush','face',40],['whisk','face',60],['stache','face',70],['catears','hat',90],['shades','face',100],['horns','hat',120],['halo','hat',150],['crown','hat',200]];
+const SHOP=[['cap','hat',50],['ribbon','hat',60],['blush','face',40],['whisk','face',60],['stache','face',70],['catears','hat',90],['shades','face',100],['horns','hat',120],['halo','hat',150],['crown','hat',200],['flame','aura',0]];
+const FLAME_DAYS=3;
+// weapon mods: bought in the shop (1000 coins each), one can be worn, and it works only for your ball in Endless
+const MODS={slow:{ic:'🐢',t:2.5,f:.35},poison:{ic:'☠️',t:2.1,tick:1,d:1},vamp:{ic:'🩸',h:1,p:.6},burn:{ic:'🔥',p:.25,d:2},freeze:{ic:'❄️',p:.35,t:1.3}},MOD_PRICE=1000;
+function modOf(b){return b&&b.i===0&&run&&run.type==='e'&&prog.mod&&prog.own.includes('m_'+prog.mod)?prog.mod:'';}
+function yKey(){const d=new Date();d.setDate(d.getDate()-1);return d.getFullYear()+'-'+(d.getMonth()+1)+'-'+d.getDate();}
+const dStreak=()=>prog.dLast===dayKey()||prog.dLast===yKey()?prog.dStr||0:0;
 // achievements: [id, check(stats), coin reward]; the name doubles as a title you can wear
 const ACH=[['win1',s=>s.wins>=1,20],['win30',s=>s.wins>=30,80],['just10',s=>s.just>=10,30],['ctr5',s=>s.ctr>=5,30],['cut',s=>s.cut>=1,30],
   ['combo10',s=>s.combo>=10,40],['rev50',s=>s.rev>=50,20],['stage4',()=>prog.best>=4,30],['gclear',()=>prog.best>=STAGES.length,100],
   ['nocont',s=>s.nocont>=1,150],['end10',()=>prog.endless>=10,80],['pred5',s=>s.pbest>=5,60],['daily',s=>s.daily>=1,30],['allw',s=>KEYS.every(k=>HID.includes(k)||(s.ww||[]).includes(k)),100]];
 const achTx=(id,i)=>tr('a_'+id).split('|')[i];
 // secret link for the developer: ?zan=k8 unlocks everything (incl. the hidden Sashimi Knife) on this browser, then the code is removed from the address bar
-if(qs.get('zan')==='k8'){prog.best=STAGES.length;prog.sash=1;prog.pizza=1;store.set('prog',prog);try{history.replaceState(null,'',location.pathname);}catch(e){}}
+if(qs.get('zan')==='k8'){prog.best=STAGES.length;prog.sash=1;prog.pizza=1;prog.flame=1;store.set('prog',prog);try{history.replaceState(null,'',location.pathname);}catch(e){}}
 const unlocked=k=>k==='sashimi'?(prog.sash||prog.endless>=SASHIMI_WINS):k==='pizza'?(prog.pizza||(prog.st.pbest||0)>=PIZZA_WINS):!UNLOCK[k]||prog.best>=UNLOCK[k];
 // the katana stays locked everywhere (even for CPU balls) until the final boss is beaten
 const can=(s,k)=>unlocked(k)||(!human(s)&&k!=='katana'&&!HID.includes(k));
@@ -388,7 +403,7 @@ function mk(i,k,o){o=o||{};
   const d=WEAP[k],a=Math.random()*Math.PI*2,mh=Math.round((d.hp||MAXHP)*(o.hp||1));
   return {i,k,x:i?440:160,y:300+(Math.random()*120-60),vx:Math.cos(a)*240*(i?-1:1),vy:Math.sin(a)*240,r:o.boss?48:38,hp:mh,mhp:mh,
     ang:Math.random()*6.28,dir:i?-1:1,spin:d.spin,len:d.len,dmg:d.dmg+(o.atk||0),kb:d.kb,arrows:1,fire:1,ctr:0,rcd:0,grind:0,saw:0,sawT:0,sawC:0,lifesteal:d.ls0||1,crit:d.cr0||0,wheel:d.wh||0,pcs:0,wid:0,ult:0,ultT:0,lenX:0,evo:0,combo:0,comboT:0,cpop:0,sp:0,sn:1,hits:0,flash:0,cd:0,pcd:0,dcd:1,dash:0,trail:[],
-    boss:!!o.boss,rage:0,guard:false,gst:GMAX,gbreak:0,gt:0,cpuG:0,spk:0};
+    boss:!!o.boss,rage:0,slowT:0,psT:0,psC:0,frzT:0,guard:false,gst:GMAX,gbreak:0,gt:0,cpuG:0,spk:0};
 }
 function setup(full){
   if(full)wins=[0,0];
@@ -481,9 +496,12 @@ function damage(att,def,amt,x,y,dashHit){
     hud();if(def.hp<=0)end(1-def.i);return;}}
   if(att&&att.ctr>0){amt+=Math.max(2,Math.ceil(amt*.6))*(att.ctrM||1);att.ctr=0;if(human(att.i))stat('ctr');say(att,'COUNTER!','#ff9d5c');shake=10;}
   if(att&&att.ultT>0&&ULT[att.k].d)amt+=ULT[att.k].d;
+  const md=modOf(att);if(md==='burn'&&Math.random()<MODS.burn.p){amt+=MODS.burn.d;say(att,tr('burnCall'),'#ff7a1a');burst(x,y,'#ff7a1a',16,300);}
   if(att&&att.k==='pizza'&&(att.pcs+1)%WEAP.pizza.pc===0){amt+=WEAP.pizza.pcD;const h=Math.min(WEAP.pizza.pcH,att.mhp-att.hp);att.hp+=h;say(att,tr('pizzaCall'),'#ffb347');burst(x,y,'#ffcc4d',24,360);if(h>0)texts.push({x:att.x,y:att.y-40,t:'+'+h,life:.8,col:'#9dff9d'});}
   if(att&&att.k==='sashimi'&&Math.random()<(att.ultT>0?1:att.crit)){amt*=2;say(att,tr('critCall'),'#ff5a7a');burst(x,y,'#ffffff',18,340);}
-  def.hp-=amt;def.flash=.15;gain(att,def,amt);if(human(def.i))vib(Math.min(60,18+amt*4));else if(att&&human(att.i))vib(12);
+  def.hp-=amt;def.flash=.15;gain(att,def,amt);
+  if(md==='slow')def.slowT=MODS.slow.t;if(md==='poison'&&def.psT<=0){def.psT=MODS.poison.t;def.psC=0;}if(md==='vamp'&&att.hp<att.mhp&&Math.random()<MODS.vamp.p){att.hp=Math.min(att.mhp,att.hp+MODS.vamp.h);texts.push({x:att.x,y:att.y-40,t:'+'+MODS.vamp.h,life:.7,col:'#ff6b8a'});}
+  if(md==='freeze'&&Math.random()<MODS.freeze.p){def.grind=Math.max(def.grind,MODS.freeze.t);def.frzT=MODS.freeze.t;say(att,tr('frzCall'),'#bfefff');burst(def.x,def.y,'#bfefff',16,260);}if(human(def.i))vib(Math.min(60,18+amt*4));else if(att&&human(att.i))vib(12);
   def.vx+=Math.cos(a)*src.kb;def.vy+=Math.sin(a)*src.kb;
   texts.push({x,y,t:'-'+amt,life:.8,col:'#fff'});burst(x,y,COLS[def.i],14,260);
   if(att&&att.k==='chainsaw'){hitstop=Math.max(hitstop,.012);shake=Math.max(shake,3);snd(130+att.dmg*25,.05,'sawtooth',.05);}else{
@@ -542,11 +560,13 @@ function step(dt){
     const want=fight&&(ctrl?guardHeld(b):cpuGuard(b,o,dt));
     if(want&&b.gbreak<=0&&b.gst>0){if(!b.guard)b.gt=0;b.guard=true;b.gt+=dt;b.gst-=dt;if(b.gst<=0)guardBreak(b);}
     else{b.guard=false;b.gst=Math.min(GMAX,b.gst+dt*.45);b.gbreak=Math.max(0,b.gbreak-dt);}
-    if(!b.guard&&!(b.grind>0))b.ang+=b.spin*(b.ultT>0&&ULT[b.k].spin||1)*b.dir*dt;b.grind=Math.max(0,b.grind-dt);
+    if(!b.guard&&!(b.grind>0))b.ang+=(b.slowT>0?MODS.slow.f:1)*b.spin*(b.ultT>0&&ULT[b.k].spin||1)*b.dir*dt;b.grind=Math.max(0,b.grind-dt);
+    b.slowT=Math.max(0,b.slowT-dt);b.frzT=Math.max(0,b.frzT-dt);
+    if(b.psT>0){b.psT-=dt;b.psC+=dt;if(b.psC>=MODS.poison.tick&&fight){b.psC-=MODS.poison.tick;b.hp-=MODS.poison.d;b.flash=.08;texts.push({x:b.x,y:b.y-b.r,t:'-'+MODS.poison.d,life:.6,col:'#7dff6a'});hud();if(b.hp<=0){end(1-b.i);}}}else b.psC=0;
     b.flash=Math.max(0,b.flash-dt);b.ctr=Math.max(0,b.ctr-dt);b.comboT=Math.max(0,b.comboT-dt);b.ultT=Math.max(0,b.ultT-dt);b.lenX=b.ultT>0&&ULT[b.k].len||0;b.cpop=Math.max(0,b.cpop-dt);
     if(b.regen&&state==='fight'&&b.hp>0){b.rgT=(b.rgT||0)+dt;if(b.rgT>=3){b.rgT=0;if(b.hp<b.mhp){b.hp=Math.min(b.mhp,b.hp+b.regen);texts.push({x:b.x,y:b.y-44,t:'+'+b.regen,life:.6,col:'#9dff9d'});hud();}}}b.rcd=Math.max(0,b.rcd-dt);b.cd=Math.max(0,b.cd-dt);b.pcd=Math.max(0,b.pcd-dt);b.dcd=Math.max(0,b.dcd-dt);b.spk=Math.max(0,b.spk-dt);
     b.dash-=dt;if(b.dash>0)b.trail.push([b.x,b.y]);if(b.trail.length>8||(b.dash<=0&&b.trail.length))b.trail.shift();
-    const fs=b.k==='katana'?WEAP.katana.fast:1,base=(b.guard?170:290)*fs;
+    const fs=(b.k==='katana'?WEAP.katana.fast:1)*(b.slowT>0?MODS.slow.f:1),base=(b.guard?170:290)*fs;
     const inp=ctrl?input(b):null;
     // Move: Auto lets a human ball steer itself like the CPU whenever the player gives no direction
     if(ctrl&&(!opt.auto||inp[0]||inp[1])){const[ax,ay]=inp;
@@ -668,10 +688,13 @@ function drawBall(b){
   for(let j=0;j<b.trail.length;j++){const[tx,ty]=b.trail[j];cx.globalAlpha=(j+1)/b.trail.length*.35;cx.fillStyle=COLS[b.i];cx.beginPath();cx.arc(tx,ty,b.r,0,7);cx.fill();}cx.globalAlpha=1;
   cx.fillStyle='#0006';cx.beginPath();cx.ellipse(b.x+4,b.y+b.r-2,b.r*.9,b.r*.3,0,0,7);cx.fill();
   const g=cx.createRadialGradient(b.x-b.r*.35,b.y-b.r*.4,4,b.x,b.y,b.r);g.addColorStop(0,'#fff');g.addColorStop(.25,COLS[b.i]);g.addColorStop(1,b.i?'#1a5a8a':'#9a2233');
+  if(b.i===0&&mode>=1&&prog.aura)drawAura(cx,b.x,b.y,b.r,prog.aura,performance.now()/1000);
   cx.fillStyle=b.flash>0?'#fff':g;cx.beginPath();cx.arc(b.x,b.y,b.r,0,7);cx.fill();
   cx.lineWidth=3;cx.strokeStyle='#0f0c2b';cx.stroke();
   const live=(state==='fight'||state==='pause')&&b.hp>0;
   if(live){cx.lineWidth=4;cx.strokeStyle=b.dcd>0?'#ffffff55':'#ffd23f';cx.beginPath();cx.arc(b.x,b.y,b.r+6,-Math.PI/2,-Math.PI/2+6.283*(1-b.dcd/(DCD*(b.dcdM||1))));cx.stroke();}
+  if(live&&(b.slowT>0||b.psT>0||b.frzT>0)){cx.globalAlpha=.32;cx.fillStyle=b.frzT>0?'#bfefff':b.psT>0?'#7dff6a':'#6ab8ff';cx.beginPath();cx.arc(b.x,b.y,b.r,0,7);cx.fill();cx.globalAlpha=1;
+    cx.font='18px sans-serif';cx.textAlign='center';cx.fillText((b.frzT>0?'❄️':'')+(b.psT>0?'☠️':'')+(b.slowT>0?'🐢':''),b.x,b.y-b.r-8);}
   if(live&&b.rage){cx.lineWidth=4;cx.strokeStyle='#ff3b3b';cx.globalAlpha=.3+.3*Math.sin(performance.now()/70);cx.beginPath();cx.arc(b.x,b.y,b.r+10+3*Math.sin(performance.now()/90),0,7);cx.stroke();cx.globalAlpha=1;}
   if(live&&b.ult>=1){cx.lineWidth=3;cx.strokeStyle='#ffd23f';cx.globalAlpha=.35+.35*Math.sin(performance.now()/110);cx.beginPath();cx.arc(b.x,b.y,b.r+18,0,7);cx.stroke();cx.globalAlpha=1;}
   if(live&&b.ctr>0){cx.lineWidth=3;cx.strokeStyle='#ff9d5c';cx.globalAlpha=.5+.5*Math.sin(performance.now()/70);cx.beginPath();cx.arc(b.x,b.y,b.r+12,0,7);cx.stroke();cx.globalAlpha=1;}
@@ -704,7 +727,15 @@ function drawCos(c,x,y,r,hat,face){const k=r/38;c.save();c.translate(x,y);c.scal
   else if(hat==='ribbon'){P([[20,-31],[7,-44],[8,-22]],'#ff7ac8');P([[20,-31],[34,-42],[32,-21]],'#ff7ac8');c.fillStyle='#ffb3e0';c.beginPath();c.arc(20,-31,5,0,7);c.fill();c.stroke();}
   else if(hat==='catears'){for(const s of[-1,1]){P([[s*8,-36],[s*25,-60],[s*31,-24]],'#2a2340');P([[s*14,-35],[s*24,-51],[s*27,-30]],'#ff9dc8',0);}}
   c.restore();}
-function miniBall(c,hat,face){c.clearRect(0,0,108,108);const x=54,y=66,r=32,k=r/38,g=c.createRadialGradient(x-11,y-13,3,x,y,r);
+// hidden aura: flickering flame tongues around the ball (drawn behind it)
+function drawAura(c,x,y,r,t,tm){if(t!=='flame')return;c.save();
+  const gl=c.createRadialGradient(x,y,r*.8,x,y,r*1.75);gl.addColorStop(0,'#ff7a1acc');gl.addColorStop(1,'#ff3b0000');c.fillStyle=gl;c.beginPath();c.arc(x,y,r*1.75,0,7);c.fill();
+  for(let i=0;i<14;i++){const a=i/14*6.283+tm*.6,f=.55+.45*Math.sin(tm*9+i*1.7),L=r*(.45+.35*f),bx=x+Math.cos(a)*r*.8,by=y+Math.sin(a)*r*.8;
+    const tx=bx+Math.cos(a)*L*.55,ty=by+Math.sin(a)*L*.55-L*.75,w=r*.32,nx=-Math.sin(a)*w,ny=Math.cos(a)*w;
+    const g=c.createLinearGradient(bx,by,tx,ty);g.addColorStop(0,'#ff5a1a');g.addColorStop(.6,'#ffb347');g.addColorStop(1,'#fff3b0');
+    c.fillStyle=g;c.globalAlpha=.85;c.beginPath();c.moveTo(bx+nx,by+ny);c.quadraticCurveTo(bx+nx*.6+(tx-bx)*.5,by+ny*.6+(ty-by)*.5,tx,ty);c.quadraticCurveTo(bx-nx*.6+(tx-bx)*.5,by-ny*.6+(ty-by)*.5,bx-nx,by-ny);c.closePath();c.fill();}
+  c.restore();}
+function miniBall(c,hat,face,aura){c.clearRect(0,0,108,108);const x=54,y=66,r=32,k=r/38,g=c.createRadialGradient(x-11,y-13,3,x,y,r);if(aura)drawAura(c,x,y,r*.85,aura,.3);
   g.addColorStop(0,'#fff');g.addColorStop(.25,COLS[0]);g.addColorStop(1,'#9a2233');c.fillStyle=g;c.beginPath();c.arc(x,y,r,0,7);c.fill();c.lineWidth=3;c.strokeStyle='#0f0c2b';c.stroke();
   for(const s of[-1,1]){c.fillStyle='#fff';c.beginPath();c.arc(x+s*11*k,y-6*k,8*k,0,7);c.fill();c.fillStyle='#14112e';c.beginPath();c.arc(x+s*11*k+1,y-6*k,4*k,0,7);c.fill();}
   drawCos(c,x,y,r,hat,face);}
@@ -838,7 +869,7 @@ function showMenu(){
   ov('Weapon Ball <b>Duel</b>','',tr('tag'),[
     {t:tr('gaunt')+sub(best),c:'go',f:()=>startMode('g')},
     {t:tr('endless')+sub(prog.endless?tr('endBest',{n:prog.endless}):tr('endSubM')),f:()=>startMode('e')},
-    {t:tr('daily')+sub(prog.daily===dayKey()?tr('dailyDone'):tr('dailyRw',{c:DAILY_RW})),f:()=>startMode('d')},
+    {t:tr('daily')+sub((prog.daily===dayKey()?tr('dailyDone'):tr('dailyRw',{c:DAILY_RW}))+(dStreak()?' ・ 🔥'+tr('dStreak',{n:dStreak()}):'')),f:()=>startMode('d')},
     {t:tr('predict')+sub(tr('predSubM')),f:()=>startMode('p')},
     {t:tr('vsCPU'),f:()=>startMode(1)},{t:tr('vs2P'),f:()=>startMode(2)},{t:tr('watch'),f:()=>startMode(0)}],
     `<div class="coinbar"><span>${coinTx(prog.coins)}</span><span class="ttl">${prog.title?tr('titleNow',{t:achTx(prog.title,0)}):tr('noTitle')}</span></div>`+
@@ -863,10 +894,14 @@ function showChal(){const s=wkState(),ts=weekTasks(s.key),left=7-((new Date().ge
     return `<button class="wk${g?' got':''}" tabindex="-1"><b>${g?'✅ ':''}${chalTx(t)}</b><small>${Math.min(s.v[i],t.n)} / ${t.n}</small><small>${coinTx(t.rw)}</small></button>`;}).join('')+'</div>','list');}
 function showHelp(back){ov(tr('help'),'','',[{t:tr('back'),f:back}],tr('helpHtml'),'help');}
 function showShop(){
-  ov(tr('shopT'),'',tr('shopSub',{c:prog.coins}),[{t:tr('back'),f:showMenu}],'<div class="shop">'+SHOP.map(([id,t,p])=>{const own=prog.own.includes(id),eq=prog[t]===id;
-    return `<button data-i="${id}" class="${eq?'eq':''}"><canvas id="sc_${id}" width="108" height="108"></canvas><b>${tr('it_'+id)}</b><small>${eq?tr('equipped'):own?tr('equip'):coinTx(p)}</small></button>`;}).join('')+'</div>','list');
-  for(const[id,t]of SHOP){const c=$('sc_'+id);if(c&&c.getContext)miniBall(c.getContext('2d'),t==='hat'?id:'',t==='face'?id:'');}
-  for(const e of document.querySelectorAll('.shop button'))e.onclick=()=>{if(adOn)return;const it=SHOP.find(s=>s[0]===e.dataset.i);if(!it)return;const[id,t,p]=it;
+  ov(tr('shopT'),'',tr('shopSub',{c:prog.coins}),[{t:tr('back'),f:showMenu}],'<div class="shop">'+SHOP.map(([id,t,p])=>{const own=prog.own.includes(id),eq=prog[t]===id,lk=id==='flame'&&!prog.flame;
+    return `<button data-i="${id}" class="${eq?'eq':''}${lk?' lock':''}"><canvas id="sc_${id}" width="108" height="108"></canvas><b>${lk?'？？？':tr('it_'+id)}</b><small>${lk?'🔒':eq?tr('equipped'):own?tr('equip'):p?coinTx(p):tr('equip')}</small></button>`;}).join('')+'</div>'+`<h3 class="modh">${tr('modT')}</h3><p class="modp">${tr('modSub')}</p><div class="shop mods">`+Object.keys(MODS).map(m=>{const own=prog.own.includes('m_'+m),eq=prog.mod===m&&own;
+    return `<button data-m="${m}" class="${eq?'eq':''}"><span class="mic">${MODS[m].ic}</span><b>${tr('md_'+m)}</b><small>${tr('mdd_'+m)}</small><small>${eq?tr('equipped'):own?tr('equip'):coinTx(MOD_PRICE)}</small></button>`;}).join('')+'</div>','list');
+  for(const e of document.querySelectorAll('.mods button'))e.onclick=()=>{if(adOn)return;const m=e.dataset.m,id='m_'+m;
+    if(!prog.own.includes(id)){if(prog.coins<MOD_PRICE){toast(tr('notEnough'));return;}prog.coins-=MOD_PRICE;prog.own.push(id);prog.mod=m;snd(1200,.15,'triangle',.08);}
+    else prog.mod=prog.mod===m?'':m;save();showShop();};
+  for(const[id,t]of SHOP){const c=$('sc_'+id);if(c&&c.getContext){const x=c.getContext('2d');if(id==='flame'&&!prog.flame){x.clearRect(0,0,108,108);x.font='bold 44px sans-serif';x.textAlign='center';x.fillStyle='#a9a3d6';x.fillText('?',54,70);}else miniBall(x,t==='hat'?id:'',t==='face'?id:'',t==='aura'?id:'');}}
+  for(const e of document.querySelectorAll('.shop button[data-i]'))e.onclick=()=>{if(adOn)return;const it=SHOP.find(s=>s[0]===e.dataset.i);if(!it)return;const[id,t,p]=it;if(id==='flame'&&!prog.flame){toast('🔒 '+tr('lockedFlame',{n:FLAME_DAYS}));return;}
     if(!prog.own.includes(id)){if(prog.coins<p){toast(tr('notEnough'));return;}prog.coins-=p;prog.own.push(id);prog[t]=id;snd(1200,.15,'triangle',.08);}
     else prog[t]=prog[t]===id?'':id;
     save();showShop();};}
@@ -894,7 +929,7 @@ function showReady(){const ar=arena!=='normal'?' ・ '+tr('ar_'+arena):'';
     [{t:WEAP[pick[0]].name,c:'p0',f:()=>{bet.c=0;hud();begin();}},{t:WEAP[pick[1]].name,c:'p1',f:()=>{bet.c=1;hud();begin();}},{t:tr('menu'),f:showMenu}]);return;}
   if(run){const st=curStage(),e=run.type==='e',tip=e?counterHint(st.k):'';
     ov(e?(st.boss?tr('endBoss',{n:run.n+1}):tr('endT',{n:run.n+1})):tr('dailyT',{i:run.n+1,m:run.list.length}),st.boss?'#ff5a5f':'',
-      tr('vsEnemy',{w:WEAP[st.k].name})+ar+(e?'':' ・ '+tr('dailyW',{w:WEAP[run.w].name}))+(run.hp?' ・ '+tr('hpNow',{hp:run.hp}):'')+(e&&!run.n?' ・ '+tr('hintE'):'')+(tip?' ／ '+tip:''),
+      tr('vsEnemy',{w:WEAP[st.k].name})+ar+(e?'':' ・ '+tr('dailyW',{w:WEAP[run.w].name}))+(run.hp?' ・ '+tr('hpNow',{hp:run.hp}):'')+(e&&prog.mod&&prog.own.includes('m_'+prog.mod)?' ・ '+MODS[prog.mod].ic+tr('modNow',{m:tr('md_'+prog.mod)}):'')+(e&&!run.n?' ・ '+tr('hintE'):'')+(tip?' ／ '+tip:''),
       [{t:tr('fight'),c:'go',f:begin},{t:tr('menu'),f:showMenu}]);return;}
   ov(tr('ready'),'',tr('hintPick')+ar,[{t:tr('fight'),c:'go',f:begin},{t:tr('random'),f:randomPick},{t:tr('menu'),f:showMenu}]);}
 function randomPick(){for(const s of[0,1]){const ok=KEYS.filter(k=>can(s,k));pick[s]=ok[Math.random()*ok.length|0];}setup(true);}
@@ -926,8 +961,8 @@ function showResult(wi,done){
       if(run.type==='e'){const newS=prog.endless<SASHIMI_WINS&&run.n>=SASHIMI_WINS;prog.endless=Math.max(prog.endless,run.n);chal('end',run.n);addCoins(3);run.cur=endlessFoe(run.n);
         if(newS){toast('🔪 '+tr('unlockSashimi'));renderPick();}
         ov(tr('endWin',{n:run.n}),COLS[0],(newS?tr('unlockSashimi')+' ・ ':'')+tr('coinGet',{n:3})+' ・ '+tr('hpNext',{hp}),[{t:tr('nextFight'),c:'go',f:again},{t:tr('menu'),f:showMenu}]);return;}
-      if(run.n>=run.list.length){const first=prog.daily!==run.day;if(first){prog.daily=run.day;addCoins(DAILY_RW);stat('daily');}
-        ov(tr('dailyClear'),'#ffd23f',first?tr('coinGet',{n:DAILY_RW}):tr('dailyDone'),[{t:tr('menu'),c:'go',f:showMenu},{t:tr('dailyAgain'),f:()=>{run=dailyRun();again();}}]);return;}
+      if(run.n>=run.list.length){const first=prog.daily!==run.day;let nf=false;if(first){prog.dStr=prog.dLast===yKey()?(prog.dStr||0)+1:1;prog.dLast=run.day;prog.daily=run.day;nf=!prog.flame&&prog.dStr>=FLAME_DAYS;if(nf){prog.flame=1;toast('🔥 '+tr('unlockFlame'));}addCoins(DAILY_RW);stat('daily');}
+        ov(tr('dailyClear'),'#ffd23f',(nf?tr('unlockFlame')+' ・ ':'')+(first?tr('coinGet',{n:DAILY_RW})+' ・ '+tr('dStreak',{n:prog.dStr}):tr('dailyDone')),[{t:tr('menu'),c:'go',f:showMenu},{t:tr('dailyAgain'),f:()=>{run=dailyRun();again();}}]);return;}
       renderPick();ov(tr('clear'),COLS[0],tr('hpNext',{hp}),[{t:tr('nextFight'),c:'go',f:again},{t:tr('menu'),f:showMenu}]);return;}
     if(run.type==='e'){ov(tr('endOver'),COLS[1],tr('endRes',{n:run.n,b:prog.endless}),[{t:tr('retry0'),c:'go',f:()=>{run=newEndless();again();}},{t:tr('menu'),f:showMenu}]);return;}
     ov(tr('dailyFail'),COLS[1],tr('dailyAt',{i:run.n+1}),[{t:tr('dailyAgain'),c:'go',f:()=>{run=dailyRun();again();}},{t:tr('menu'),f:showMenu}]);return;}
