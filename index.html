@@ -107,6 +107,11 @@ button.ad{background:#1f7a3a;border-color:#3fbf6a;color:#fff}
 .shop button,.achs button{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;padding:6px 4px;min-height:0;font-size:12px;line-height:1.25}
 .shop canvas{width:54px;height:54px;background:none;border-radius:0}
 .modh{margin:14px 0 0;font-size:16px}.modp{margin:2px 0 0;font-size:12px;color:var(--mute)}.mods .mic{font-size:28px;line-height:1.2}
+.stt{width:min(500px,96%);margin:10px auto 0;font-size:12px}
+.stt .cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(110px,1fr));gap:6px}
+.stt .card{background:#ffffff10;border:1px solid #ffffff22;border-radius:10px;padding:6px 4px;text-align:center}.stt .card b{display:block;font-size:17px;color:var(--sun)}.stt .card small{color:var(--mute);font-size:11px}
+.stt table{width:100%;border-collapse:collapse;margin-top:10px}.stt td,.stt th{padding:3px 4px;text-align:left;border-bottom:1px solid #ffffff14}.stt th{color:var(--mute);font-weight:600;white-space:nowrap}.stt td{white-space:nowrap}
+.stt td svg{width:20px;height:20px;vertical-align:middle;margin-right:4px}.stt .bar{height:6px;border-radius:3px;background:#ffffff18;min-width:60px}.stt .bar i{display:block;height:100%;border-radius:3px;background:#3fbf6a}
 .shop button.eq,.achs button.eq{border-color:var(--sun);background:#3a3070}
 .shop small,.achs small{font-weight:500;color:var(--mute);font-size:11px}
 .achs button.got{border-color:#3fbf6a}.achs button:not(.got):not(.wk){opacity:.5}
@@ -200,14 +205,18 @@ ja:{tag:'武器を持ったボールが戦う。当てるたびに武器が成�
   endT:'エンドレス {n}戦目',endBoss:'{n}戦目 ボス戦！',hintE:'左で武器を選んでスタート（2戦目からは変更できません）',hpNow:'あなたのHP {hp}',endWin:'{n}連勝！',hpNext:'HPを少し回復して次へ（HP {hp}）',nextFight:'次の戦いへ',endOver:'エンドレス終了',endRes:'{n}連勝（最高 {b}連勝）',retry0:'最初から',
   dailyT:'今日のチャレンジ {i}/{m}',dailyW:'今日の武器：{w}',dailyClear:'チャレンジ達成！',dailyFail:'チャレンジ失敗',dailyAt:'{i}戦目で敗北',dailyAgain:'1戦目から',
   shopT:'ショップ',shopSub:'所持 {c} コイン ・ 買ったアイテムはあなたのボールに付く',equip:'装備する',equipped:'装備中',notEnough:'コインが足りない',
-  modT:'武器カスタマイズ',modSub:'1人用モードで効く（2P対戦では効かない） ・ 1つだけ装備できる',modNow:'カスタマイズ：{m}',burnCall:'炎上！',frzCall:'氷結！',
+  modT:'武器カスタマイズ',modSub:'1人用モードで効く（2P対戦では効かない） ・ いくつでも同時に装備できる（タップで付け外し）',modNow:'カスタマイズ：{m}',burnCall:'炎上！',frzCall:'氷結！',
   md_slow:'鈍足',mdd_slow:'当てると相手が2.5秒遅くなる（回転も）',md_poison:'毒',mdd_poison:'当てると毒（2秒間で2ダメージ）',md_vamp:'吸血',mdd_vamp:'当てると60%でHPが1回復',
   md_burn:'炎上',mdd_burn:'25%で追加ダメージ+2',md_freeze:'氷結',mdd_freeze:'35%で相手の回転が1.3秒止まる',
+  skinT:'武器スキン',skinSub:'あなたのボールの全武器の色が変わる（見た目だけ）',sk_gold:'ゴールド',sk_ice:'アイス',sk_sakura:'サクラ',sk_shadow:'シャドウ',sk_rainbow:'レインボー',
+  statsB:'戦績',statsT:'戦績',statsSub:'あなたのボールの記録（1人用モード）',stGames:'試合',stWins:'勝利',stRate:'勝率',stFav:'よく使う武器',stCombo:'最高コンボ',stJust:'ジャストガード',stCtr:'カウンター',stUlt:'必殺技',stCut:'カット',
+  stGaunt:'勝ち抜き戦',stEnd:'エンドレス最高',stPred:'勝敗予想 最高連続',stDaily:'デイリー クリア',stStreak:'デイリー 連続',stAch:'実績',stWeap:'武器別',stNone:'まだ記録がありません',stTimes:'{n}回',stWinN:'{n}連勝',stDays:'{n}日',stStage:'ステージ {n}',stAll:'全クリア',
+  saveVid:'📥 動画で保存',recNow:'録画中…',saveReady:'📥 保存する',saveDone:'動画を保存しました',saveFail:'この環境では保存できませんでした',
   it_flame:'炎のオーラ',lockedFlame:'？？？ 今日のチャレンジを{n}日連続でクリアすると手に入る',unlockFlame:'隠しアイテム「炎のオーラ」を手に入れた！ショップで装備できます',dStreak:'{n}日連続',
   it_cap:'ぼうし',it_ribbon:'リボン',it_blush:'ほっぺ',it_stache:'ちょびひげ',it_catears:'ネコ耳',it_whisk:'ネコひげ',it_shades:'サングラス',it_horns:'ツノ',it_halo:'天使の輪',it_crown:'王冠',
   achT:'実績・称号',achSub:'{n}/{m} 達成 ・ 達成した称号をタップで装備',achGot:'実績解除「{t}」',titleNow:'称号：{t}',noTitle:'称号なし',
   a_win1:'はじめの一勝|CPUに1回勝つ',a_win30:'歴戦の戦士|CPUに30回勝つ',a_just10:'見切りの達人|ジャストガードを10回決める',a_ctr5:'カウンター名人|カウンターを5回決める',a_cut:'リーチ泥棒|チェーンソーで相手の伸びたリーチを切る',a_combo10:'連撃王|10HITコンボを決める',a_rev50:'くるくる|回転反転を50回使う',a_stage4:'挑戦者|勝ち抜き戦のステージ4をクリア',a_gclear:'覇者|勝ち抜き戦を全クリア',a_nocont:'不屈|コンティニューなしで勝ち抜き戦を全クリア',a_end10:'無限の闘志|エンドレスで10連勝',a_pred5:'予言者|勝敗予想を5連続で当てる',a_daily:'日課|今日のチャレンジをクリア',a_allw:'武器マスター|すべての武器でCPUに勝つ',
-  helpHtml:'<table><tr><th></th><th>移動</th><th>ダッシュ</th><th>ガード（長押し）</th><th>回転反転</th><th>必殺技</th></tr><tr><td>1P</td><td>WASD</td><td>スペース / F</td><td>E / 左Shift</td><td>Q</td><td>R</td></tr><tr><td>2P</td><td>矢印キー</td><td>Enter</td><td>/ / 右Shift</td><td>.（ピリオド）</td><td>,（カンマ）</td></tr><tr><td>タッチ</td><td>画面のどこかをなぞる（スティック）</td><td>» ボタン</td><td>盾ボタン（押している間）</td><td>↻ ボタン</td><td>★ ボタン</td></tr></table><p><b>ダッシュ</b>：1.5秒に1回（黄色い輪が満タンで使える）。ダッシュ中の命中はダメージアップ。ガード中の相手に当てるとガードクラッシュ。<br><b>ガード</b>：受けるダメージが半分。始めた直後に受けるとジャストガードでダメージ0、さらに2秒以内の次の攻撃が<b>カウンター</b>（ダメージアップ・オレンジの輪）。ゲージが尽きるとガードブレイク。<br><b>回転反転</b>：武器の回る向きを逆にする（0.6秒に1回）。相手に向けて振り返そう。<br><b>ギミック</b>：赤いトゲは3ダメージ、中央のバンパーははじき返す、緑の回復アイテムでHP+6。<br><b>必殺技</b>：攻撃したり受けたりすると、HPの下のゲージがたまる。満タンで武器ごとの必殺技が出せる。<br><b>進化</b>：どのモードでも、8回当てると武器が進化する（CPUも進化する。設定でOFFにできる）。<br><b>移動：おまかせ</b>（メニューで切り替え）：指をはなしている間は自動で相手に向かう。ボタンだけでも戦える。<br><b>ステージ</b>：アイスリンクはすべりやすい。動くトゲは壁のトゲが動く。縮むリングは時間とともにせまくなる。<br><b>武器の解放</b>：勝ち抜き戦でステージ2クリア→ハンマー、4→ボウ、6→サイス、7→チェーンソー、最終ボス撃破→刀。<br><b>隠し要素</b>：エンドレスで5連勝→隠し武器「刺身包丁」。勝敗予想で5連続的中→隠し武器「ピザカッター」。今日のチャレンジを3日連続クリア→隠しアイテム「炎のオーラ」（ショップで装備）。<br><b>武器カスタマイズ</b>：ショップで1つ1000コイン。1人用モード（勝ち抜き戦・エンドレス・デイリー・1P vs CPU）で効く（1つだけ装備。2P対戦では効かない）。<br>Esc / P で一時停止。</p>'},
+  helpHtml:'<table><tr><th></th><th>移動</th><th>ダッシュ</th><th>ガード（長押し）</th><th>回転反転</th><th>必殺技</th></tr><tr><td>1P</td><td>WASD</td><td>スペース / F</td><td>E / 左Shift</td><td>Q</td><td>R</td></tr><tr><td>2P</td><td>矢印キー</td><td>Enter</td><td>/ / 右Shift</td><td>.（ピリオド）</td><td>,（カンマ）</td></tr><tr><td>タッチ</td><td>画面のどこかをなぞる（スティック）</td><td>» ボタン</td><td>盾ボタン（押している間）</td><td>↻ ボタン</td><td>★ ボタン</td></tr></table><p><b>ダッシュ</b>：1.5秒に1回（黄色い輪が満タンで使える）。ダッシュ中の命中はダメージアップ。ガード中の相手に当てるとガードクラッシュ。<br><b>ガード</b>：受けるダメージが半分。始めた直後に受けるとジャストガードでダメージ0、さらに2秒以内の次の攻撃が<b>カウンター</b>（ダメージアップ・オレンジの輪）。ゲージが尽きるとガードブレイク。<br><b>回転反転</b>：武器の回る向きを逆にする（0.6秒に1回）。相手に向けて振り返そう。<br><b>ギミック</b>：赤いトゲは3ダメージ、中央のバンパーははじき返す、緑の回復アイテムでHP+6。<br><b>必殺技</b>：攻撃したり受けたりすると、HPの下のゲージがたまる。満タンで武器ごとの必殺技が出せる。<br><b>進化</b>：どのモードでも、8回当てると武器が進化する（CPUも進化する。設定でOFFにできる）。<br><b>移動：おまかせ</b>（メニューで切り替え）：指をはなしている間は自動で相手に向かう。ボタンだけでも戦える。<br><b>ステージ</b>：アイスリンクはすべりやすい。動くトゲは壁のトゲが動く。縮むリングは時間とともにせまくなる。<br><b>武器の解放</b>：勝ち抜き戦でステージ2クリア→ハンマー、4→ボウ、6→サイス、7→チェーンソー、最終ボス撃破→刀。<br><b>隠し要素</b>：エンドレスで5連勝→隠し武器「刺身包丁」。勝敗予想で5連続的中→隠し武器「ピザカッター」。今日のチャレンジを3日連続クリア→隠しアイテム「炎のオーラ」（ショップで装備）。<br><b>武器カスタマイズ</b>：ショップで1つ1000コイン。1人用モード（勝ち抜き戦・エンドレス・デイリー・1P vs CPU）で効く（いくつでも同時に装備できる。2P対戦では効かない）。<br>Esc / P で一時停止。</p>'},
 en:{tag:'Bouncing balls with weapons. Every hit makes your weapon stronger!',gaunt:'Gauntlet',best:'Best: Stage {n}',bestAll:'All stages cleared',
   vsCPU:'1P vs CPU',vs2P:'1P vs 2P',watch:'CPU vs CPU (watch)',fmt1:'Single round',fmtN:'First to {n}',gimOn:'Hazards ON',gimOff:'Hazards OFF',help:'How to play',lang:'日本語',
   ready:'READY?',hintPick:'Pick a weapon for each side, then fight',hintG:'Pick your weapon on the left, then fight. Press Q (or the ↻ button) to reverse your spin',fight:'FIGHT!',menu:'Menu',random:'Random weapons',back:'Back',
@@ -238,14 +247,18 @@ en:{tag:'Bouncing balls with weapons. Every hit makes your weapon stronger!',gau
   endT:'Endless: fight {n}',endBoss:'Fight {n}: BOSS!',hintE:'Pick your weapon on the left (locked after the first fight)',hpNow:'Your HP {hp}',endWin:'{n} wins in a row!',hpNext:'Heal a little and go on (HP {hp})',nextFight:'Next fight',endOver:'Endless over',endRes:'{n} wins (best {b})',retry0:'Start over',
   dailyT:'Daily Challenge {i}/{m}',dailyW:'Weapon of the day: {w}',dailyClear:'Challenge complete!',dailyFail:'Challenge failed',dailyAt:'Defeated in fight {i}',dailyAgain:'Start from fight 1',
   shopT:'Shop',shopSub:'{c} coins ・ Items you buy are worn by your ball',equip:'Wear',equipped:'Wearing',notEnough:'Not enough coins',
-  modT:'Weapon mods',modSub:'Works in 1-player modes (not in 2P) ・ Wear one at a time',modNow:'Mod: {m}',burnCall:'BURN!',frzCall:'FREEZE!',
+  modT:'Weapon mods',modSub:'Works in 1-player modes (not in 2P) ・ Wear any number together (tap to toggle)',modNow:'Mod: {m}',burnCall:'BURN!',frzCall:'FREEZE!',
   md_slow:'Slow',mdd_slow:'Hits slow the foe (and its spin) for 2.5s',md_poison:'Poison',mdd_poison:'Hits poison the foe (2 damage over 2s)',md_vamp:'Vampire',mdd_vamp:'Hits: 60% to heal 1 HP',
   md_burn:'Burn',mdd_burn:'25%: +2 bonus damage',md_freeze:'Freeze',mdd_freeze:'35%: stops the foe spin for 1.3s',
+  skinT:'Weapon skins',skinSub:'Recolors all weapons of your ball (looks only)',sk_gold:'Gold',sk_ice:'Ice',sk_sakura:'Sakura',sk_shadow:'Shadow',sk_rainbow:'Rainbow',
+  statsB:'Stats',statsT:'Stats',statsSub:'Records of your ball (1-player modes)',stGames:'Games',stWins:'Wins',stRate:'Win %',stFav:'Favorite',stCombo:'Best combo',stJust:'Just guards',stCtr:'Counters',stUlt:'Special moves',stCut:'Cuts',
+  stGaunt:'Gauntlet',stEnd:'Endless best',stPred:'Predict best streak',stDaily:'Daily clears',stStreak:'Daily streak',stAch:'Achievements',stWeap:'By weapon',stNone:'No records yet',stTimes:'{n}',stWinN:'{n} wins',stDays:'{n} days',stStage:'Stage {n}',stAll:'All clear',
+  saveVid:'📥 Save video',recNow:'Recording…',saveReady:'📥 Save it',saveDone:'Video saved',saveFail:'Saving is not available here',
   it_flame:'Flame Aura',lockedFlame:'??? Clear the Daily Challenge {n} days in a row to get it',unlockFlame:'Hidden item: Flame Aura! Wear it from the Shop',dStreak:'{n}-day streak',
   it_cap:'Cap',it_ribbon:'Ribbon',it_blush:'Blush',it_stache:'Mustache',it_catears:'Cat Ears',it_whisk:'Whiskers',it_shades:'Shades',it_horns:'Horns',it_halo:'Halo',it_crown:'Crown',
   achT:'Achievements',achSub:'{n}/{m} unlocked ・ Tap an unlocked title to wear it',achGot:'Achievement: {t}',titleNow:'Title: {t}',noTitle:'No title',
   a_win1:'First Win|Beat the CPU once',a_win30:'Veteran|Beat the CPU 30 times',a_just10:'Sharp Eyes|Land 10 Just Guards',a_ctr5:'Counter Puncher|Land 5 Counters',a_cut:'Reach Thief|Saw off grown reach with the Chainsaw',a_combo10:'Combo King|Land a 10-hit combo',a_rev50:'Spinner|Reverse your spin 50 times',a_stage4:'Challenger|Clear Gauntlet stage 4',a_gclear:'Champion|Clear the Gauntlet',a_nocont:'Unbreakable|Clear the Gauntlet without continuing',a_end10:'Endless Spirit|Win 10 in a row in Endless',a_pred5:'Prophet|Predict 5 winners in a row',a_daily:'Daily Habit|Clear a Daily Challenge',a_allw:'Weapon Master|Beat the CPU with every weapon',
-  helpHtml:'<table><tr><th></th><th>Move</th><th>Dash</th><th>Guard (hold)</th><th>Reverse spin</th><th>Special</th></tr><tr><td>1P</td><td>WASD</td><td>Space / F</td><td>E / Left Shift</td><td>Q</td><td>R</td></tr><tr><td>2P</td><td>Arrow keys</td><td>Enter</td><td>/ / Right Shift</td><td>. (period)</td><td>, (comma)</td></tr><tr><td>Touch</td><td>Drag anywhere (stick)</td><td>» button</td><td>Shield button (hold)</td><td>↻ button</td><td>★ button</td></tr></table><p><b>Dash</b>: once every 1.5 s (when the yellow ring is full). Dash hits deal extra damage and crush guards.<br><b>Guard</b>: halves damage. Guard right before a hit for a Just Guard (no damage) — your next hit within 2 s is a <b>Counter</b> with bonus damage (orange ring). An empty gauge means Guard Break.<br><b>Reverse spin</b>: flip the spin direction of your weapon (every 0.6 s). Swing it back into your opponent.<br><b>Hazards</b>: red spikes deal 3 damage, the bumper bounces you away, green pickups heal 6 HP.<br><b>Special move</b>: dealing and taking damage fills the gauge under your HP. When it is full, unleash the special move of your weapon.<br><b>Evolution</b>: in every mode, a weapon evolves after 8 hits (CPU balls too; can be turned off in Settings).<br><b>Move: Auto</b> (switch in the menu): while you are not steering, your ball heads for the opponent by itself, so the buttons alone are enough.<br><b>Arenas</b>: Ice Rink is slippery, Moving Spikes slide along the walls, Shrinking Ring closes in over time.<br><b>Weapon unlocks</b>: Gauntlet stage 2 → Hammer, 4 → Bow, 6 → Scythe, 7 → Chainsaw, final boss → Katana.<br><b>Secrets</b>: win 5 in a row in Endless → hidden weapon Sashimi Knife. Guess 5 in a row in Predict → hidden weapon Pizza Cutter. Clear the Daily Challenge 3 days in a row → hidden item Flame Aura (wear it from the Shop).<br><b>Weapon mods</b>: 1000 coins each in the Shop. They work in 1-player modes: Gauntlet, Endless, Daily, 1P vs CPU (wear one at a time; not in 2P).<br>Esc / P to pause.</p>'}};
+  helpHtml:'<table><tr><th></th><th>Move</th><th>Dash</th><th>Guard (hold)</th><th>Reverse spin</th><th>Special</th></tr><tr><td>1P</td><td>WASD</td><td>Space / F</td><td>E / Left Shift</td><td>Q</td><td>R</td></tr><tr><td>2P</td><td>Arrow keys</td><td>Enter</td><td>/ / Right Shift</td><td>. (period)</td><td>, (comma)</td></tr><tr><td>Touch</td><td>Drag anywhere (stick)</td><td>» button</td><td>Shield button (hold)</td><td>↻ button</td><td>★ button</td></tr></table><p><b>Dash</b>: once every 1.5 s (when the yellow ring is full). Dash hits deal extra damage and crush guards.<br><b>Guard</b>: halves damage. Guard right before a hit for a Just Guard (no damage) — your next hit within 2 s is a <b>Counter</b> with bonus damage (orange ring). An empty gauge means Guard Break.<br><b>Reverse spin</b>: flip the spin direction of your weapon (every 0.6 s). Swing it back into your opponent.<br><b>Hazards</b>: red spikes deal 3 damage, the bumper bounces you away, green pickups heal 6 HP.<br><b>Special move</b>: dealing and taking damage fills the gauge under your HP. When it is full, unleash the special move of your weapon.<br><b>Evolution</b>: in every mode, a weapon evolves after 8 hits (CPU balls too; can be turned off in Settings).<br><b>Move: Auto</b> (switch in the menu): while you are not steering, your ball heads for the opponent by itself, so the buttons alone are enough.<br><b>Arenas</b>: Ice Rink is slippery, Moving Spikes slide along the walls, Shrinking Ring closes in over time.<br><b>Weapon unlocks</b>: Gauntlet stage 2 → Hammer, 4 → Bow, 6 → Scythe, 7 → Chainsaw, final boss → Katana.<br><b>Secrets</b>: win 5 in a row in Endless → hidden weapon Sashimi Knife. Guess 5 in a row in Predict → hidden weapon Pizza Cutter. Clear the Daily Challenge 3 days in a row → hidden item Flame Aura (wear it from the Shop).<br><b>Weapon mods</b>: 1000 coins each in the Shop. They work in 1-player modes: Gauntlet, Endless, Daily, 1P vs CPU (wear any number together; not in 2P).<br>Esc / P to pause.</p>'}};
 const tr=(k,o)=>{let s=(TX[LANG]&&TX[LANG][k]!=null)?TX[LANG][k]:(TX.en[k]!=null?TX.en[k]:k);if(o)for(const n in o)s=s.split('{'+n+'}').join(o[n]);return s;};
 const WEAP={
   sword:{len:76,dmg:2,spin:3.4,kb:220},
@@ -308,9 +321,13 @@ const AREN=['normal','ice','spikes','shrink'],AR_OPTS=AREN.concat('random'),DAIL
 // cosmetics shop: [id, slot, price]
 const SHOP=[['cap','hat',50],['ribbon','hat',60],['blush','face',40],['whisk','face',60],['stache','face',70],['catears','hat',90],['shades','face',100],['horns','hat',120],['halo','hat',150],['crown','hat',200],['flame','aura',0]];
 const FLAME_DAYS=3;
-// weapon mods: bought in the shop (1000 coins each), one can be worn; it works for your ball in 1-player modes (Gauntlet, Endless, Daily, 1P vs CPU), never in 2P/Watch/Predict
+// weapon skins: recolor every weapon of your ball (looks only). [id, tint color (null = rainbow), strength, price]
+const SKINS=[['gold','#ffc93a',.55,400],['ice','#8fe3ff',.5,400],['sakura','#ff8fc8',.5,500],['shadow','#3b1b5e',.62,500],['rainbow',null,.5,800]];
+// weapon mods: bought in the shop (1000 coins each), any number can be worn together; it works for your ball in 1-player modes (Gauntlet, Endless, Daily, 1P vs CPU), never in 2P/Watch/Predict
 const MODS={slow:{ic:'🐢',t:2.5,f:.35},poison:{ic:'☠️',t:2.1,tick:1,d:1},vamp:{ic:'🩸',h:1,p:.6},burn:{ic:'🔥',p:.25,d:2},freeze:{ic:'❄️',p:.35,t:1.3}},MOD_PRICE=1000;
-function modOf(b){return b&&b.i===0&&mode===1&&prog.mod&&prog.own.includes('m_'+prog.mod)?prog.mod:'';}
+// worn mods (old saves kept a single prog.mod)
+function wornMods(){if(!Array.isArray(prog.mods)){prog.mods=prog.mod?[prog.mod]:[];delete prog.mod;}return prog.mods.filter(m=>MODS[m]&&prog.own.includes('m_'+m));}
+function modsOf(b){return b&&b.i===0&&mode===1?wornMods():[];}
 function yKey(){const d=new Date();d.setDate(d.getDate()-1);return d.getFullYear()+'-'+(d.getMonth()+1)+'-'+d.getDate();}
 const dStreak=()=>prog.dLast===dayKey()||prog.dLast===yKey()?prog.dStr||0:0;
 // achievements: [id, check(stats), coin reward]; the name doubles as a title you can wear
@@ -319,7 +336,7 @@ const ACH=[['win1',s=>s.wins>=1,20],['win30',s=>s.wins>=30,80],['just10',s=>s.ju
   ['nocont',s=>s.nocont>=1,150],['end10',()=>prog.endless>=10,80],['pred5',s=>s.pbest>=5,60],['daily',s=>s.daily>=1,30],['allw',s=>KEYS.every(k=>HID.includes(k)||(s.ww||[]).includes(k)),100]];
 const achTx=(id,i)=>tr('a_'+id).split('|')[i];
 // secret link for the developer: ?zan=k8 puts this browser in a fully cleared state (all stages, hidden weapons/items, every shop item and weapon mod), then the code is removed from the address bar
-if(qs.get('zan')==='k8'){prog.best=STAGES.length;prog.sash=1;prog.pizza=1;prog.flame=1;for(const id of SHOP.map(x=>x[0]).concat(Object.keys(MODS).map(m=>'m_'+m)))if(!prog.own.includes(id))prog.own.push(id);store.set('prog',prog);try{history.replaceState(null,'',location.pathname);}catch(e){}}
+if(qs.get('zan')==='k8'){prog.best=STAGES.length;prog.sash=1;prog.pizza=1;prog.flame=1;for(const id of SHOP.map(x=>x[0]).concat(Object.keys(MODS).map(m=>'m_'+m),SKINS.map(s=>'k_'+s[0])))if(!prog.own.includes(id))prog.own.push(id);store.set('prog',prog);try{history.replaceState(null,'',location.pathname);}catch(e){}}
 const unlocked=k=>k==='sashimi'?(prog.sash||prog.endless>=SASHIMI_WINS):k==='pizza'?(prog.pizza||(prog.st.pbest||0)>=PIZZA_WINS):!UNLOCK[k]||prog.best>=UNLOCK[k];
 // the katana stays locked everywhere (even for CPU balls) until the final boss is beaten
 const can=(s,k)=>unlocked(k)||(!human(s)&&k!=='katana'&&!HID.includes(k));
@@ -367,7 +384,7 @@ function curStage(){return gaunt?STAGES[gaunt.stage]:run?(run.list?run.list[run.
 const lockPick=s=>!!bet||(!!run&&(s===1||run.type==='d'||run.n>0));
 let gaunt=null,opt=store.get('opt',{target:2,gim:true,arena:'normal'});
 let pick=['sword','spear'],mode=0,speed=1,state='menu',balls=[],arrows=[],slashes=[],parts=[],texts=[],hitstop=0,shake=0,keys={},ptrs={},actx=null,last=0;
-let target=2,wins=[0,0],gim=true,heal=null,healT=6,bumpFlash=0,muted=false,adOn=false,run=null,bet=null,arena='normal',arenaT=0,rvScale=1,ko=null,warnT=0,rec=[],rp=null,rt=0,rpOK=false,predStreak=0,btnG=[false,false],shocks=[],master=null,sfxG=null,bgmG=null,noiseBuf=null;
+let target=2,wins=[0,0],gim=true,heal=null,healT=6,bumpFlash=0,muted=false,adOn=false,run=null,bet=null,arena='normal',arenaT=0,rvScale=1,ko=null,warnT=0,rec=[],rp=null,vrec=null,vblob=null,rt=0,rpOK=false,predStreak=0,btnG=[false,false],shocks=[],master=null,sfxG=null,bgmG=null,noiseBuf=null;
 
 function icon(k){
   const m={sword:'<path d="M8 32 30 10l2 2L10 34z" fill="#dfe6f5"/><path d="M6 30l6 6M9 27l8 8" stroke="#c8a24a" stroke-width="3"/>',
@@ -466,7 +483,7 @@ function bgmTick(){const st=curStage(),want=state==='fight'||state==='round'?(st
   while(bgmT<actx.currentTime+.2){bgmStepPlay(bgmCur,bgmStep,bgmT,sp);bgmT+=sp;bgmStep=(bgmStep+1)%(16*BGM[bgmCur].prog.length);}}
 // ---- special moves and evolution ----
 function ult(b){if(state!=='fight'||!b||b.hp<=0||b.ult<1)return;const u=ULT[b.k],o=balls[1-b.i],a=Math.atan2(o.y-b.y,o.x-b.x);b.ult=0;b.ultT=u.t;
-  say(b,tr('u_'+b.k)+'!','#ffd23f');burst(b.x,b.y,'#ffd23f',30,360);hitstop=Math.max(hitstop,.12);shake=Math.max(shake,8);sfx.ult();if(human(b.i)){chal('ult',1);vib(35);}
+  say(b,tr('u_'+b.k)+'!','#ffd23f');burst(b.x,b.y,'#ffd23f',30,360);hitstop=Math.max(hitstop,.12);shake=Math.max(shake,8);sfx.ult();if(human(b.i)){stat('ults');chal('ult',1);vib(35);}
   if(u.heal){const h=Math.min(u.heal,b.mhp-b.hp);b.hp+=h;texts.push({x:b.x,y:b.y-60,t:'+'+h,life:.8,col:'#9dff9d'});}
   if(u.dash){b.vx=Math.cos(a)*u.dash;b.vy=Math.sin(a)*u.dash;b.dash=.45;}
   if(u.shock)shocks.push({x:b.x,y:b.y,r:b.r,o:b.i,hit:false});
@@ -496,12 +513,12 @@ function damage(att,def,amt,x,y,dashHit){
     hud();if(def.hp<=0)end(1-def.i);return;}}
   if(att&&att.ctr>0){amt+=Math.max(2,Math.ceil(amt*.6))*(att.ctrM||1);att.ctr=0;if(human(att.i))stat('ctr');say(att,'COUNTER!','#ff9d5c');shake=10;}
   if(att&&att.ultT>0&&ULT[att.k].d)amt+=ULT[att.k].d;
-  const md=modOf(att);if(md==='burn'&&Math.random()<MODS.burn.p){amt+=MODS.burn.d;say(att,tr('burnCall'),'#ff7a1a');burst(x,y,'#ff7a1a',16,300);}
+  const mds=modsOf(att),has=m=>mds.includes(m);if(has('burn')&&Math.random()<MODS.burn.p){amt+=MODS.burn.d;say(att,tr('burnCall'),'#ff7a1a');burst(x,y,'#ff7a1a',16,300);}
   if(att&&att.k==='pizza'&&(att.pcs+1)%WEAP.pizza.pc===0){amt+=WEAP.pizza.pcD;const h=Math.min(WEAP.pizza.pcH,att.mhp-att.hp);att.hp+=h;say(att,tr('pizzaCall'),'#ffb347');burst(x,y,'#ffcc4d',24,360);if(h>0)texts.push({x:att.x,y:att.y-40,t:'+'+h,life:.8,col:'#9dff9d'});}
   if(att&&att.k==='sashimi'&&Math.random()<(att.ultT>0?1:att.crit)){amt*=2;say(att,tr('critCall'),'#ff5a7a');burst(x,y,'#ffffff',18,340);}
   def.hp-=amt;def.flash=.15;gain(att,def,amt);
-  if(md==='slow')def.slowT=MODS.slow.t;if(md==='poison'&&def.psT<=0){def.psT=MODS.poison.t;def.psC=0;}if(md==='vamp'&&att.hp<att.mhp&&Math.random()<MODS.vamp.p){att.hp=Math.min(att.mhp,att.hp+MODS.vamp.h);texts.push({x:att.x,y:att.y-40,t:'+'+MODS.vamp.h,life:.7,col:'#ff6b8a'});}
-  if(md==='freeze'&&Math.random()<MODS.freeze.p){def.grind=Math.max(def.grind,MODS.freeze.t);def.frzT=MODS.freeze.t;say(att,tr('frzCall'),'#bfefff');burst(def.x,def.y,'#bfefff',16,260);}if(human(def.i))vib(Math.min(60,18+amt*4));else if(att&&human(att.i))vib(12);
+  if(has('slow'))def.slowT=MODS.slow.t;if(has('poison')&&def.psT<=0){def.psT=MODS.poison.t;def.psC=0;}if(has('vamp')&&att.hp<att.mhp&&Math.random()<MODS.vamp.p){att.hp=Math.min(att.mhp,att.hp+MODS.vamp.h);texts.push({x:att.x,y:att.y-40,t:'+'+MODS.vamp.h,life:.7,col:'#ff6b8a'});}
+  if(has('freeze')&&Math.random()<MODS.freeze.p){def.grind=Math.max(def.grind,MODS.freeze.t);def.frzT=MODS.freeze.t;say(att,tr('frzCall'),'#bfefff');burst(def.x,def.y,'#bfefff',16,260);}if(human(def.i))vib(Math.min(60,18+amt*4));else if(att&&human(att.i))vib(12);
   def.vx+=Math.cos(a)*src.kb;def.vy+=Math.sin(a)*src.kb;
   texts.push({x,y,t:'-'+amt,life:.8,col:'#fff'});burst(x,y,COLS[def.i],14,260);
   if(att&&att.k==='chainsaw'){hitstop=Math.max(hitstop,.012);shake=Math.max(shake,3);snd(130+att.dmg*25,.05,'sawtooth',.05);}else{
@@ -527,6 +544,7 @@ function end(wi){
   state=done?'over':'round';$('pause').disabled=true;burst(balls[1-wi].x,balls[1-wi].y,COLS[1-wi],60,420);snd(110,.6,'sawtooth',.08);sfx.ko();hud();P.stop();
   // KO finisher: slow motion + zoom on the loser (see loop/draw)
   ko={t:0,i:1-wi,c:w.comboT>0&&w.combo>=3?w.combo:0};
+  if(done&&mode===1){const wp=prog.st.wp=prog.st.wp||{},e=wp[balls[0].k]=wp[balls[0].k]||[0,0];e[0]++;if(wi===0)e[1]++;stat('games');}
   if(done&&mode===1&&wi===0){const ww=prog.st.ww=prog.st.ww||[];if(!ww.includes(w.k))ww.push(w.k);stat('wins');chal('winw',1,w.k);if(w.hp>=w.mhp/2)chal('winhp',1);}
   if(human(0)||human(1))vib([50,40,90]);
   setTimeout(()=>showResult(wi,done),1500);}
@@ -646,7 +664,7 @@ function step(dt){
   shake*=Math.pow(.02,dt);
 }
 
-function drawWeapon(b,off){
+function drawWeaponRaw(b,off,cx){
   cx.save();cx.translate(b.x,b.y);cx.rotate(b.ang+(off||0));const r=b.r-4,L=b.len+(b.lenX||0);cx.lineCap='round';
   if(b.evo||b.ultT>0){cx.shadowColor=b.ultT>0?'#ffd23f':EVO_COL[b.k]||'#ffd23f';cx.shadowBlur=b.ultT>0?22:14;}
   if(b.guard)cx.globalAlpha=.55;
@@ -684,6 +702,22 @@ function drawWeapon(b,off){
     cx.fillStyle='#b9a7ff';cx.beginPath();cx.moveTo(r+L,0);cx.quadraticCurveTo(r+L-6,-40,r+L-44,-36);cx.quadraticCurveTo(r+L-14,-26,r+L-6,0);cx.fill();}
   cx.restore();
 }
+// skins: draw the weapon on a small offscreen canvas, tint it there, then copy it in (keeps the arena untouched)
+let skC=null;
+function drawSkinned(tc,b,off,sk){const s=SKINS.find(x=>x[0]===sk);if(!s)return drawWeaponRaw(b,off,tc);
+  const R=b.r+b.len+(b.lenX||0)+(b.wheel||0)*1.7+60,k=Math.min(3,Math.max(1,Math.abs(tc.getTransform?tc.getTransform().a:1))),n=Math.ceil(R*2*k);
+  if(!skC)skC=document.createElement('canvas');if(skC.width<n||skC.height<n){skC.width=skC.height=n;}
+  const o=skC.getContext('2d');o.setTransform(1,0,0,1,0,0);o.globalCompositeOperation='source-over';o.globalAlpha=1;o.clearRect(0,0,n,n);
+  o.setTransform(k,0,0,k,(R-b.x)*k,(R-b.y)*k);drawWeaponRaw(b,off,o);
+  o.setTransform(1,0,0,1,0,0);o.globalCompositeOperation='source-atop';o.globalAlpha=s[2];
+  if(s[1])o.fillStyle=s[1];else{const t=performance.now()/600,g=o.createLinearGradient(0,0,n,n);for(let i=0;i<=6;i++)g.addColorStop(i/6,'hsl('+((i*60+t*60)%360)+',95%,60%)');o.fillStyle=g;}
+  o.fillRect(0,0,n,n);
+  if(sk==='gold'||sk==='ice'){o.globalAlpha=.5;const p=((performance.now()/900)%1)*n*2-n/2,g=o.createLinearGradient(p-30,0,p+30,n);g.addColorStop(0,'#fff0');g.addColorStop(.5,'#ffffff');g.addColorStop(1,'#fff0');o.fillStyle=g;o.fillRect(0,0,n,n);}
+  o.globalCompositeOperation='source-over';o.globalAlpha=1;
+  tc.drawImage(skC,0,0,n,n,b.x-R,b.y-R,R*2,R*2);}
+function drawWeapon(b,off){const sk=b.i===0&&mode>=1&&prog.skin&&prog.own.includes('k_'+prog.skin)?prog.skin:'';if(sk)drawSkinned(cx,b,off,sk);else drawWeaponRaw(b,off,cx);}
+function skinPreview(c,sk){c.setTransform(1,0,0,1,0,0);c.clearRect(0,0,108,108);
+  const b={i:0,k:'sword',x:14,y:92,r:18,ang:-Math.PI/4,len:62,lenX:0,evo:0,ultT:0,guard:false,wheel:0,dir:1};drawSkinned(c,b,0,sk);}
 function drawBall(b){
   for(let j=0;j<b.trail.length;j++){const[tx,ty]=b.trail[j];cx.globalAlpha=(j+1)/b.trail.length*.35;cx.fillStyle=COLS[b.i];cx.beginPath();cx.arc(tx,ty,b.r,0,7);cx.fill();}cx.globalAlpha=1;
   cx.fillStyle='#0006';cx.beginPath();cx.ellipse(b.x+4,b.y+b.r-2,b.r*.9,b.r*.3,0,0,7);cx.fill();
@@ -799,7 +833,7 @@ function recFrame(dt){rt+=dt;const cp=o=>Object.assign({},o);
 function playReplay(){if(rec.length<20)return;let pt=0;const fr=rec.slice();fr[0].pt=0;
   for(let i=1;i<fr.length;i++){pt+=(fr[i].t-fr[i-1].t)/(fr[i-1].slow?1:.5);fr[i].pt=pt;}
   rp={t:0,fr,end:pt};$('ov').hidden=true;}
-function stopReplay(){if(!rp)return;rp=null;$('ov').hidden=false;draw();hud();}
+function stopReplay(){if(!rp)return;const was=rp;rp=null;if(was.save&&vrec){try{vrec.stop();}catch(e){}}$('ov').hidden=false;draw();hud();}
 function rpTick(dt){rp.t+=dt;if(rp.t>rp.end+.5){stopReplay();return;}const fr=rp.fr;let i=0;while(i<fr.length-1&&fr[i+1].pt<=rp.t)i++;const f=fr[i];
   const sv={balls,arrows,slashes,shocks,parts,texts,heal,arenaT,shake,ko};
   balls=f.balls;arrows=f.arrows;slashes=f.slashes;shocks=f.shocks;parts=f.parts;texts=f.texts;heal=f.heal;arenaT=f.arenaT;shake=f.shake;ko=f.ko;
@@ -807,7 +841,21 @@ function rpTick(dt){rp.t+=dt;if(rp.t>rp.end+.5){stopReplay();return;}const fr=rp
   cx.save();cx.fillStyle='#000';cx.fillRect(0,0,W,26);cx.fillRect(0,W-26,W,26);
   cx.globalAlpha=.5+.5*Math.sin(performance.now()/160);cx.fillStyle='#ff3b3b';cx.beginPath();cx.arc(W-150,56,9,0,7);cx.fill();cx.globalAlpha=1;
   cx.textAlign='left';cx.font='26px "Dela Gothic One",sans-serif';cx.lineWidth=6;cx.strokeStyle='#14112e';cx.strokeText('REPLAY',W-132,66);cx.fillStyle='#fff';cx.fillText('REPLAY',W-132,66);
-  cx.textAlign='center';cx.font='16px sans-serif';cx.fillStyle='#ffffffb0';cx.fillText(tr('replayTap'),W/2,W-8);cx.restore();}
+  cx.textAlign='center';cx.font='16px sans-serif';cx.fillStyle='#ffffffb0';cx.fillText(rp.save?tr('recNow'):tr('replayTap'),W/2,W-8);
+  if(rp.save){cx.textAlign='left';cx.font='18px "Dela Gothic One",sans-serif';cx.lineWidth=5;cx.strokeStyle='#14112e';cx.strokeText('Weapon Ball Duel',14,62);cx.fillStyle='#ffd23f';cx.fillText('Weapon Ball Duel',14,62);}
+  cx.restore();}
+// highlight video: record the canvas while the replay plays (MediaRecorder), then let the player save or share it
+const canRec=()=>typeof MediaRecorder!=='undefined'&&!!cv.captureStream;
+function vidType(){for(const t of['video/mp4;codecs=avc1','video/mp4','video/webm;codecs=vp9','video/webm'])try{if(MediaRecorder.isTypeSupported(t))return t;}catch(e){}return '';}
+function saveVideo(){if(!canRec()||rec.length<20)return;vblob=null;const ty=vidType(),ch=[];
+  try{const st=cv.captureStream(30);vrec=new MediaRecorder(st,ty?{mimeType:ty,videoBitsPerSecond:4e6}:undefined);}catch(e){toast(tr('saveFail'));return;}
+  vrec.ondataavailable=e=>{if(e.data&&e.data.size)ch.push(e.data);};
+  vrec.onstop=()=>{const t=vrec.mimeType||ty||'video/webm';vblob=new Blob(ch,{type:t});vrec=null;
+    const b=document.createElement('button');b.className='go';b.textContent=tr('saveReady');b.onclick=()=>{if(!adOn)deliverVideo();};$('ovB').prepend(b);};
+  vrec.start(200);playReplay();if(rp)rp.save=true;}
+function deliverVideo(){if(!vblob)return;const ext=/mp4/.test(vblob.type)?'mp4':'webm',name='weapon-ball-duel-highlight.'+ext;
+  try{const f=new File([vblob],name,{type:vblob.type});if(navigator.canShare&&navigator.canShare({files:[f]})&&TOUCH){navigator.share({files:[f]}).catch(()=>{});return;}}catch(e){}
+  try{const u=URL.createObjectURL(vblob),a=document.createElement('a');a.href=u;a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),6e4);toast(tr('saveDone'));}catch(e){toast(tr('saveFail'));}}
 const TOUCH=(typeof matchMedia==='function'&&matchMedia('(pointer:coarse)').matches)||navigator.maxTouchPoints>0;
 if(opt.auto==null)opt.auto=TOUCH; // phones start with auto-move on
 // fullscreen hides the browser bars so the arena can be bigger (phones only, not inside an iframe such as Poki, which has its own)
@@ -850,7 +898,7 @@ const P={playing:false,
 // ---- overlay screens ----
 function ov(title,col,sub,btns,extra,cls){
   $('ovT').innerHTML=title;$('ovT').style.color=col||'';$('ovP').textContent=sub||'';$('ovP').hidden=!sub;
-  if(rpOK){rpOK=false;if(rec.length>=20)btns=btns.concat([{t:tr('replay'),f:playReplay}]);}
+  if(rpOK){rpOK=false;if(rec.length>=20){btns=btns.concat([{t:tr('replay'),f:playReplay}]);if(canRec())btns=btns.concat([{t:tr('saveVid'),f:saveVideo}]);}}
   const box=$('ovB');box.innerHTML='';
   for(const b of btns){const e=document.createElement('button');e.innerHTML=b.t;if(b.c)e.className=b.c;e.onclick=()=>{if(!adOn)b.f();};box.appendChild(e);}
   $('ovX').innerHTML=extra||'';$('ov').className='ov '+(cls||'');$('ov').hidden=false;
@@ -873,8 +921,8 @@ function showMenu(){
     {t:tr('predict')+sub(tr('predSubM')),f:()=>startMode('p')},
     {t:tr('vsCPU'),f:()=>startMode(1)},{t:tr('vs2P'),f:()=>startMode(2)},{t:tr('watch'),f:()=>startMode(0)}],
     `<div class="coinbar"><span>${coinTx(prog.coins)}</span><span class="ttl">${prog.title?tr('titleNow',{t:achTx(prog.title,0)}):tr('noTitle')}</span></div>`+
-    `<div class="opts"><button id="oW">🎯 ${tr('chalB')} ${wkState().got.filter(Boolean).length}/3</button><button id="oS">${tr('shop')}</button><button id="oC">${tr('achB')}</button><button id="oT">${tr('settings')}</button><button id="oH">${tr('help')}</button></div>`,'menu');
-  $('oW').onclick=showChal;$('oS').onclick=showShop;$('oC').onclick=showAch;$('oT').onclick=showSet;
+    `<div class="opts"><button id="oW">🎯 ${tr('chalB')} ${wkState().got.filter(Boolean).length}/3</button><button id="oR">📊 ${tr('statsB')}</button><button id="oS">${tr('shop')}</button><button id="oC">${tr('achB')}</button><button id="oT">${tr('settings')}</button><button id="oH">${tr('help')}</button></div>`,'menu');
+  $('oW').onclick=showChal;$('oR').onclick=showStats;$('oS').onclick=showShop;$('oC').onclick=showAch;$('oT').onclick=showSet;
   $('oH').onclick=()=>showHelp(showMenu);
   renderPick();hud();
 }
@@ -889,17 +937,32 @@ function showSet(){const sv=opt.snd==null?2:opt.snd,it=[
     canFS&&[isFS()?tr('fsOff'):tr('fsOn'),()=>{goFS(!isFS());setTimeout(()=>{if(state==='menu')showSet();},300);}],
     [tr('lang'),()=>{LANG=LANG==='ja'?'en':'ja';store.set('lang',LANG);document.documentElement.lang=LANG;renderPick();hud();}]].filter(Boolean);
   state='menu';ov(tr('settings'),'',tr('setSub'),[{t:tr('back'),c:'go',f:showMenu}].concat(it.map(([t,f])=>({t,f:()=>{f();store.set('opt',opt);showSet();}}))),'','menu');}
+function showStats(){const s=prog.st,wp=s.wp||{},ks=KEYS.filter(k=>unlocked(k)||wp[k]);
+  const games=Object.values(wp).reduce((a,e)=>a+e[0],0),wins=Object.values(wp).reduce((a,e)=>a+e[1],0);
+  const fav=ks.filter(k=>wp[k]).sort((a,b)=>wp[b][0]-wp[a][0])[0];
+  const card=(v,l)=>'<div class="card"><b>'+v+'</b><small>'+l+'</small></div>';
+  const cards=[card(games,tr('stGames')),card(wins,tr('stWins')),card(games?Math.round(wins/games*100)+'%':'-',tr('stRate')),card(fav?WEAP[fav].name:'-',tr('stFav')),
+    card(s.combo||0,tr('stCombo')),card(s.just||0,tr('stJust')),card(s.ctr||0,tr('stCtr')),card(s.ults||0,tr('stUlt')),
+    card(prog.best>=STAGES.length?tr('stAll'):prog.best?tr('stStage',{n:prog.best}):'-',tr('stGaunt')),card(tr('stWinN',{n:prog.endless||0}),tr('stEnd')),card(s.pbest||0,tr('stPred')),
+    card(s.daily||0,tr('stDaily')),card(tr('stDays',{n:dStreak()}),tr('stStreak')),card(prog.ach.length+' / '+ACH.length,tr('stAch'))].join('');
+  const rows=ks.map(k=>{const e=wp[k]||[0,0],r=e[0]?e[1]/e[0]:0;return '<tr><td>'+icon(k)+WEAP[k].name+'</td><td>'+e[0]+'</td><td>'+e[1]+'</td><td>'+(e[0]?Math.round(r*100)+'%':'-')+'</td><td><div class="bar"><i style="width:'+Math.round(r*100)+'%"></i></div></td></tr>';}).join('');
+  ov(tr('statsT'),'',tr('statsSub'),[{t:tr('back'),f:showMenu}],'<div class="stt"><div class="cards">'+cards+'</div><table><tr><th>'+tr('stWeap')+'</th><th>'+tr('stGames')+'</th><th>'+tr('stWins')+'</th><th>'+tr('stRate')+'</th><th></th></tr>'+rows+'</table></div>','list');}
 function showChal(){const s=wkState(),ts=weekTasks(s.key),left=7-((new Date().getDay()+6)%7);
   ov(tr('chalT'),'',tr('chalSub',{d:left,b:CHAL_BONUS}),[{t:tr('back'),f:showMenu}],'<div class="achs">'+ts.map((t,i)=>{const g=s.got[i];
     return `<button class="wk${g?' got':''}" tabindex="-1"><b>${g?'✅ ':''}${chalTx(t)}</b><small>${Math.min(s.v[i],t.n)} / ${t.n}</small><small>${coinTx(t.rw)}</small></button>`;}).join('')+'</div>','list');}
 function showHelp(back){ov(tr('help'),'','',[{t:tr('back'),f:back}],tr('helpHtml'),'help');}
 function showShop(){
   ov(tr('shopT'),'',tr('shopSub',{c:prog.coins}),[{t:tr('back'),f:showMenu}],'<div class="shop">'+SHOP.map(([id,t,p])=>{const own=prog.own.includes(id),eq=prog[t]===id,lk=id==='flame'&&!prog.flame;
-    return `<button data-i="${id}" class="${eq?'eq':''}${lk?' lock':''}"><canvas id="sc_${id}" width="108" height="108"></canvas><b>${lk?'？？？':tr('it_'+id)}</b><small>${lk?'🔒':eq?tr('equipped'):own?tr('equip'):p?coinTx(p):tr('equip')}</small></button>`;}).join('')+'</div>'+`<h3 class="modh">${tr('modT')}</h3><p class="modp">${tr('modSub')}</p><div class="shop mods">`+Object.keys(MODS).map(m=>{const own=prog.own.includes('m_'+m),eq=prog.mod===m&&own;
+    return `<button data-i="${id}" class="${eq?'eq':''}${lk?' lock':''}"><canvas id="sc_${id}" width="108" height="108"></canvas><b>${lk?'？？？':tr('it_'+id)}</b><small>${lk?'🔒':eq?tr('equipped'):own?tr('equip'):p?coinTx(p):tr('equip')}</small></button>`;}).join('')+'</div>'+`<h3 class="modh">${tr('skinT')}</h3><p class="modp">${tr('skinSub')}</p><div class="shop skins">`+SKINS.map(([k,,,p])=>{const own=prog.own.includes('k_'+k),eq=prog.skin===k&&own;
+    return `<button data-k="${k}" class="${eq?'eq':''}"><canvas id="skc_${k}" width="108" height="108"></canvas><b>${tr('sk_'+k)}</b><small>${eq?tr('equipped'):own?tr('equip'):coinTx(p)}</small></button>`;}).join('')+'</div>'+`<h3 class="modh">${tr('modT')}</h3><p class="modp">${tr('modSub')}</p><div class="shop mods">`+Object.keys(MODS).map(m=>{const own=prog.own.includes('m_'+m),eq=own&&wornMods().includes(m);
     return `<button data-m="${m}" class="${eq?'eq':''}"><span class="mic">${MODS[m].ic}</span><b>${tr('md_'+m)}</b><small>${tr('mdd_'+m)}</small><small>${eq?tr('equipped'):own?tr('equip'):coinTx(MOD_PRICE)}</small></button>`;}).join('')+'</div>','list');
+  for(const[k]of SKINS){const c=$('skc_'+k);if(c&&c.getContext)skinPreview(c.getContext('2d'),k);}
+  for(const e of document.querySelectorAll('.skins button'))e.onclick=()=>{if(adOn)return;const k=e.dataset.k,id='k_'+k,p=SKINS.find(s=>s[0]===k)[3];
+    if(!prog.own.includes(id)){if(prog.coins<p){toast(tr('notEnough'));return;}prog.coins-=p;prog.own.push(id);prog.skin=k;snd(1200,.15,'triangle',.08);}
+    else prog.skin=prog.skin===k?'':k;save();showShop();};
   for(const e of document.querySelectorAll('.mods button'))e.onclick=()=>{if(adOn)return;const m=e.dataset.m,id='m_'+m;
-    if(!prog.own.includes(id)){if(prog.coins<MOD_PRICE){toast(tr('notEnough'));return;}prog.coins-=MOD_PRICE;prog.own.push(id);prog.mod=m;snd(1200,.15,'triangle',.08);}
-    else prog.mod=prog.mod===m?'':m;save();showShop();};
+    if(!prog.own.includes(id)){if(prog.coins<MOD_PRICE){toast(tr('notEnough'));return;}prog.coins-=MOD_PRICE;prog.own.push(id);wornMods();prog.mods.push(m);snd(1200,.15,'triangle',.08);}
+    else{const w=wornMods();prog.mods=w.includes(m)?w.filter(x=>x!==m):w.concat(m);}save();showShop();};
   for(const[id,t]of SHOP){const c=$('sc_'+id);if(c&&c.getContext){const x=c.getContext('2d');if(id==='flame'&&!prog.flame){x.clearRect(0,0,108,108);x.font='bold 44px sans-serif';x.textAlign='center';x.fillStyle='#a9a3d6';x.fillText('?',54,70);}else miniBall(x,t==='hat'?id:'',t==='face'?id:'',t==='aura'?id:'');}}
   for(const e of document.querySelectorAll('.shop button[data-i]'))e.onclick=()=>{if(adOn)return;const it=SHOP.find(s=>s[0]===e.dataset.i);if(!it)return;const[id,t,p]=it;if(id==='flame'&&!prog.flame){toast('🔒 '+tr('lockedFlame',{n:FLAME_DAYS}));return;}
     if(!prog.own.includes(id)){if(prog.coins<p){toast(tr('notEnough'));return;}prog.coins-=p;prog.own.push(id);prog[t]=id;snd(1200,.15,'triangle',.08);}
@@ -921,7 +984,7 @@ function startMode(m){audio();gaunt=null;run=null;bet=null;
 // prediction: two random CPU weapons, you bet on the winner
 const predRw=s=>Math.min(50,10+5*(s-1));
 function predNext(){const ok=KEYS.filter(k=>can(0,k)).sort(()=>Math.random()-.5);pick=[ok[0],ok[1]];bet={c:-1,ar:AREN[Math.random()*AREN.length|0]};state='ready';setup(true);}
-function showReady(){const ar=(arena!=='normal'?' ・ '+tr('ar_'+arena):'')+(mode===1&&prog.mod&&prog.own.includes('m_'+prog.mod)?' ・ '+MODS[prog.mod].ic+tr('modNow',{m:tr('md_'+prog.mod)}):'');
+function showReady(){const ar=(arena!=='normal'?' ・ '+tr('ar_'+arena):'')+(mode===1&&wornMods().length?' ・ '+tr('modNow',{m:wornMods().map(m=>MODS[m].ic+tr('md_'+m)).join(' ')}):'');
   if(gaunt){const st=STAGES[gaunt.stage];
     ov(st.boss?tr('lastBoss'):tr('stage',{n:gaunt.stage+1,m:STAGES.length}),st.boss?'#ff5a5f':'',tr('vsEnemy',{w:WEAP[st.k].name})+ar+' — '+tr('hintG')+(counterHint(st.k)?' ／ '+counterHint(st.k):'')+(perkSummary()?' ／ '+perkSummary():''),
       [{t:tr('fight'),c:'go',f:begin},{t:tr('menu'),f:showMenu}]);return;}
