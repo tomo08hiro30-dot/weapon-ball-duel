@@ -269,7 +269,7 @@ const WEAP={
   dagger:{len:56,dmg:2,spin:6.5,kb:120},
   hammer:{len:66,dmg:4,spin:1.9,kb:380,hp:40},
   bow:{len:30,dmg:3,spin:2.4,kb:90},
-  scythe:{len:72,dmg:3,spin:3.2,kb:180,dp:.6,dg:2,ls0:2},
+  scythe:{len:72,dmg:3,spin:3.35,kb:180,dp:.6,dg:2,ls0:2},
   chainsaw:{len:62,dmg:2,spin:2,kb:40,cd:.35,gn:4,gw:.15,grip:.15,drag:.7,bl:.66,bt:.12},
   katana:{len:75,dmg:2,spin:3.5,kb:220,ct:8,hc:.18,sl:1,fast:1.25,mx:7,fan:.26},
   // hidden weapon (Endless 5 wins): critical hits deal double damage; crit chance grows each hit
@@ -290,11 +290,7 @@ for(const k in WEAP)Object.defineProperties(WEAP[k],{name:{get:()=>tr('w_'+k)},d
 const KEYS=Object.keys(WEAP);
 // clear matchups only (about 55%+ / 45%-), shown as hints
 // matchups from the all-pairs bench (CPU vs CPU, no evolution): good = wins 56%+, bad = wins 45% or less. Hidden weapons are not listed for normal weapons.
-const MATCH={sword:{g:['chainsaw','dagger'],b:['hammer','scythe']},spear:{g:['bow'],b:['chainsaw']},dagger:{g:['chainsaw'],b:['sword']},
-  hammer:{g:['sword'],b:['chainsaw']},bow:{g:['scythe'],b:['spear']},scythe:{g:['chainsaw','sword','spear'],b:['bow']},
-  chainsaw:{g:['spear'],b:['scythe','dagger']},
-  sashimi:{g:['sword','spear','chainsaw'],b:[]},
-  pizza:{g:['chainsaw','spear','dagger'],b:[]},
+const MATCH={sword:{g:[],b:['scythe']},spear:{g:['bow'],b:['chainsaw']},dagger:{g:['scythe'],b:[]},hammer:{g:[],b:[]},bow:{g:[],b:['spear']},scythe:{g:['sword','chainsaw'],b:['dagger']},chainsaw:{g:['spear'],b:['scythe']},sashimi:{g:['spear','hammer','chainsaw'],b:[]},pizza:{g:['scythe','chainsaw','dagger'],b:[]},
   greatham:{g:[],b:[]},javelin:{g:[],b:[]},buzz:{g:[],b:[]},reaper:{g:[],b:[]},oven:{g:[],b:[]}};
 const names=ks=>ks.length?ks.map(k=>WEAP[k].name).join(tr('sep')):tr('none');
 function muHtml(k){const m=MATCH[k];if(FUS[k])return '';if(!m)return '<span class="mu"><b class="g">'+tr('muAll')+'</b></span>';
@@ -309,6 +305,8 @@ const STAGES=[{k:'dagger',hp:.8,atk:0,rv:0},{k:'sword',hp:.9,atk:0,rv:0},{k:'spe
 const CPU_BOW={keep:250,back:420,side:160,center:.6,flee:130,rev:.6};
 // RPS: chainsaw clash cuts grown reach, spear blocks arrows more widely
 const RPS={cut:20,block:10};
+// matchup edges: attacker deals this much extra damage to that weapon (scythe hooks around a sword, chainsaw saws through a spear shaft)
+const EDGE={scythe:{sword:.4},chainsaw:{spear:.4}};
 const RCD=.6,CTR=2,MAXCONT=5; // spin-reverse cooldown, counter window (s)
 // Gauntlet power-up cards: pick 1 of 3 after each stage clear; they last for the whole run
 const PERKS={atk:{max:3,f:(b,n)=>{b.dmg+=n;}},hp:{max:3,f:(b,n)=>{b.mhp+=10*n;b.hp+=10*n;}},
@@ -533,6 +531,7 @@ function damage(att,def,amt,x,y,dashHit){
     hud();if(def.hp<=0)end(1-def.i);return;}}
   if(att&&att.ctr>0){amt+=Math.max(2,Math.ceil(amt*.6))*(att.ctrM||1);att.ctr=0;if(human(att.i))stat('ctr');say(att,'COUNTER!','#ff9d5c');shake=10;}
   if(att&&att.ultT>0&&ULT[att.k].d)amt+=ULT[att.k].d;
+  const edge=att&&EDGE[att.k]&&EDGE[att.k][def.k];if(edge){amt=Math.ceil(amt*(1+edge));burst(x,y,'#7dff8a',6,240);}
   const mds=modsOf(att),has=m=>mds.includes(m);if(has('burn')&&Math.random()<MODS.burn.p){amt+=MODS.burn.d;say(att,tr('burnCall'),'#ff7a1a');burst(x,y,'#ff7a1a',16,300);}
   if(att&&att.k==='oven'&&Math.random()<WEAP.oven.bp){amt+=WEAP.oven.bd;say(att,tr('bakeCall'),'#ff7a1a');burst(x,y,'#ff9a3c',16,300);}
   if(att&&isWheel(att.k)&&(att.pcs+1)%WEAP[att.k].pc===0){const Wp=WEAP[att.k];amt+=Wp.pcD;const h=Math.min(Wp.pcH,att.mhp-att.hp);att.hp+=h;say(att,tr('pizzaCall'),'#ffb347');burst(x,y,'#ffcc4d',24,360);if(h>0)texts.push({x:att.x,y:att.y-40,t:'+'+h,life:.8,col:'#9dff9d'});}
