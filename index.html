@@ -350,7 +350,7 @@ const ACH=[['win1',s=>s.wins>=1,20],['win30',s=>s.wins>=30,80],['just10',s=>s.ju
   ['nocont',s=>s.nocont>=1,150],['end10',()=>prog.endless>=10,80],['pred5',s=>s.pbest>=5,60],['daily',s=>s.daily>=1,30],['allw',s=>KEYS.every(k=>HID.includes(k)||FUS[k]||(s.ww||[]).includes(k)),100]];
 const achTx=(id,i)=>tr('a_'+id).split('|')[i];
 // secret link for the developer: ?zan=k8 puts this browser in a fully cleared state (all stages, hidden weapons/items, every shop item and weapon mod), then the code is removed from the address bar
-if(qs.get('zan')==='k8'){prog.best=STAGES.length;prog.sash=1;prog.pizza=1;prog.flame=1;for(const id of SHOP.map(x=>x[0]).concat(Object.keys(MODS).map(m=>'m_'+m),SKINS.map(s=>'k_'+s[0]),Object.keys(FUS).map(k=>'f_'+k)))if(!prog.own.includes(id))prog.own.push(id);store.set('prog',prog);try{history.replaceState(null,'',location.pathname);}catch(e){}}
+if(qs.get('zan')==='k8'){prog.best=STAGES.length;prog.sash=1;prog.pizza=1;prog.flame=1;for(const id of SHOP.map(x=>x[0]).concat(Object.keys(MODS).map(m=>'m_'+m),SKINS.map(s=>'k_'+s[0]),Object.keys(FUS).map(k=>'f_'+k)))if(!prog.own.includes(id))prog.own.push(id);prog.ach=prog.ach||[];for(const[id]of ACH)if(!prog.ach.includes(id))prog.ach.push(id);store.set('prog',prog);try{history.replaceState(null,'',location.pathname);}catch(e){}}
 const unlocked=k=>FUS[k]?prog.own.includes('f_'+k):k==='sashimi'?(prog.sash||prog.endless>=SASHIMI_WINS):k==='pizza'?(prog.pizza||(prog.st.pbest||0)>=PIZZA_WINS):!UNLOCK[k]||prog.best>=UNLOCK[k];
 // the katana stays locked everywhere (even for CPU balls) until the final boss is beaten
 const can=(s,k)=>FUS[k]?unlocked(k)&&s===0&&mode===1:unlocked(k)||(!human(s)&&k!=='katana'&&!HID.includes(k)&&!FUS[k]);
