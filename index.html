@@ -1077,20 +1077,29 @@ function input(b){const P1={r:'KeyD',l:'KeyA',d:'KeyS',u:'KeyW'},P2={r:'ArrowRig
     p.g=!p.moved&&now-p.t>300;if(p.g)continue;
     const dx=p.x-b.x,dy=p.y-b.y,mm=Math.hypot(dx,dy);if(mm>8){ax=dx/mm;ay=dy/mm;}}
   const mm=Math.hypot(ax,ay);return mm?[ax/mm,ay/mm]:[0,0];}
-// Shift: Windows may drop the key-up of one Shift while the other is held, so trust the live modifier state
-function shiftFix(e){if(e.getModifierState&&!e.getModifierState('Shift')){keys.ShiftLeft=false;keys.ShiftRight=false;}}
+// Shift: Windows may drop the key-up of one Shift while the other is held, so trust the live modifier state.
+// Windows also fakes a Shift release right before an arrow key goes down (and a Shift press after it comes up)
+// while Shift is held (laptops / NumLock). So a Shift release is confirmed only after a short wait, and a release
+// followed at once by an arrow key is ignored until the arrows come up again.
+const ARW=['ArrowUp','ArrowDown','ArrowLeft','ArrowRight'],shGhost={},shWait={};
+function shiftFix(e){if(shGhost.ShiftLeft||shGhost.ShiftRight)return;if(e.getModifierState&&!e.getModifierState('Shift')){keys.ShiftLeft=false;keys.ShiftRight=false;}}
+function shiftUp(c){clearTimeout(shWait[c]);shWait[c]=setTimeout(()=>{shWait[c]=0;if(!shGhost[c])keys[c]=false;},45);}
+function arrowDown(){for(const c of['ShiftLeft','ShiftRight'])if(shWait[c]&&keys[c]){clearTimeout(shWait[c]);shWait[c]=0;shGhost[c]=true;}}
+function arrowUp(){if(ARW.some(a=>keys[a]))return;
+  for(const c of['ShiftLeft','ShiftRight'])if(shGhost[c]){shGhost[c]=false;shiftUp(c);}}
 addEventListener('keydown',e=>{const k=e.code||e.key;
   if(['ArrowUp','ArrowDown','ArrowLeft','ArrowRight','Space'].includes(k))e.preventDefault();
   if(adOn)return;
   if((k==='Escape'||k==='KeyP')&&!e.repeat&&(state==='fight'||state==='pause')){pause();e.preventDefault();return;}
   if(state==='fight'&&['Slash','NumpadDivide','Enter','NumpadEnter','Period','Comma','ShiftLeft','ShiftRight','KeyE'].includes(k))e.preventDefault();
-  if(!/^Shift/.test(k))shiftFix(e);keys[k]=true;
+  if(/^Shift/.test(k)){clearTimeout(shWait[k]);shWait[k]=0;shGhost[k]=false;}else if(ARW.includes(k))arrowDown();else shiftFix(e);keys[k]=true;
   if(!e.repeat&&mode&&state==='fight'){const w=(k==='Space'||k==='KeyF')?0:(k==='Enter'||k==='NumpadEnter')?1:-1;
     if(w>=0){const b=balls[mode===1?0:w],[ax,ay]=input(b);dash(b,ax,ay);}
     const r=k==='KeyQ'?0:k==='Period'?1:-1;if(r>=0)rev(balls[mode===1?0:r]);
     const u=k==='KeyR'?0:k==='Comma'?1:-1;if(u>=0)ult(balls[mode===1?0:u]);}});
-addEventListener('keyup',e=>{keys[e.code||e.key]=false;shiftFix(e);});
-addEventListener('blur',()=>{keys={};});
+addEventListener('keyup',e=>{const k=e.code||e.key;if(/^Shift/.test(k)){shiftUp(k);return;}
+  keys[k]=false;if(ARW.includes(k))arrowUp();else shiftFix(e);});
+addEventListener('blur',()=>{keys={};shGhost.ShiftLeft=shGhost.ShiftRight=false;});
 addEventListener('wheel',e=>e.preventDefault(),{passive:false});
 document.addEventListener('contextmenu',e=>e.preventDefault());
 const pos=e=>{const r=cv.getBoundingClientRect();return{x:(e.clientX-r.left)/r.width*W,y:(e.clientY-r.top)/r.height*W};};
