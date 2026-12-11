@@ -890,7 +890,9 @@ function rpTick(dt){rp.t+=dt;if(rp.t>rp.end+.5){stopReplay();return;}const fr=rp
   if(rp.save){cx.textAlign='left';cx.font='18px "Dela Gothic One",sans-serif';cx.lineWidth=5;cx.strokeStyle='#14112e';cx.strokeText('Weapon Ball Duel',14,62);cx.fillStyle='#ffd23f';cx.fillText('Weapon Ball Duel',14,62);}
   cx.restore();}
 // highlight video: record the canvas while the replay plays (MediaRecorder), then let the player save or share it
-const canRec=()=>typeof MediaRecorder!=='undefined'&&!!cv.captureStream;
+// inside the Android app (Capacitor) the WebView cannot download or share a video file, so the button is hidden there
+const IN_APP=!!(window.Capacitor&&window.Capacitor.isNativePlatform&&window.Capacitor.isNativePlatform());
+const canRec=()=>!IN_APP&&typeof MediaRecorder!=='undefined'&&!!cv.captureStream;
 function vidType(){for(const t of['video/mp4;codecs=avc1','video/mp4','video/webm;codecs=vp9','video/webm'])try{if(MediaRecorder.isTypeSupported(t))return t;}catch(e){}return '';}
 function saveVideo(){if(!canRec()||rec.length<20)return;vblob=null;const ty=vidType(),ch=[];
   try{const st=cv.captureStream(30);vrec=new MediaRecorder(st,ty?{mimeType:ty,videoBitsPerSecond:4e6}:undefined);}catch(e){toast(tr('saveFail'));return;}
@@ -904,7 +906,7 @@ function deliverVideo(){if(!vblob)return;const ext=/mp4/.test(vblob.type)?'mp4':
 const TOUCH=(typeof matchMedia==='function'&&matchMedia('(pointer:coarse)').matches)||navigator.maxTouchPoints>0;
 if(opt.auto==null)opt.auto=TOUCH; // phones start with auto-move on
 // fullscreen hides the browser bars so the arena can be bigger (phones only, not inside an iframe such as Poki, which has its own)
-const DE=document.documentElement,canFS=TOUCH&&window.top===window&&!!(DE.requestFullscreen||DE.webkitRequestFullscreen);
+const DE=document.documentElement,canFS=TOUCH&&window.top===window&&!(window.Capacitor&&window.Capacitor.isNativePlatform&&window.Capacitor.isNativePlatform())&&!!(DE.requestFullscreen||DE.webkitRequestFullscreen);
 const isFS=()=>!!(document.fullscreenElement||document.webkitFullscreenElement);
 function goFS(on){try{const p=on?(DE.requestFullscreen||DE.webkitRequestFullscreen).call(DE,{navigationUI:'hide'}):(document.exitFullscreen||document.webkitExitFullscreen).call(document);
   if(p&&p.catch)p.catch(()=>{});}catch(e){}}
