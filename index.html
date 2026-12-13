@@ -199,7 +199,7 @@ ja:{tag:'武器を持ったボールが戦う。当てるたびに武器が成�
   c_winw:'{w}で{n}回勝つ',c_winhp:'HPを半分以上残して{n}回勝つ',c_just:'ジャストガードを{n}回決める',c_ult:'必殺技を{n}回使う',c_ctr:'カウンターを{n}回決める',
   c_end:'エンドレスで{n}連勝する',c_pbest:'勝敗予想で{n}連続的中する',c_gst:'勝ち抜き戦でステージ{n}をクリアする',c_combo:'{n}コンボを決める',
   w_pizza:'ピザカッター',d_pizza:'隠し武器。先の丸い刃で切る。命中ごとに刃が大きくなり、8回目で「ピザ完成！」大ダメージ＋回復',wheel:'刃',pizzaCall:'ピザ完成！',lockedPred:'？？？ 勝敗予想で{n}連続的中すると解放',unlockPizza:'隠し武器「ピザカッター」が使えるようになった！',u_pizza:'八等分カット',e_pizza:'業務用ピザカッター',
-  w_sashimi:'刺身包丁',d_sashimi:'隠し武器。会心の一撃でダメージ2倍。命中ごとに会心率+7%、3回ごとに攻撃+1',crit:'会心',critCall:'会心！',lockedEnd:'？？？ エンドレスで{n}連勝すると解放',unlockSashimi:'隠し武器「刺身包丁」が使えるようになった！',u_sashimi:'三枚おろし',e_sashimi:'名刀・柳刃',
+  w_sashimi:'刺身包丁',d_sashimi:'隠し武器。会心の一撃でダメージ2倍。命中ごとに会心率+7%、3回ごとに攻撃+1。進化すると「高級刺身包丁」：会心のダメージが3倍に',crit:'会心',critCall:'会心！',lockedEnd:'？？？ エンドレスで{n}連勝すると解放',unlockSashimi:'隠し武器「刺身包丁」が使えるようになった！',u_sashimi:'三枚おろし',e_sashimi:'高級刺身包丁',
   settings:'設定',setSub:'形式・ギミック・ステージ・進化は 1P vs CPU／1P vs 2P／観戦 で使われます',snd2:'音：BGM＋効果音',snd1:'音：効果音のみ',snd0:'音：なし',evoOn:'進化 ON',evoOff:'進化 OFF',
   u_sword:'旋風斬り',u_spear:'突進突き',u_dagger:'乱れ斬り',u_hammer:'地割れ',u_bow:'矢の雨',u_scythe:'魂吸い',u_chainsaw:'フルスロットル',u_katana:'大斬撃',
   e_sword:'大剣',e_spear:'竜槍',e_dagger:'双剣',e_hammer:'炎のハンマー',e_bow:'連射弓',e_scythe:'死神の鎌',e_chainsaw:'轟チェーンソー',
@@ -242,7 +242,7 @@ en:{tag:'Bouncing balls with weapons. Every hit makes your weapon stronger!',gau
   c_winw:'Win {n} times with {w}',c_winhp:'Win {n} times with half HP or more',c_just:'Land {n} just guards',c_ult:'Use special moves {n} times',c_ctr:'Land {n} counters',
   c_end:'Win {n} in a row in Endless',c_pbest:'Guess {n} in a row in Predict',c_gst:'Clear Gauntlet stage {n}',c_combo:'Land a {n}-hit combo',
   w_pizza:'Pizza Cutter',d_pizza:'Hidden weapon. Cuts with a round blade that grows each hit. Every 8th hit: PIZZA! big damage + heal',wheel:'Blade',pizzaCall:'PIZZA!',lockedPred:'??? Guess {n} in a row in Predict to unlock',unlockPizza:'Hidden weapon unlocked: Pizza Cutter!',u_pizza:'Eight Slices',e_pizza:'Pro Pizza Cutter',
-  w_sashimi:'Sashimi Knife',d_sashimi:'Hidden weapon. Critical hits deal double damage. Each hit: crit chance +7%, ATK +1 every 3 hits',crit:'Crit',critCall:'CRITICAL!',lockedEnd:'??? Win {n} in a row in Endless to unlock',unlockSashimi:'Hidden weapon unlocked: Sashimi Knife!',u_sashimi:'Fillet Flurry',e_sashimi:'Master Yanagiba',
+  w_sashimi:'Sashimi Knife',d_sashimi:'Hidden weapon. Critical hits deal double damage. Each hit: crit chance +7%, ATK +1 every 3 hits. Evolves into Premium Sashimi Knife: critical hits deal triple damage',crit:'Crit',critCall:'CRITICAL!',lockedEnd:'??? Win {n} in a row in Endless to unlock',unlockSashimi:'Hidden weapon unlocked: Sashimi Knife!',u_sashimi:'Fillet Flurry',e_sashimi:'Premium Sashimi Knife',
   settings:'Settings',setSub:'Format, hazards, arena and evolution apply to 1P vs CPU / 1P vs 2P / Watch',snd2:'Sound: Music + SFX',snd1:'Sound: SFX only',snd0:'Sound: Off',evoOn:'Evolution ON',evoOff:'Evolution OFF',
   u_sword:'Whirlwind',u_spear:'Charge Thrust',u_dagger:'Flurry',u_hammer:'Quake',u_bow:'Arrow Storm',u_scythe:'Soul Pull',u_chainsaw:'Full Throttle',u_katana:'Grand Slash',
   e_sword:'Greatsword',e_spear:'Dragon Spear',e_dagger:'Twin Daggers',e_hammer:'Flame Hammer',e_bow:'Rapid Bow',e_scythe:'Reaper Scythe',e_chainsaw:'Roaring Saw',
@@ -329,7 +329,7 @@ const ULT={sword:{t:3,spin:3,d:2},spear:{t:1.8,len:70,d:3,dash:1100},dagger:{t:2
   greatham:{t:.3,shock:1},javelin:{t:.3,rain:16},buzz:{t:2.2,spin:2,cd:.08},reaper:{t:2,cd:.12,spin:1.8,pull:380},oven:{t:2,cd:.12,spin:2,wx:1.6}};
 const ULT_DEAL=.03,ULT_TAKE=.025;
 // evolution after EVO_HITS hits (free modes + Endless only); the katana is already the strongest and does not evolve
-const EVO_HITS=8,EVO={sword:{len:14,dmg:2},spear:{len:16,wid:4,dmg:1},dagger:{twin:1},hammer:{kb:120},bow:{fire:.52},scythe:{ls:3,rp:1/50,rd:50},chainsaw:{len:14,dmg:2},sashimi:{len:12,crit:.15},pizza:{wh:6,dmg:1}};
+const EVO_HITS=8,EVO={sword:{len:14,dmg:2},spear:{len:16,wid:4,dmg:1},dagger:{twin:1},hammer:{kb:120},bow:{fire:.52},scythe:{ls:3,rp:1/50,rd:50},chainsaw:{len:14,dmg:2},sashimi:{len:12,crit:.15,cm:3},pizza:{wh:6,dmg:1}};
 const EVO_COL={hammer:'#ff7a1a',scythe:'#b388ff'};
 const SASHIMI_WINS=5,PIZZA_WINS=5,HID=['sashimi','pizza'];
 const UNLOCK={hammer:2,bow:4,scythe:6,chainsaw:7,katana:8};
@@ -542,7 +542,7 @@ function damage(att,def,amt,x,y,dashHit){
   const mds=modsOf(att),has=m=>mds.includes(m);if(has('burn')&&Math.random()<MODS.burn.p){amt+=MODS.burn.d;say(att,tr('burnCall'),'#ff7a1a');burst(x,y,'#ff7a1a',16,300);}
   if(att&&att.k==='oven'&&Math.random()<WEAP.oven.bp){amt+=WEAP.oven.bd;say(att,tr('bakeCall'),'#ff7a1a');burst(x,y,'#ff9a3c',16,300);}
   if(att&&isWheel(att.k)&&(att.pcs+1)%WEAP[att.k].pc===0){const Wp=WEAP[att.k];amt+=Wp.pcD;const h=Math.min(Wp.pcH,att.mhp-att.hp);att.hp+=h;say(att,tr('pizzaCall'),'#ffb347');burst(x,y,'#ffcc4d',24,360);if(h>0)texts.push({x:att.x,y:att.y-40,t:'+'+h,life:.8,col:'#9dff9d'});}
-  const crit=!!(att&&isCrit(att.k)&&Math.random()<(att.ultT>0?1:att.crit));if(crit){amt*=2;say(att,tr('critCall'),'#ff5a7a');burst(x,y,'#ffffff',18,340);}
+  const crit=!!(att&&isCrit(att.k)&&Math.random()<(att.ultT>0?1:att.crit));if(crit){amt*=att.evo&&EVO[att.k]&&EVO[att.k].cm||2;say(att,tr('critCall'),'#ff5a7a');burst(x,y,'#ffffff',18,340);}
   def.hp-=amt;def.flash=.15;gain(att,def,amt);
   if(has('slow'))def.slowT=MODS.slow.t;if(has('poison')&&def.psT<=0){def.psT=MODS.poison.t;def.psC=0;}if(has('vamp')&&att.hp<att.mhp&&Math.random()<MODS.vamp.p){att.hp=Math.min(att.mhp,att.hp+MODS.vamp.h);texts.push({x:att.x,y:att.y-40,t:'+'+MODS.vamp.h,life:.7,col:'#ff6b8a'});}
   if(has('freeze')&&Math.random()<MODS.freeze.p){def.grind=Math.max(def.grind,MODS.freeze.t);def.frzT=MODS.freeze.t;say(att,tr('frzCall'),'#bfefff');burst(def.x,def.y,'#bfefff',16,260);}if(human(def.i))vib(Math.min(60,18+amt*4));else if(att&&human(att.i))vib(12);
