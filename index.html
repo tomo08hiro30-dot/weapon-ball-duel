@@ -35,7 +35,9 @@ body{background:radial-gradient(circle at 50% 0,#2d2670 0,var(--bg) 70%);color:v
 .stat{font-size:12px;color:var(--mute);min-height:17px}
 .pips{color:var(--sun);letter-spacing:.1em}
 .pickbox h3{margin:0 0 6px;font:400 14px "Dela Gothic One",sans-serif}
-.grid{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:6px;position:relative;overflow-y:auto;overscroll-behavior:contain;touch-action:pan-y;scrollbar-width:thin;scrollbar-color:#5a4fa8 transparent}
+.grid.more{-webkit-mask-image:linear-gradient(#000 80%,transparent);mask-image:linear-gradient(#000 80%,transparent)}
+.side .pickbox{min-height:0;display:flex;flex-direction:column}.side .grid{min-height:0;flex:0 1 auto}
 .w{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;padding:4px 2px;min-height:54px;border-radius:10px;font-size:12px;position:relative}
 .w svg{width:28px;height:28px;flex:none}
 .w.sel{border-color:var(--sun);background:#2f2870}
@@ -91,7 +93,7 @@ button.ad{background:#1f7a3a;border-color:#3fbf6a;color:#fff}
   .side{display:contents}
   #side0 .hpbox{grid-area:h0}#side1 .hpbox{grid-area:h1}#side0 .pickbox{grid-area:p0}#side1 .pickbox{grid-area:p1}
   .ring{grid-area:ring}
-  .grid{grid-template-columns:repeat(4,1fr);gap:4px}
+  .grid{grid-template-columns:repeat(4,1fr);gap:4px;max-height:max(100px,calc(100dvh - var(--S) - 175px))}
   .w{min-height:46px;font-size:11px}.w svg{width:22px;height:22px}
   .pickbox h3{display:none}.desc{min-height:30px;font-size:11px;margin-top:4px}
   .nm{font-size:13px}
@@ -451,7 +453,12 @@ function renderPick(){
     $('g'+s).innerHTML=KEYS.filter(k=>!FUS[k]||(s===0&&unlocked(k))).map(k=>{const lk=!can(s,k);
       const hid=lk&&HID.includes(k);return `<button class="w${pick[s]===k?' sel':''}${lk?' lock':''}" data-s="${s}" data-k="${k}">${hid?'<svg viewBox="0 0 40 40" aria-hidden="true"><text x="20" y="29" text-anchor="middle" font-size="24" fill="#a9a3d6">?</text></svg>':icon(k)}<b>${hid?'？？？':WEAP[k].name}</b></button>`;}).join('');
     $('d'+s).innerHTML=WEAP[pick[s]].desc+muHtml(pick[s]);});
+  for(const g of document.querySelectorAll('.grid')){const sel=g.querySelector('.sel,.cur');
+    if(sel&&g.scrollHeight>g.clientHeight){const t=sel.offsetTop,b=t+sel.offsetHeight;if(t<g.scrollTop)g.scrollTop=t-4;else if(b>g.scrollTop+g.clientHeight)g.scrollTop=b-g.clientHeight+4;}gridFade(g);}
 }
+function gridFade(g){g.classList.toggle('more',g.scrollTop+g.clientHeight<g.scrollHeight-4);}
+document.querySelectorAll('.grid').forEach(g=>g.addEventListener('scroll',()=>gridFade(g),{passive:true}));
+addEventListener('resize',()=>document.querySelectorAll('.grid').forEach(gridFade));
 document.querySelectorAll('.grid').forEach(g=>g.addEventListener('click',e=>{const b=e.target.closest('.w');if(!b||!b.dataset.k)return;
   const s=+b.dataset.s,k=b.dataset.k;
   if(state==='fight'||state==='pause'||state==='menu'||lockPick(s))return;
@@ -1204,7 +1211,7 @@ addEventListener('keydown',e=>{const k=e.code||e.key;
 addEventListener('keyup',e=>{const k=e.code||e.key;if(/^Shift/.test(k)){shiftUp(k);return;}
   keys[k]=false;if(ARW.includes(k))arrowUp();else shiftFix(e);});
 addEventListener('blur',()=>{keys={};shGhost.ShiftLeft=shGhost.ShiftRight=false;});
-addEventListener('wheel',e=>e.preventDefault(),{passive:false});
+addEventListener('wheel',e=>{if(!(e.target.closest&&e.target.closest('.grid')))e.preventDefault();},{passive:false});
 document.addEventListener('contextmenu',e=>e.preventDefault());
 const pos=e=>{const r=cv.getBoundingClientRect();return{x:(e.clientX-r.left)/r.width*W,y:(e.clientY-r.top)/r.height*W};};
 // touch: floating joystick (where the finger lands is the stick center); mouse keeps the old drag/tap/hold controls
