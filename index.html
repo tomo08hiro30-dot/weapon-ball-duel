@@ -201,7 +201,7 @@ ja:{tag:'武器を持ったボールが戦う。当てるたびに武器が成�
   c_winw:'{w}で{n}回勝つ',c_winhp:'HPを半分以上残して{n}回勝つ',c_just:'ジャストガードを{n}回決める',c_ult:'必殺技を{n}回使う',c_ctr:'カウンターを{n}回決める',
   c_end:'エンドレスで{n}連勝する',c_pbest:'勝敗予想で{n}連続的中する',c_gst:'勝ち抜き戦でステージ{n}をクリアする',c_combo:'{n}コンボを決める',
   w_pizza:'ピザカッター',d_pizza:'隠し武器。先の丸い刃で切る。命中ごとに刃が大きくなり、8回目で「ピザ完成！」大ダメージ＋回復',wheel:'刃',pizzaCall:'ピザ完成！',lockedPred:'？？？ 勝敗予想で{n}連続的中すると解放',unlockPizza:'隠し武器「ピザカッター」が使えるようになった！',u_pizza:'八等分カット',e_pizza:'業務用ピザカッター',
-  w_sashimi:'刺身包丁',d_sashimi:'隠し武器。会心の一撃でダメージ2倍。命中ごとに会心率+7%、3回ごとに攻撃+1。進化すると「高級刺身包丁」：会心のダメージが3倍に',crit:'会心',critCall:'会心！',lockedEnd:'？？？ エンドレスで{n}連勝すると解放',unlockSashimi:'隠し武器「刺身包丁」が使えるようになった！',u_sashimi:'三枚おろし',e_sashimi:'高級刺身包丁',
+  w_sashimi:'刺身包丁',d_sashimi:'隠し武器。会心の一撃でダメージ2倍。命中ごとに会心率+7%（上限なし）、3回ごとに攻撃+1。進化すると「高級刺身包丁」：会心のダメージが3倍に',crit:'会心',critCall:'会心！',lockedEnd:'？？？ エンドレスで{n}連勝すると解放',unlockSashimi:'隠し武器「刺身包丁」が使えるようになった！',u_sashimi:'三枚おろし',e_sashimi:'高級刺身包丁',
   settings:'設定',setSub:'形式・ギミック・ステージ・進化は 1P vs CPU／1P vs 2P／観戦 で使われます',snd2:'音：BGM＋効果音',snd1:'音：効果音のみ',snd0:'音：なし',evoOn:'進化 ON',evoOff:'進化 OFF',
   u_sword:'旋風斬り',u_spear:'突進突き',u_dagger:'乱れ斬り',u_hammer:'地割れ',u_bow:'矢の雨',u_scythe:'魂吸い',u_chainsaw:'フルスロットル',u_katana:'大斬撃',
   e_sword:'大剣',e_spear:'竜槍',e_dagger:'双剣',e_hammer:'炎のハンマー',e_bow:'連射弓',e_scythe:'死神の鎌',e_chainsaw:'轟チェーンソー',
@@ -244,7 +244,7 @@ en:{tag:'Bouncing balls with weapons. Every hit makes your weapon stronger!',gau
   c_winw:'Win {n} times with {w}',c_winhp:'Win {n} times with half HP or more',c_just:'Land {n} just guards',c_ult:'Use special moves {n} times',c_ctr:'Land {n} counters',
   c_end:'Win {n} in a row in Endless',c_pbest:'Guess {n} in a row in Predict',c_gst:'Clear Gauntlet stage {n}',c_combo:'Land a {n}-hit combo',
   w_pizza:'Pizza Cutter',d_pizza:'Hidden weapon. Cuts with a round blade that grows each hit. Every 8th hit: PIZZA! big damage + heal',wheel:'Blade',pizzaCall:'PIZZA!',lockedPred:'??? Guess {n} in a row in Predict to unlock',unlockPizza:'Hidden weapon unlocked: Pizza Cutter!',u_pizza:'Eight Slices',e_pizza:'Pro Pizza Cutter',
-  w_sashimi:'Sashimi Knife',d_sashimi:'Hidden weapon. Critical hits deal double damage. Each hit: crit chance +7%, ATK +1 every 3 hits. Evolves into Premium Sashimi Knife: critical hits deal triple damage',crit:'Crit',critCall:'CRITICAL!',lockedEnd:'??? Win {n} in a row in Endless to unlock',unlockSashimi:'Hidden weapon unlocked: Sashimi Knife!',u_sashimi:'Fillet Flurry',e_sashimi:'Premium Sashimi Knife',
+  w_sashimi:'Sashimi Knife',d_sashimi:'Hidden weapon. Critical hits deal double damage. Each hit: crit chance +7% (no cap), ATK +1 every 3 hits. Evolves into Premium Sashimi Knife: critical hits deal triple damage',crit:'Crit',critCall:'CRITICAL!',lockedEnd:'??? Win {n} in a row in Endless to unlock',unlockSashimi:'Hidden weapon unlocked: Sashimi Knife!',u_sashimi:'Fillet Flurry',e_sashimi:'Premium Sashimi Knife',
   settings:'Settings',setSub:'Format, hazards, arena and evolution apply to 1P vs CPU / 1P vs 2P / Watch',snd2:'Sound: Music + SFX',snd1:'Sound: SFX only',snd0:'Sound: Off',evoOn:'Evolution ON',evoOff:'Evolution OFF',
   u_sword:'Whirlwind',u_spear:'Charge Thrust',u_dagger:'Flurry',u_hammer:'Quake',u_bow:'Arrow Storm',u_scythe:'Soul Pull',u_chainsaw:'Full Throttle',u_katana:'Grand Slash',
   e_sword:'Greatsword',e_spear:'Dragon Spear',e_dagger:'Twin Daggers',e_hammer:'Flame Hammer',e_bow:'Rapid Bow',e_scythe:'Reaper Scythe',e_chainsaw:'Roaring Saw',
@@ -281,7 +281,7 @@ const WEAP={
   chainsaw:{len:62,dmg:2,spin:2,kb:40,cd:.35,gn:4,gw:.15,grip:.15,drag:.7,bl:.66,bt:.12},
   katana:{len:75,dmg:2,spin:3.5,kb:220,ct:8,hc:.18,sl:1,fast:1.25,mx:7,fan:.26},
   // hidden weapon (Endless 5 wins): critical hits deal double damage; crit chance grows each hit
-  sashimi:{len:80,dmg:3,spin:3.8,kb:180,cr0:.25,crG:.07,crMax:.7},
+  sashimi:{len:80,dmg:3,spin:3.8,kb:180,cr0:.25,crG:.07,crMax:1},
   // hidden weapon (prediction 5 streak): round blade at the tip; it grows each hit, every 8th hit completes a pizza (bonus damage + heal)
   pizza:{len:38,dmg:3,spin:3.5,kb:170,wh:16,whG:1.8,whMax:32,pc:8,pcD:5,pcH:6},
   // fused weapons (made in the Fusion screen; your ball only, 1-player modes)
@@ -308,7 +308,8 @@ for(const k in WEAP)Object.defineProperties(WEAP[k],{name:{get:()=>tr('w_'+k)},d
 const KEYS=Object.keys(WEAP);
 // clear matchups only (about 55%+ / 45%-), shown as hints
 // matchups from the all-pairs bench (CPU vs CPU, no evolution): good = wins 56%+, bad = wins 45% or less. Hidden weapons are not listed for normal weapons.
-const MATCH={sword:{g:[],b:['scythe']},spear:{g:['bow'],b:['chainsaw']},dagger:{g:['scythe'],b:[]},hammer:{g:[],b:[]},bow:{g:[],b:['spear']},scythe:{g:['sword','chainsaw'],b:['dagger']},chainsaw:{g:['spear','pizza'],b:['scythe']},sashimi:{g:['spear','hammer','chainsaw'],b:[]},pizza:{g:['scythe','dagger'],b:['chainsaw']},
+// measured matchups (field on, evolution on): g = wins 60%+, b = wins 40% or less
+const MATCH={sword:{g:['chainsaw'],b:['scythe']},spear:{g:['dagger','bow'],b:['scythe','chainsaw','sashimi']},dagger:{g:['scythe'],b:['spear']},hammer:{g:[],b:['chainsaw']},bow:{g:[],b:['spear']},scythe:{g:['sword','spear','chainsaw'],b:['dagger','sashimi','pizza']},chainsaw:{g:['spear','hammer','pizza'],b:['sword','scythe','sashimi']},sashimi:{g:['spear','scythe','chainsaw'],b:[]},pizza:{g:['scythe'],b:['chainsaw']},
   greatham:{g:[],b:[]},javelin:{g:[],b:[]},buzz:{g:[],b:[]},reaper:{g:[],b:[]},kusari:{g:[],b:[]},cannon:{g:[],b:[]},icesword:{g:[],b:[]},maghammer:{g:[],b:[]},pdagger:{g:[],b:[]},oven:{g:[],b:[]}};
 const names=ks=>ks.length?ks.map(k=>WEAP[k].name).join(tr('sep')):tr('none');
 function muHtml(k){const m=MATCH[k];if(FUS[k])return '';if(!m)return '<span class="mu"><b class="g">'+tr('muAll')+'</b></span>';
@@ -324,7 +325,7 @@ const CPU_BOW={keep:250,back:420,side:160,center:.6,flee:130,rev:.6};
 // RPS: chainsaw clash cuts grown reach, spear blocks arrows more widely
 const RPS={cut:20,block:10,wcut:10};
 // matchup edges: attacker deals this much extra damage to that weapon (scythe hooks around a sword, chainsaw saws through a spear shaft)
-const EDGE={scythe:{sword:.4},chainsaw:{spear:.4,pizza:.7}};
+const EDGE={scythe:{sword:.4},chainsaw:{spear:.4,pizza:.7,hammer:.7,greatham:1,maghammer:1.7},spear:{dagger:.5}};
 const RCD=.6,CTR=2,MAXCONT=5; // spin-reverse cooldown, counter window (s)
 // Gauntlet power-up cards: pick 1 of 3 after each stage clear; they last for the whole run
 const PERKS={atk:{max:3,f:(b,n)=>{b.dmg+=n;}},hp:{max:3,f:(b,n)=>{b.mhp+=10*n;b.hp+=10*n;}},
@@ -550,7 +551,7 @@ function ult(b){if(state!=='fight'||!b||b.hp<=0||b.ult<1||noKit(b))return;const 
   if(u.big)slashes.push({x:b.x+Math.cos(a)*(b.r+12),y:b.y+Math.sin(a)*(b.r+12),vx:Math.cos(a)*430,vy:Math.sin(a)*430,a,o:b.i,life:1.6,big:u.big});
   hud();}
 const evoOn=()=>opt.evo!==false; // every mode (CPU balls evolve too, so difficulty stays about the same)
-function evolve(b){const e=EVO[b.k];if(!e||noKit(b))return;b.evo=1;if(e.len)b.len+=e.len;if(e.dmg)b.dmg+=e.dmg;if(e.wid)b.wid+=e.wid;if(e.kb)b.kb+=e.kb;if(e.ls)b.lifesteal+=e.ls;if(e.wh)b.wheel+=e.wh;if(e.crit)b.crit=Math.min(.75,b.crit+e.crit);
+function evolve(b){const e=EVO[b.k];if(!e||noKit(b))return;b.evo=1;if(e.len)b.len+=e.len;if(e.dmg)b.dmg+=e.dmg;if(e.wid)b.wid+=e.wid;if(e.kb)b.kb+=e.kb;if(e.ls)b.lifesteal+=e.ls;if(e.wh)b.wheel+=e.wh;if(e.crit)b.crit=Math.min(b.k==='sashimi'?1:.75,b.crit+e.crit);
   say(b,'EVOLVE!','#ffd23f');burst(b.x,b.y,EVO_COL[b.k]||'#ffd23f',40,380);hitstop=Math.max(hitstop,.15);shake=Math.max(shake,8);sfx.evo();hud();}
 function gain(att,def,amt){if(noKit(att))att=null;if(noKit(def))def=null;if(att)att.ult=Math.min(1,att.ult+amt*ULT_DEAL);if(def)def.ult=Math.min(1,def.ult+amt*ULT_TAKE);}
 function burst(x,y,col,n,sp){for(let j=0;j<n;j++){const a=Math.random()*6.28,v=(Math.random()*.7+.3)*sp;parts.push({x,y,vx:Math.cos(a)*v,vy:Math.sin(a)*v,life:.5+Math.random()*.3,col});}}
