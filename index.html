@@ -46,6 +46,17 @@ body{background:radial-gradient(circle at 50% 0,#2d2670 0,var(--bg) 70%);color:v
 .w.cur{border-color:var(--hot);background:#4a1f4f}.w.done{opacity:.45}
 .desc{font-size:12px;color:var(--mute);margin:6px 0 0;min-height:34px}
 .mu{display:block;margin-top:3px}
+.btns.tps{display:grid;grid-template-columns:repeat(2,1fr);gap:6px;width:min(420px,96%);margin:0 auto}.btns.tps button{width:auto;margin:0}.btns.tps button:not(.tp){grid-column:1/-1}
+.btns button.tp{min-height:40px;padding:4px 10px;display:inline-flex;gap:4px;align-items:center;font-size:12px}.btns button.tp svg{width:22px;height:22px}
+.brk{display:grid;gap:4px;width:min(520px,98%);margin:8px auto 0;font-size:11px}
+.brk .col{display:flex;flex-direction:column;justify-content:space-around;gap:3px;min-height:220px}
+.brk h4{margin:0 0 2px;font-size:10px;color:var(--mute);text-align:center;font-weight:700}
+.brk span{display:block;padding:3px 4px;border-radius:6px;background:#ffffff10;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;text-align:center}
+.brk .bw{background:#ffd23f30;color:var(--sun);font-weight:800}.brk .bl{opacity:.38;text-decoration:line-through}.brk .bc{outline:2px solid #9be7ff}.brk .bp::before{content:'⭐'}
+.rst{width:min(360px,96%);margin:8px auto 0;border-collapse:collapse;font-size:12px}.rst td,.rst th{padding:2px 6px;border-bottom:1px solid #ffffff14;text-align:center}.rst td:first-child{text-align:left;color:var(--mute)}.rst th.p0{color:#ff8a8a}.rst th.p1{color:#7fdcff}.rst b{color:var(--sun)}
+.mxw{overflow-x:auto;margin-top:4px}.stt table.mx{width:auto;margin:0 auto;border-collapse:collapse}.stt .mx th,.stt .mx td{padding:2px 3px;text-align:center;font-size:10px;min-width:30px;border:1px solid #ffffff10}
+.mx svg{width:18px;height:18px;vertical-align:middle}.mx td small{display:block;font-size:8px;color:var(--mute)}.mx td.g{background:#3fbf6a66}.mx td.b{background:#ff5a5f66}.mx td.lo{opacity:.55}.mx td.na{color:#ffffff30}
+.stt h4{margin:14px 0 2px;font-size:13px;color:var(--ink)}.stt .mxs{margin:0 0 4px;font-size:10px;color:var(--mute)}
 .btns button.card{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;padding:6px 12px;min-height:58px;border-color:var(--sun)}
 .card small{font-weight:500;font-size:12px;color:var(--mute)}.card i{font-style:normal;color:var(--sun);font-size:11px}.mu .g{color:#9dff9d;font-weight:800}.mu .b{color:#ff9d9d;font-weight:800}
 .ring{position:relative;width:var(--S);height:var(--S);border-radius:16px;padding:6px;background:linear-gradient(145deg,var(--hot),#c2185b 50%,var(--sun));box-shadow:0 14px 40px #0008;justify-self:center}
@@ -227,7 +238,7 @@ ja:{tag:'武器を持ったボールが戦う。当てるたびに武器が成�
   mvAuto:'移動：おまかせ',mvMan:'移動：手動',
   endless:'エンドレス',daily:'今日のチャレンジ',predict:'勝敗予想',endSubM:'強くなる敵と連戦',predSubM:'当ててコインを稼ごう',dailyRw:'報酬 {c} コイン',dailyDone:'今日はクリア済み',endBest:'最高 {n}連勝',
   arOpt:'ステージ：{a}',ar_normal:'ノーマル',ar_ice:'アイスリンク',ar_spikes:'動くトゲ',ar_shrink:'縮むリング',ar_random:'ランダム',shop:'ショップ',achB:'実績・称号',
-  pickWho:'どっちが勝つ？',lbD:'ダッシュ',lbR:'反転',lbG:'ガード',lbU:'必殺',lbJ:'ここでも移動できる',evoPickT:'進化を選ぼう',evoPickSub:'{w} が進化できる！',evoFoe:'相手は「{e}」に進化済み',eb_twin:'双刃',ebd_twin:'反対側にもう1本の刃が生える（ボウは後ろにも矢を撃つ）',eb_vamp:'吸命',ebd_vamp:'当てるたびにHP+2（手数の多い武器は+1）。進化した瞬間にHP+12回復',eb_power:'剛力',ebd_power:'攻撃力+3、ふき飛ばしアップ',ebBase:'いつもの進化',evd_sword:'リーチ+14、攻撃+2',evd_spear:'リーチ+16、太さアップ、攻撃+1',evd_dagger:'反対側にもう1本の刃',evd_hammer:'ふき飛ばしが大きくアップ',evd_bow:'連射が速くなる',evd_scythe:'吸収+3、50分の1で50ダメージ',evd_chainsaw:'リーチ+14、攻撃+2',evd_sashimi:'会心率+15%、会心ダメージ3倍',evd_pizza:'丸い刃+6、攻撃+1',endClassic:'クラシック',endClassicD:'今までどおり。強化なしで連戦',endBuff:'バフ継承',endBuffD:'勝つたびに強化を1つ選び、攻撃力・進化・会心率なども次の戦いへ引き継ぐ',endSelSub:'遊び方を選ぼう',endTB:'バフ継承 {n}戦目',endOverB:'バフ継承エンドレス終了',predClassic:'クラシック',predClassicD:'何回でも。連続的中でコインが増える',predHi:'ハイリスク',predHiD:'1日{n}回まで。賭けたコインが当たれば2倍、はずれたら0',predSelSub:'遊び方を選ぼう',hiLeft:'今日あと{n}回',hiNone:'今日のハイリスクは終わり。また明日！',stakeT:'いくら賭ける？',stakeSub:'今日あと{n}回 ・ 所持 {c} コイン',stakeB:'{c} 賭ける',stakePoor:'コインが足りないよ（最低 {c} コイン）',pickSubHi:'{s} コイン賭け ・ 当たれば {c} コインもらえる',hiWin:'{c} コインゲット！',hiLose:'{c} コインを失った…',pickSub:'連続的中 {s} ・ 当たれば +{c} コイン',betTag:'（予想）',hitT:'的中！',missT:'はずれ…',streak:'連続的中 {n}',nextMatch:'次の試合',coinGet:'+{n} コイン',
+  pickWho:'どっちが勝つ？',tourB:'トーナメント',tourD:'8つの武器で優勝を予想（的中で{c}コイン）',tourT:'トーナメント',tourPick:'優勝すると思う武器を選んでね（当たれば{c}コイン）',tR8:'1回戦',tBye:'不戦勝',tR4:'準決勝',tR2:'決勝',tChamp:'優勝',tMatch:'{r} 第{n}試合',tYour:'あなたの予想：{w}',tWatch:'観戦する',tWinT:'{w} の勝ち！',tNext:'次の試合',tChampT:'優勝は {w}！',tHit:'予想的中！ {c}コイン',tMiss:'あなたの予想は {w} でした…',tAgain:'もう一度',tOut:'あなたの予想 {w} は敗退…',rsHits:'ヒット',rsCombo:'最大コンボ',rsDmg:'与えたダメージ',rsJust:'ジャストガード',muT:'あなたの対戦の相性',muSub:'行＝あなたの武器、列＝相手。数字は勝率（下は試合数）。緑＝得意（60%以上）、赤＝苦手（40%以下）',cmT:'観戦した試合の相性（CPU同士）',cmSub:'勝敗予想・トーナメント・観戦の結果。行の武器から見た勝率',muNone:'まだデータがありません',lbD:'ダッシュ',lbR:'反転',lbG:'ガード',lbU:'必殺',lbJ:'ここでも移動できる',evoPickT:'進化を選ぼう',evoPickSub:'{w} が進化できる！',evoFoe:'相手は「{e}」に進化済み',eb_twin:'双刃',ebd_twin:'反対側にもう1本の刃が生える（ボウは後ろにも矢を撃つ）',eb_vamp:'吸命',ebd_vamp:'当てるたびにHP+2（手数の多い武器は+1）。進化した瞬間にHP+12回復',eb_power:'剛力',ebd_power:'攻撃力+3、ふき飛ばしアップ',ebBase:'いつもの進化',evd_sword:'リーチ+14、攻撃+2',evd_spear:'リーチ+16、太さアップ、攻撃+1',evd_dagger:'反対側にもう1本の刃',evd_hammer:'ふき飛ばしが大きくアップ',evd_bow:'連射が速くなる',evd_scythe:'吸収+3、50分の1で50ダメージ',evd_chainsaw:'リーチ+14、攻撃+2',evd_sashimi:'会心率+15%、会心ダメージ3倍',evd_pizza:'丸い刃+6、攻撃+1',endClassic:'クラシック',endClassicD:'今までどおり。強化なしで連戦',endBuff:'バフ継承',endBuffD:'勝つたびに強化を1つ選び、攻撃力・進化・会心率なども次の戦いへ引き継ぐ',endSelSub:'遊び方を選ぼう',endTB:'バフ継承 {n}戦目',endOverB:'バフ継承エンドレス終了',predClassic:'クラシック',predClassicD:'何回でも。連続的中でコインが増える',predHi:'ハイリスク',predHiD:'1日{n}回まで。賭けたコインが当たれば2倍、はずれたら0',predSelSub:'遊び方を選ぼう',hiLeft:'今日あと{n}回',hiNone:'今日のハイリスクは終わり。また明日！',stakeT:'いくら賭ける？',stakeSub:'今日あと{n}回 ・ 所持 {c} コイン',stakeB:'{c} 賭ける',stakePoor:'コインが足りないよ（最低 {c} コイン）',pickSubHi:'{s} コイン賭け ・ 当たれば {c} コインもらえる',hiWin:'{c} コインゲット！',hiLose:'{c} コインを失った…',pickSub:'連続的中 {s} ・ 当たれば +{c} コイン',betTag:'（予想）',hitT:'的中！',missT:'はずれ…',streak:'連続的中 {n}',nextMatch:'次の試合',coinGet:'+{n} コイン',
   endT:'エンドレス {n}戦目',endBoss:'{n}戦目 ボス戦！',hintE:'左で武器を選んでスタート（2戦目からは変更できません）',hpNow:'あなたのHP {hp}',carryNow:'引き継ぎ：攻撃{a}{e}',carryEvo:'・進化済み',carryEvoN:'・進化まであと{n}ヒット',endWin:'{n}連勝！',hpNext:'HPを少し回復して次へ（HP {hp}）',nextFight:'次の戦いへ',endOver:'エンドレス終了',endRes:'{n}連勝（最高 {b}連勝）',retry0:'最初から',
   dailyT:'今日のチャレンジ {i}/{m}',dailyW:'今日の武器：{w}',dailyClear:'チャレンジ達成！',dailyFail:'チャレンジ失敗',dailyAt:'{i}戦目で敗北',dailyAgain:'1戦目から',
   shopT:'ショップ',shopSub:'所持 {c} コイン ・ 買ったアイテムはあなたのボールに付く',equip:'装備する',equipped:'装備中',notEnough:'コインが足りない',
@@ -270,7 +281,7 @@ en:{tag:'Bouncing balls with weapons. Every hit makes your weapon stronger!',gau
   mvAuto:'Move: Auto',mvMan:'Move: Manual',
   endless:'Endless',daily:'Daily Challenge',predict:'Predict',endSubM:'Fight tougher foes in a row',predSubM:'Guess right, earn coins',dailyRw:'Reward: {c} coins',dailyDone:'Cleared today',endBest:'Best: {n} wins',
   arOpt:'Arena: {a}',ar_normal:'Normal',ar_ice:'Ice Rink',ar_spikes:'Moving Spikes',ar_shrink:'Shrinking Ring',ar_random:'Random',shop:'Shop',achB:'Achievements',
-  pickWho:'Who will win?',lbD:'Dash',lbR:'Spin',lbG:'Guard',lbU:'Special',lbJ:'Move here too',evoPickT:'Choose an evolution',evoPickSub:'{w} can evolve!',evoFoe:'Foe evolved into {e}',eb_twin:'Twin',ebd_twin:'Grows a second blade on the far side (Bow also fires backward)',eb_vamp:'Lifedrain',ebd_vamp:'Each hit heals 2 HP (1 for fast hitters). Heals 12 HP on evolving',eb_power:'Brute',ebd_power:'ATK +3, stronger knockback',ebBase:'Classic evolution',evd_sword:'Reach +14, ATK +2',evd_spear:'Reach +16, thicker, ATK +1',evd_dagger:'A second blade on the far side',evd_hammer:'Much stronger knockback',evd_bow:'Fires faster',evd_scythe:'Drain +3, 1 in 50 hits deal 50',evd_chainsaw:'Reach +14, ATK +2',evd_sashimi:'Crit +15%, crits deal x3',evd_pizza:'Wheel +6, ATK +1',endClassic:'Classic',endClassicD:'As before. Back-to-back fights, no power-ups',endBuff:'Power-up Run',endBuffD:'Pick a power-up after every win; ATK, evolution, crit and more carry over',endSelSub:'Choose a style',endTB:'Power-up Run: fight {n}',endOverB:'Power-up Run over',predClassic:'Classic',predClassicD:'Unlimited. Streaks raise the reward',predHi:'High Stakes',predHiD:'{n} a day. Win: double your bet. Lose: it is gone',predSelSub:'Choose a style',hiLeft:'{n} left today',hiNone:'No High Stakes bets left today. Come back tomorrow!',stakeT:'How much to bet?',stakeSub:'{n} left today ・ You have {c} coins',stakeB:'Bet {c}',stakePoor:'Not enough coins (min {c})',pickSubHi:'Bet {s} coins ・ Win to get {c}',hiWin:'You got {c} coins!',hiLose:'You lost {c} coins...',pickSub:'Streak {s} ・ Correct: +{c} coins',betTag:' (your pick)',hitT:'Correct!',missT:'Wrong...',streak:'Streak {n}',nextMatch:'Next match',coinGet:'+{n} coins',
+  pickWho:'Who will win?',tourB:'Tournament',tourD:'Pick the champion of 8 weapons (win {c} coins)',tourT:'Tournament',tourPick:'Pick the weapon you think will win it all ({c} coins if right)',tR8:'Quarterfinal',tBye:'Bye',tR4:'Semifinal',tR2:'Final',tChamp:'Champion',tMatch:'{r} — Match {n}',tYour:'Your pick: {w}',tWatch:'Watch',tWinT:'{w} wins!',tNext:'Next match',tChampT:'{w} is the champion!',tHit:'You called it! {c} coins',tMiss:'Your pick was {w}…',tAgain:'Again',tOut:'Your pick {w} is out…',rsHits:'Hits',rsCombo:'Best combo',rsDmg:'Damage dealt',rsJust:'Just guards',muT:'Your matchups',muSub:'Rows = your weapon, columns = foe. Win rate (games below). Green = strong (60%+), red = weak (40% or less)',cmT:'Matchups you watched (CPU vs CPU)',cmSub:'From predictions, tournaments and watch mode. Win rate of the row weapon',muNone:'No data yet',lbD:'Dash',lbR:'Spin',lbG:'Guard',lbU:'Special',lbJ:'Move here too',evoPickT:'Choose an evolution',evoPickSub:'{w} can evolve!',evoFoe:'Foe evolved into {e}',eb_twin:'Twin',ebd_twin:'Grows a second blade on the far side (Bow also fires backward)',eb_vamp:'Lifedrain',ebd_vamp:'Each hit heals 2 HP (1 for fast hitters). Heals 12 HP on evolving',eb_power:'Brute',ebd_power:'ATK +3, stronger knockback',ebBase:'Classic evolution',evd_sword:'Reach +14, ATK +2',evd_spear:'Reach +16, thicker, ATK +1',evd_dagger:'A second blade on the far side',evd_hammer:'Much stronger knockback',evd_bow:'Fires faster',evd_scythe:'Drain +3, 1 in 50 hits deal 50',evd_chainsaw:'Reach +14, ATK +2',evd_sashimi:'Crit +15%, crits deal x3',evd_pizza:'Wheel +6, ATK +1',endClassic:'Classic',endClassicD:'As before. Back-to-back fights, no power-ups',endBuff:'Power-up Run',endBuffD:'Pick a power-up after every win; ATK, evolution, crit and more carry over',endSelSub:'Choose a style',endTB:'Power-up Run: fight {n}',endOverB:'Power-up Run over',predClassic:'Classic',predClassicD:'Unlimited. Streaks raise the reward',predHi:'High Stakes',predHiD:'{n} a day. Win: double your bet. Lose: it is gone',predSelSub:'Choose a style',hiLeft:'{n} left today',hiNone:'No High Stakes bets left today. Come back tomorrow!',stakeT:'How much to bet?',stakeSub:'{n} left today ・ You have {c} coins',stakeB:'Bet {c}',stakePoor:'Not enough coins (min {c})',pickSubHi:'Bet {s} coins ・ Win to get {c}',hiWin:'You got {c} coins!',hiLose:'You lost {c} coins...',pickSub:'Streak {s} ・ Correct: +{c} coins',betTag:' (your pick)',hitT:'Correct!',missT:'Wrong...',streak:'Streak {n}',nextMatch:'Next match',coinGet:'+{n} coins',
   endT:'Endless: fight {n}',endBoss:'Fight {n}: BOSS!',hintE:'Pick your weapon on the left (locked after the first fight)',hpNow:'Your HP {hp}',carryNow:'Carried: ATK {a}{e}',carryEvo:' ・ Evolved',carryEvoN:' ・ {n} hits to evolve',endWin:'{n} wins in a row!',hpNext:'Heal a little and go on (HP {hp})',nextFight:'Next fight',endOver:'Endless over',endRes:'{n} wins (best {b})',retry0:'Start over',
   dailyT:'Daily Challenge {i}/{m}',dailyW:'Weapon of the day: {w}',dailyClear:'Challenge complete!',dailyFail:'Challenge failed',dailyAt:'Defeated in fight {i}',dailyAgain:'Start from fight 1',
   shopT:'Shop',shopSub:'{c} coins ・ Items you buy are worn by your ball',equip:'Wear',equipped:'Wearing',notEnough:'Not enough coins',
@@ -447,7 +458,7 @@ function curStage(){return gaunt?STAGES[gaunt.stage]:run?(run.list?run.list[run.
 const lockPick=s=>!!bet||(!!run&&(s===1||run.type==='d'||run.n>0));
 let gaunt=null,opt=store.get('opt',{target:2,gim:true,arena:'normal'});
 let pick=['sword','spear'],mode=0,speed=1,state='menu',balls=[],arrows=[],slashes=[],parts=[],texts=[],hitstop=0,shake=0,keys={},ptrs={},actx=null,last=0;
-let target=2,wins=[0,0],gim=true,heal=null,healT=6,bumpFlash=0,muted=false,adOn=false,run=null,bet=null,arena='normal',arenaT=0,rvScale=1,ko=null,warnT=0,rec=[],rp=null,vrec=null,vblob=null,rt=0,rpOK=false,predStreak=0,btnG=[false,false],shocks=[],master=null,sfxG=null,bgmG=null,noiseBuf=null;
+let tour=null,target=2,wins=[0,0],gim=true,heal=null,healT=6,bumpFlash=0,muted=false,adOn=false,run=null,bet=null,arena='normal',arenaT=0,rvScale=1,ko=null,warnT=0,rec=[],rp=null,vrec=null,vblob=null,rt=0,rpOK=false,predStreak=0,btnG=[false,false],shocks=[],master=null,sfxG=null,bgmG=null,noiseBuf=null;
 
 function icon(k){
   const m={sword:'<path d="M8 32 30 10l2 2L10 34z" fill="#dfe6f5"/><path d="M6 30l6 6M9 27l8 8" stroke="#c8a24a" stroke-width="3"/>',
@@ -600,10 +611,10 @@ function damage(att,def,amt,x,y,dashHit){
   if(def.guard){
     if(def.gt<JUST*(def.justM||1)&&att){ // just guard
       def.gst=Math.min(GMAX,def.gst+.5);att.cd=.8;att.dir*=-1;att.vx-=Math.cos(a)*300;att.vy-=Math.sin(a)*300;
-      def.ctr=CTR;if(human(def.i)){stat('just');vib(25);}say(def,'JUST!','#9be7ff');burst(x,y,'#9be7ff',18,320);hitstop=.1;shake=6;snd(1800,.12,'triangle',.1);sfx.just();return;}
+      def.ctr=CTR;def.sJ=(def.sJ||0)+1;if(human(def.i)){stat('just');vib(25);}say(def,'JUST!','#9be7ff');burst(x,y,'#9be7ff',18,320);hitstop=.1;shake=6;snd(1800,.12,'triangle',.1);sfx.just();return;}
     if(dashHit){def.guard=false;def.gst=0;def.gbreak=1.2;say(def,'CRUSH!','#ffd23f');snd(160,.25,'sawtooth',.09);}
     else{amt=Math.max(1,Math.ceil(amt*.5));def.gst-=.4;if(att&&(att.k==='chainsaw'||att.k==='buzz')){def.saw=att.i;def.sawT=WEAP[att.k].bl;}def.vx+=Math.cos(a)*src.kb*.5;def.vy+=Math.sin(a)*src.kb*.5;
-    def.hp-=amt;gain(att,def,amt);texts.push({x,y,t:'-'+amt,life:.6,col:'#9be7ff'});burst(x,y,'#9be7ff',8,200);snd(900,.06,'square',.05);
+    def.hp-=amt;gain(att,def,amt);if(att)att.sDl=(att.sDl||0)+amt;texts.push({x,y,t:'-'+amt,life:.6,col:'#9be7ff'});burst(x,y,'#9be7ff',8,200);snd(900,.06,'square',.05);
     if(def.gst<=0)guardBreak(def);
     hud();if(def.hp<=0)end(1-def.i);return;}}
   if(att&&att.ctr>0){amt+=Math.max(2,Math.ceil(amt*.6))*(att.ctrM||1);att.ctr=0;if(human(att.i))stat('ctr');say(att,'COUNTER!','#ff9d5c');shake=10;}
@@ -619,14 +630,14 @@ function damage(att,def,amt,x,y,dashHit){
   if(att&&att.k==='oven'&&Math.random()<WEAP.oven.bp){amt+=WEAP.oven.bd;say(att,tr('bakeCall'),'#ff7a1a');burst(x,y,'#ff9a3c',16,300);}
   if(att&&isWheel(att.k)&&(att.pcs+1)%WEAP[att.k].pc===0){const Wp=WEAP[att.k];amt+=Wp.pcD;const h=Math.min(Wp.pcH,att.mhp-att.hp);att.hp+=h;say(att,tr('pizzaCall'),'#ffb347');burst(x,y,'#ffcc4d',24,360);if(h>0)texts.push({x:att.x,y:att.y-40,t:'+'+h,life:.8,col:'#9dff9d'});}
   const crit=!!(att&&isCrit(att.k)&&Math.random()<(att.ultT>0?1:att.crit));if(crit){amt*=att.evoB==='base'&&EVO[att.k]&&EVO[att.k].cm||2;say(att,tr('critCall'),'#ff5a7a');burst(x,y,'#ffffff',18,340);}
-  def.hp-=amt;def.flash=.15;gain(att,def,amt);
+  def.hp-=amt;def.flash=.15;gain(att,def,amt);if(att)att.sDl=(att.sDl||0)+amt;
   if(has('slow'))def.slowT=MODS.slow.t;if(has('poison')&&def.psT<=0){def.psT=MODS.poison.t;def.psC=0;}if(has('vamp')&&att.hp<att.mhp&&Math.random()<MODS.vamp.p){att.hp=Math.min(att.mhp,att.hp+MODS.vamp.h);texts.push({x:att.x,y:att.y-40,t:'+'+MODS.vamp.h,life:.7,col:'#ff6b8a'});}
   if(has('freeze')&&Math.random()<MODS.freeze.p){def.grind=Math.max(def.grind,MODS.freeze.t);def.frzT=MODS.freeze.t;say(att,tr('frzCall'),'#bfefff');burst(def.x,def.y,'#bfefff',16,260);}if(human(def.i))vib(Math.min(60,18+amt*4));else if(att&&human(att.i))vib(12);
   def.vx+=Math.cos(a)*src.kb;def.vy+=Math.sin(a)*src.kb;
   texts.push({x,y,t:'-'+amt,life:.8,col:'#fff'});burst(x,y,COLS[def.i],14,260);
   if(att&&(att.k==='chainsaw'||att.k==='buzz')){hitstop=Math.max(hitstop,.012);shake=Math.max(shake,3);snd((att.k==='buzz'?220:130)+att.dmg*25,.05,'sawtooth',.05);if(att.k==='buzz')burst(x,y,'#ffb347',8,320);}else{
   hitstop=Math.min(.12,.04+amt*.01);shake=Math.min(14,4+amt);snd(220+amt*20,.12,'square',.07);sfx.hit(Math.min(1,.35+amt*.06));}
-  if(att){att.hits++;att.combo=att.comboT>0?att.combo+1:1;att.comboT=1.6;def.combo=0;def.comboT=0;if(att.combo>=3)att.cpop=.25;if(human(att.i))statMax('combo',att.combo);
+  if(att){att.hits++;att.combo=att.comboT>0?att.combo+1:1;att.comboT=1.6;att.sMc=Math.max(att.sMc||0,att.combo);att.sH=(att.sH||0)+1;def.combo=0;def.comboT=0;if(att.combo>=3)att.cpop=.25;if(human(att.i))statMax('combo',att.combo);
     
     if(att.k==='icesword'){att.dmg+=1;if(Math.random()<WEAP.icesword.fp&&!def.guard){def.grind=Math.max(def.grind,WEAP.icesword.ft);def.frzT=WEAP.icesword.ft;say(att,tr('frzCall'),'#bfefff');burst(def.x,def.y,'#bfefff',16,260);}}
     if(att.k==='maghammer')att.dmg+=2;
@@ -660,10 +671,13 @@ function end(wi){
   state=done?'over':'round';$('pause').disabled=true;burst(balls[1-wi].x,balls[1-wi].y,COLS[1-wi],60,420);snd(110,.6,'sawtooth',.08);sfx.ko();hud();P.stop();
   // KO finisher: slow motion + zoom on the loser (see loop/draw)
   ko={t:0,i:1-wi,c:w.comboT>0&&w.combo>=3?w.combo:0};
-  if(done&&mode===1){const wp=prog.st.wp=prog.st.wp||{},e=wp[balls[0].k]=wp[balls[0].k]||[0,0];e[0]++;if(wi===0)e[1]++;stat('games');}
+  if(done&&mode===1){const wp=prog.st.wp=prog.st.wp||{},e=wp[balls[0].k]=wp[balls[0].k]||[0,0];e[0]++;if(wi===0)e[1]++;stat('games');
+    const mu=prog.st.mu=prog.st.mu||{},m=mu[balls[0].k]=mu[balls[0].k]||{},f=m[balls[1].k]=m[balls[1].k]||[0,0];f[0]++;if(wi===0)f[1]++;}
+  // CPU vs CPU results (prediction, tournament, watch) feed the watched-matchups map
+  if(done&&mode===0&&balls[0].k!==balls[1].k){const cm=prog.st.cm=prog.st.cm||{};for(const s of[0,1]){const a=balls[s].k,b=balls[1-s].k,m=cm[a]=cm[a]||{},e=m[b]=m[b]||[0,0];e[0]++;if(wi===s)e[1]++;}save();}
   if(done&&mode===1&&wi===0){const ww=prog.st.ww=prog.st.ww||[];if(!ww.includes(w.k))ww.push(w.k);stat('wins');chal('winw',1,w.k);if(w.hp>=w.mhp/2)chal('winhp',1);}
   if(human(0)||human(1))vib([50,40,90]);
-  setTimeout(()=>showResult(wi,done),1500);}
+  setTimeout(()=>{showResult(wi,done);if(!$('ov').hidden&&(state==='over'||state==='round'))$('ovX').insertAdjacentHTML('beforeend',resStats());},1500);}
 // arena helpers: shrinking ring inset and moving spike centers (per wall: 0 left, 1 right, 2 top, 3 bottom)
 function ringLo(){return arena==='shrink'?Math.min(120,Math.max(0,(arenaT-12)*4)):0;}
 function spikeC(s){return arena==='spikes'?300+Math.sin(arenaT*.9+s*1.7)*170:300;}
@@ -1053,7 +1067,7 @@ const P={playing:false,
 function ov(title,col,sub,btns,extra,cls){
   $('ovT').innerHTML=title;$('ovT').style.color=col||'';$('ovP').textContent=sub||'';$('ovP').hidden=!sub;
   if(rpOK){rpOK=false;if(rec.length>=20){btns=btns.concat([{t:tr('replay'),f:playReplay}]);if(canRec())btns=btns.concat([{t:tr('saveVid'),f:saveVideo}]);}}
-  const box=$('ovB');box.innerHTML='';
+  const box=$('ovB');box.innerHTML='';box.classList.remove('tps');
   for(const b of btns){const e=document.createElement('button');e.innerHTML=b.t;if(b.c)e.className=b.c;e.onclick=()=>{if(!adOn)b.f();};box.appendChild(e);}
   $('ovX').innerHTML=extra||'';$('ov').className='ov '+(cls||'');$('ov').hidden=false;
   if(cls==='help')$('ovX').className='help';else $('ovX').className='';}
@@ -1065,7 +1079,7 @@ function audio(){try{if(!actx){actx=new (window.AudioContext||window.webkitAudio
 addEventListener('pointerdown',audio);addEventListener('keydown',audio);
 addEventListener('pointerup',()=>{if(rp)stopReplay();});addEventListener('keydown',e=>{if(rp){e.preventDefault();stopReplay();}},true);
 function showMenu(){
-  state='menu';gaunt=null;run=null;bet=null;ko=null;warnT=0;rp=null;P.stop();$('pause').disabled=true;$('spd').hidden=true;
+  state='menu';gaunt=null;run=null;bet=null;tour=null;ko=null;warnT=0;rp=null;P.stop();$('pause').disabled=true;$('spd').hidden=true;
   const best=prog.best>=STAGES.length?tr('bestAll'):prog.best?tr('best',{n:prog.best}):'';
   const sub=t=>t?'<span class="best">'+t+'</span>':'';
   ov('Weapon Ball <b>Duel</b>','',tr('tag'),[
@@ -1100,7 +1114,13 @@ function showStats(){const s=prog.st,wp=s.wp||{},ks=KEYS.filter(k=>unlocked(k)||
     card(prog.best>=STAGES.length?tr('stAll'):prog.best?tr('stStage',{n:prog.best}):'-',tr('stGaunt')),card(tr('stWinN',{n:prog.endless||0}),tr('stEnd')),card(s.pbest||0,tr('stPred')),
     card(s.daily||0,tr('stDaily')),card(tr('stDays',{n:dStreak()}),tr('stStreak')),card(prog.ach.length+' / '+ACH.length,tr('stAch'))].join('');
   const rows=ks.map(k=>{const e=wp[k]||[0,0],r=e[0]?e[1]/e[0]:0;return '<tr><td>'+icon(k)+WEAP[k].name+'</td><td>'+e[0]+'</td><td>'+e[1]+'</td><td>'+(e[0]?Math.round(r*100)+'%':'-')+'</td><td><div class="bar"><i style="width:'+Math.round(r*100)+'%"></i></div></td></tr>';}).join('');
-  ov(tr('statsT'),'',tr('statsSub'),[{t:tr('back'),f:showMenu}],'<div class="stt"><div class="cards">'+cards+'</div><table><tr><th>'+tr('stWeap')+'</th><th>'+tr('stGames')+'</th><th>'+tr('stWins')+'</th><th>'+tr('stRate')+'</th><th></th></tr>'+rows+'</table></div>','list');}
+  ov(tr('statsT'),'',tr('statsSub'),[{t:tr('back'),f:showMenu}],'<div class="stt"><div class="cards">'+cards+'</div><table><tr><th>'+tr('stWeap')+'</th><th>'+tr('stGames')+'</th><th>'+tr('stWins')+'</th><th>'+tr('stRate')+'</th><th></th></tr>'+rows+'</table>'+muTable(tr('muT'),tr('muSub'),s.mu||{})+muTable(tr('cmT'),tr('cmSub'),s.cm||{})+'</div>','list');}
+// matchup map: rows = weapon, columns = foe, cell = win rate (games below)
+function muTable(ti,sub,m){const rows=KEYS.filter(k=>m[k]&&Object.keys(m[k]).length),cols=KEYS.filter(c=>rows.some(r=>m[r][c]));
+  if(!rows.length)return '<h4>'+ti+'</h4><p class="mxs">'+tr('muNone')+'</p>';
+  return '<h4>'+ti+'</h4><p class="mxs">'+sub+'</p><div class="mxw"><table class="mx"><tr><th></th>'+cols.map(c=>'<th title="'+WEAP[c].name+'">'+icon(c)+'</th>').join('')+'</tr>'+
+    rows.map(r=>'<tr><th title="'+WEAP[r].name+'">'+icon(r)+'</th>'+cols.map(c=>{const e=m[r][c];if(!e)return '<td class="na">·</td>';const p=Math.round(e[1]/e[0]*100);
+      return '<td class="'+(e[0]<3?'lo':p>=60?'g':p<=40?'b':'')+'">'+p+'%<small>'+e[0]+'</small></td>';}).join('')+'</tr>').join('')+'</table></div>';}
 function showFuse(){
   const ing=k=>unlocked(k)?icon(k):'<svg viewBox="0 0 40 40" aria-hidden="true"><text x="20" y="29" text-anchor="middle" font-size="24" fill="#a9a3d6">?</text></svg>';
   ov(tr('fuseT'),'',tr('fuseSub'),[{t:tr('back'),f:showMenu}],'<div class="achs fuse">'+Object.entries(FUS).map(([k,f])=>{const own=unlocked(k),ok=unlocked(f.a)&&unlocked(f.b);
@@ -1142,13 +1162,15 @@ function showEndSel(){ov(tr('endless'),'',tr('endSelSub'),[
   {t:tr('endClassic')+subT((prog.endless?tr('endBest',{n:prog.endless})+' ・ ':'')+tr('endClassicD')),c:'go',f:()=>startMode('e')},
   {t:tr('endBuff')+subT((prog.endB?tr('endBest',{n:prog.endB})+' ・ ':'')+tr('endBuffD')),f:()=>startMode('eb')},{t:tr('back'),f:showMenu}]);}
 function showPredSel(){const l=pbLeft();ov(tr('predict'),'',tr('predSelSub'),[
+  {t:tr('tourB')+subT(tr('tourD',{c:TOUR_RW[8]})),f:()=>startMode('t')},
   {t:tr('predClassic')+subT(tr('predClassicD')),c:'go',f:()=>startMode('p')},
   {t:tr('predHi')+subT(tr('predHiD',{n:PB_MAX})+' ・ '+tr('hiLeft',{n:l})),f:()=>{if(!pbLeft()){toast(tr('hiNone'));return;}startMode('pb');}},{t:tr('back'),f:showMenu}]);}
-function startMode(m){audio();gaunt=null;run=null;bet=null;
+function startMode(m){audio();gaunt=null;run=null;bet=null;tour=null;
   if(m==='g'){mode=1;gaunt={stage:0,cont:0};target=1;gim=true;}
   else if(m==='e'||m==='eb'){mode=1;run=newEndless(m==='eb');target=1;gim=true;}
   else if(m==='d'){mode=1;run=dailyRun();target=1;gim=true;}
   else if(m==='p'||m==='pb'){mode=0;target=1;gim=true;return predNext(m==='pb');}
+  else if(m==='t'){mode=0;target=1;gim=true;return tourStart();}
   else{mode=m;target=opt.target;gim=opt.gim;}
   for(const s of[0,1])if(!can(s,pick[s]))pick[s]=s?'spear':'sword';
   if(!gaunt&&!run&&pick[1]===pick[0]&&mode===0)pick[1]='spear';
@@ -1156,10 +1178,28 @@ function startMode(m){audio();gaunt=null;run=null;bet=null;
 // prediction: two random CPU weapons, you bet on the winner
 const predRw=s=>Math.min(50,10+5*(s-1));
 function predNext(hi){const ok=KEYS.filter(k=>can(0,k)).sort(()=>Math.random()-.5);pick=[ok[0],ok[1]];bet={c:-1,ar:AREN[Math.random()*AREN.length|0],hi:!!hi,stake:0};state='ready';setup(true);}
+// tournament: 8 (or 4) CPU weapons in a bracket, you pick the champion before it starts
+const TOUR_RW={8:150,4:50};
+function tourStart(){const pool=KEYS.filter(k=>can(0,k)||(FUS[k]&&unlocked(k))).sort(()=>Math.random()-.5).slice(0,8),n=8;
+  // fewer than 8 weapons: the empty slots are byes (paired with a real weapon, which goes through)
+  const r0=[];for(let i=0;i<4;i++){r0.push(pool[i]);r0.push(pool[i+4]||null);}
+  tour={r:[r0],rd:0,m:0,n,pick:null};
+  ov(tr('tourT'),'#ffd23f',tr('tourPick',{c:TOUR_RW[n]}),pool.map(k=>({t:icon(k)+'<span>'+WEAP[k].name+'</span>',c:'tp',f:()=>{tour.pick=k;tourNext();}})).concat([{t:tr('menu'),f:showMenu}]),brkHtml(),'list');$('ovB').classList.add('tps');}
+function tourPair(){const r=tour.r[tour.rd];return[r[tour.m*2],r[tour.m*2+1]];}
+function tourWin(k){const t=tour;(t.r[t.rd+1]=t.r[t.rd+1]||[]).push(k);t.m++;if(t.m*2>=t.r[t.rd].length){t.rd++;t.m=0;}}
+function tourNext(){let p=tourPair();while(!p[0]||!p[1]){tourWin(p[0]||p[1]);p=tourPair();}pick=p;state='ready';setup(true);}
+function brkHtml(){const t=tour,cols=[];for(let i=0,len=t.n;len>=1;i++,len/=2){const r=t.r[i]||[],nx=t.r[i+1]||[];
+  const cells=[];for(let j=0;j<len;j++){const k=r[j];if(!k){cells.push('<span'+(i===0?' class="bl">'+tr('tBye'):'>？')+'</span>');continue;}
+    const done=nx.length>(j>>1),won=done&&nx[j>>1]===k,cur=i===t.rd&&(j>>1)===t.m&&!done&&len>1;
+    cells.push('<span class="'+(len===1?'bw':won?'bw':done?'bl':'')+(cur?' bc':'')+(k===t.pick?' bp':'')+'">'+WEAP[k].name+'</span>');}
+  cols.push(['<h4>'+(len===1?tr('tChamp'):tr('tR'+len))+'</h4>','<div class="col">'+cells.join('')+'</div>']);}
+  return '<div class="brk" style="grid-template-columns:repeat('+cols.length+',1fr)">'+cols.map(c=>c[0]).join('')+cols.map(c=>c[1]).join('')+'</div>';}
 function showReady(){const ar=(arena!=='normal'?' ・ '+tr('ar_'+arena):'')+(mode===1&&wornMods().length?' ・ '+tr('modNow',{m:wornMods().map(m=>MODS[m].ic+tr('md_'+m)).join(' ')}):'');
   if(gaunt){const st=STAGES[gaunt.stage];
     ov(st.boss?tr('lastBoss'):tr('stage',{n:gaunt.stage+1,m:STAGES.length}),st.boss?'#ff5a5f':'',tr('vsEnemy',{w:WEAP[st.k].name})+ar+' — '+tr('hintG')+(counterHint(st.k)?' ／ '+counterHint(st.k):'')+(perkSummary()?' ／ '+perkSummary():''),
       [{t:tr('fight'),c:'go',f:begin},{t:tr('menu'),f:showMenu}]);return;}
+  if(tour){const[a,b]=tourPair(),len=tour.r[tour.rd].length;
+    ov(tr('tMatch',{r:tr('tR'+len)||tr('tR8'),n:tour.m+1}),'#ffd23f',WEAP[a].name+' vs '+WEAP[b].name+' ・ '+tr('tYour',{w:WEAP[tour.pick].name})+ar,[{t:tr('tWatch'),c:'go',f:begin},{t:tr('menu'),f:showMenu}],brkHtml(),'list');return;}
   if(bet&&bet.hi&&!bet.stake){const ok=PB_STAKES.filter(s=>s<=prog.coins);
     if(!ok.length){ov(tr('stakeT'),'',tr('stakePoor',{c:PB_STAKES[0]}),[{t:tr('menu'),c:'go',f:showMenu}]);return;}
     ov(tr('stakeT'),'#ffd23f',tr('stakeSub',{n:pbLeft(),c:prog.coins})+ar,ok.map((s,i)=>({t:tr('stakeB',{c:coinTx(s)}),c:i?'':'go',f:()=>{bet.stake=s;showReady();}})).concat([{t:tr('menu'),f:showMenu}]));return;}
@@ -1186,10 +1226,17 @@ function pickPerk(p,go){
   if(!pool.length)return go();
   ov(tr('pickPerk'),'#ffd23f',perkSummary(),pool.map(id=>({t:'<b>'+perkTx(id,0)+'</b><small>'+perkTx(id,1)+'</small>'+(p[id]?'<i>Lv'+(p[id]+1)+'</i>':''),c:'card',
     f:()=>{p[id]=(p[id]||0)+1;snd(1200,.12,'triangle',.08);go();}})));}
+function resStats(){if(!balls[0]||!balls[1])return '';const nm=b=>WEAP[b.k].name,row=(l,f)=>{const v=[f(balls[0]),f(balls[1])];return '<tr><td>'+l+'</td>'+v.map((x,i)=>'<td>'+(x>v[1-i]?'<b>'+x+'</b>':x)+'</td>').join('')+'</tr>';};
+  return '<table class="rst"><tr><th></th><th class="p0">'+nm(balls[0])+'</th><th class="p1">'+nm(balls[1])+'</th></tr>'+row(tr('rsHits'),b=>b.sH||0)+row(tr('rsCombo'),b=>b.sMc||0)+row(tr('rsDmg'),b=>Math.round(b.sDl||0))+row(tr('rsJust'),b=>b.sJ||0)+'</table>';}
 function again(){P.brk().then(()=>{state='ready';setup(true);});}
 function showResult(wi,done){
   if(state!=='over'&&state!=='round')return;rpOK=true;
   const w=balls[wi];
+  if(tour){const t=tour;tourWin(w.k);
+    if(t.r[t.rd].length===1){const ch=t.r[t.rd][0],hit=ch===t.pick;if(hit)addCoins(TOUR_RW[t.n]);save();
+      ov(tr('tChampT',{w:WEAP[ch].name}),hit?'#ffd23f':'#ff9d9d',hit?tr('tHit',{c:TOUR_RW[t.n]}):tr('tMiss',{w:WEAP[t.pick].name}),[{t:tr('tAgain'),c:'go',f:()=>P.brk().then(tourStart)},{t:tr('menu'),f:showMenu}],brkHtml(),'list');return;}
+    const out=t.r[0].includes(t.pick)&&!t.r[t.rd].slice(t.m*2).includes(t.pick)&&!(t.r[t.rd+1]||[]).includes(t.pick);
+    ov(tr('tWinT',{w:WEAP[w.k].name}),COLS[wi],out?tr('tOut',{w:WEAP[t.pick].name}):tr('tYour',{w:WEAP[t.pick].name}),[{t:tr('tNext'),c:'go',f:()=>P.brk().then(tourNext)},{t:tr('menu'),f:showMenu}],brkHtml(),'list');return;}
   if(bet&&bet.hi){const hit=wi===bet.c,s=bet.stake,l=pbLeft();if(hit)addCoins(s*2);save();
     ov(hit?tr('hitT'):tr('missT'),hit?'#ffd23f':'#ff9d9d',[tr('win',{w:WEAP[w.k].name}),hit?tr('hiWin',{c:s*2}):tr('hiLose',{c:s}),l?tr('hiLeft',{n:l}):tr('hiNone')].join(' ・ '),
       (l?[{t:tr('nextMatch'),c:'go',f:()=>P.brk().then(()=>predNext(true))}]:[]).concat([{t:tr('menu'),c:l?'':'go',f:showMenu}]));return;}
