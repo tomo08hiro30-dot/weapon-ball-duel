@@ -1,6 +1,6 @@
 // Offline support. The page is fetched from the network first (so updates show at once) and falls back to the cache
 // when offline; fonts and icons come from the cache first. VERSION is replaced by build.py on every build.
-const VERSION='68219fb630',CACHE='wbd-'+VERSION;
+const VERSION='dab5c4aff2',CACHE='wbd-'+VERSION;
 const FILES=['./','index.html','manifest.webmanifest','fonts/dela.woff2','fonts/mplus-500.woff2','fonts/mplus-800.woff2',
   'icon-192.png','icon-512.png','icon-maskable-512.png','apple-touch-icon.png'];
 self.addEventListener('install',e=>{e.waitUntil(caches.open(CACHE).then(c=>c.addAll(FILES)).then(()=>self.skipWaiting()));});
