@@ -323,7 +323,7 @@ const WEAP={
   // premium weapons (bought with real money in the app): melee + an automatic projectile
   // wand: +1 orb per cast every mcG hits (max ARW_MAX)
   // shuriken: throws stars at the foe every st s; stars bounce off walls bn times; +1 star every sG hits (max sMax)
-  shuriken:{len:42,hp:69,dmg:2,spin:5,kb:130,st:1.45,sd:1,sG:4,sMax:300,bn:1},
+  shuriken:{len:42,hp:55,dmg:2,spin:5,kb:130,st:1.45,sd:1,sG:4,sMax:300,bn:1},
   // wand: casts a homing magic orb every mt s that weapons can't block; orb damage +1 every mdG hits, orb grows each hit
   wand:{len:58,hp:56,dmg:1,spin:3,kb:110,mt:3.1,md:2,mcG:6,mr:9,mrMax:18,hom:1.4,ms:250},
   kusari:{len:100,dmg:3,spin:3.5,kb:150,lG:4,lMax:150,heal:2,pull:120,hp:64},
@@ -363,7 +363,7 @@ const BUMP={x:300,y:300,r:34};
 // rv: how often the CPU uses spin-reverse (0 = never, 1 = full) so beginners can learn it on early stages
 const STAGES=[{k:'dagger',hp:.8,atk:0,rv:0},{k:'sword',hp:.9,atk:0,rv:0},{k:'spear',hp:1,atk:0,rv:.25},{k:'bow',hp:1,atk:0,rv:.4},
   {k:'hammer',hp:1.15,atk:1,rv:.6},{k:'scythe',hp:1.15,atk:1,rv:.8},{k:'chainsaw',hp:1.3,atk:1,rv:1},{k:'katana',hp:.92,atk:0,boss:1,rv:1}];
-const CPU_BOW={keep:250,back:420,side:160,center:.6,flee:130,rev:.6};
+const CPU_BOW={aim:.2,keep:250,back:420,side:160,center:.6,flee:130,rev:.6};
 // RPS: chainsaw clash cuts grown reach, spear blocks arrows more widely
 const RPS={cut:20,block:10,wcut:10};
 // matchup edges: attacker deals this much extra damage to that weapon (scythe hooks around a sword, chainsaw saws through a spear shaft)
@@ -799,7 +799,10 @@ function step(dt){
       const nm=Math.min(ARW_MAX,b.mc||1);for(const back of b.twin?[0,Math.PI]:[0]){const nb=back?Math.ceil(nm/3):nm;for(let j=0;j<nb;j++){const a=a0+back+(j-(nb-1)/2)*.3;arrows.push({x:b.x+Math.cos(a)*(b.r+18),y:b.y+Math.sin(a)*(b.r+18),vx:Math.cos(a)*W2.ms,vy:Math.sin(a)*W2.ms,o:b.i,life:3,mg:1,dm:back?Math.max(1,Math.ceil((b.md||W2.md)*TWIN_X)):(b.md||W2.md),rr:b.mr||W2.mr});}}
       burst(b.x+Math.cos(a0)*(b.r+18),b.y+Math.sin(a0)*(b.r+18),'#c77dff',8,160);snd(600,.18,'sine',.06);}}
     if(isBow(b.k)&&!b.guard&&b.hp>0){b.fire-=dt;if(b.fire<=0){b.fire=b.evoB==='base'&&b.k==='bow'?EVO.bow.fire:b.k==='cannon'?WEAP.cannon.fire:WEAP.bow.fire;
-      const na=Math.min(ARW_MAX,b.arrows);for(const back of b.twin?[0,Math.PI]:[0]){const nb=back?Math.ceil(na/3):na;for(let j=0;j<nb;j++){const a=b.ang+back+(j-(nb-1)/2)*.12;arrows.push({x:b.x+Math.cos(a)*(b.r+20),y:b.y+Math.sin(a)*(b.r+20),vx:Math.cos(a)*520,vy:Math.sin(a)*520,o:b.i,life:2});}}
+      const na=Math.min(ARW_MAX,b.arrows);
+      // CPU archers get a little aim help (turn the volley toward the foe by up to CPU_BOW.aim rad); players aim with the spin as before
+      let aim=0;if(b.k==='bow'&&!human(b.i)){const o=balls[1-b.i];let d=Math.atan2(o.y-b.y,o.x-b.x)-b.ang;d=Math.atan2(Math.sin(d),Math.cos(d));aim=Math.max(-CPU_BOW.aim,Math.min(CPU_BOW.aim,d));}
+      for(const back of b.twin?[0,Math.PI]:[0]){const nb=back?Math.ceil(na/3):na;for(let j=0;j<nb;j++){const a=b.ang+aim+back+(j-(nb-1)/2)*.12;arrows.push({x:b.x+Math.cos(a)*(b.r+20),y:b.y+Math.sin(a)*(b.r+20),vx:Math.cos(a)*520,vy:Math.sin(a)*520,o:b.i,life:2});}}
       snd(700,.05,'triangle',.05);}}
   }
   if(gim&&state==='fight'){
