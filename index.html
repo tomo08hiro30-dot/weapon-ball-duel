@@ -425,7 +425,9 @@ const achTx=(id,i)=>tr('a_'+id).split('|')[i];
 if(qs.get('zan')==='k8'){prog.best=STAGES.length;prog.sash=1;prog.pizza=1;prog.flame=1;for(const id of SHOP.map(x=>x[0]).concat(Object.keys(MODS).map(m=>'m_'+m),SKINS.map(s=>'k_'+s[0]),Object.keys(FUS).map(k=>'f_'+k),Object.keys(MAT).map(k=>'i_'+k),Object.keys(PREM).map(k=>'p_'+k)))if(!prog.own.includes(id))prog.own.push(id);prog.ach=prog.ach||[];for(const[id]of ACH)if(!prog.ach.includes(id))prog.ach.push(id);store.set('prog',prog);try{history.replaceState(null,'',location.pathname);}catch(e){}}
 const unlocked=k=>MAT[k]?prog.own.includes('i_'+k):PREM[k]?prog.own.includes('p_'+k):FUS[k]?prog.own.includes('f_'+k):k==='sashimi'?(prog.sash||prog.endless>=SASHIMI_WINS):k==='pizza'?(prog.pizza||(prog.st.pbest||0)>=PIZZA_WINS):!UNLOCK[k]||prog.best>=UNLOCK[k];
 // the katana stays locked everywhere (even for CPU balls) until the final boss is beaten
-const can=(s,k)=>PREM[k]?unlocked(k)&&human(s):FUS[k]?unlocked(k)&&s===0&&mode===1:unlocked(k)||(!human(s)&&k!=='katana'&&!HID.includes(k)&&!FUS[k]);
+// CPU spectate (mode 0, not prediction/tournament): both sides may use every weapon you have unlocked, fused and paid ones included
+const watchAll=()=>mode===0&&!bet&&!tour;
+const can=(s,k)=>watchAll()&&unlocked(k)?true:PREM[k]?unlocked(k)&&human(s):FUS[k]?unlocked(k)&&s===0&&mode===1:unlocked(k)||(!human(s)&&k!=='katana'&&!HID.includes(k)&&!FUS[k]);
 function save(){store.set('prog',prog);}
 let tq=[],tOn=false;
 function toast(h){tq.push(h);if(!tOn)nextToast();}
@@ -521,7 +523,7 @@ function renderPick(){
       $('g1').innerHTML=L.map((st,i)=>`<button class="w${i===cur?' cur':i<cur?' done':''}" tabindex="-1">${icon(st.k)}<b>${st.boss?tr('boss'):i+1}</b></button>`).join('');
       const st=L[Math.min(cur,L.length-1)];$('d1').innerHTML=tr('vsEnemy',{w:WEAP[st.k].name})+' — '+WEAP[st.k].desc+muHtml(st.k);return;}
     $('h'+s).textContent=gaunt?tr('you'):s?tr('right'):tr('left');
-    $('g'+s).innerHTML=KEYS.filter(k=>!FUS[k]||(s===0&&unlocked(k))).map(k=>{const lk=!can(s,k);
+    $('g'+s).innerHTML=KEYS.filter(k=>!FUS[k]||((s===0||watchAll())&&unlocked(k))).map(k=>{const lk=!can(s,k);
       const hid=lk&&HID.includes(k);return `<button class="w${pick[s]===k?' sel':''}${lk?' lock':''}" data-s="${s}" data-k="${k}">${hid?'<svg viewBox="0 0 40 40" aria-hidden="true"><text x="20" y="29" text-anchor="middle" font-size="24" fill="#a9a3d6">?</text></svg>':icon(k)}<b>${hid?'？？？':WEAP[k].name}</b></button>`;}).join('');
     $('d'+s).innerHTML=WEAP[pick[s]].desc+muHtml(pick[s]);});
   for(const g of document.querySelectorAll('.grid')){const sel=g.querySelector('.sel,.cur');
